@@ -1,5 +1,15 @@
 ---
 title: "Nightglass"
+subtitle: "Observability Infrastructure for Agentic Systems"
+tagline: "See inside autonomous systems."
+status: "In Development"
+audience: "Application engineers and operations teams responsible for AI agents that make decisions in customer workflows."
+commercialValue: "When a customer receives the wrong answer, the team needs to locate the failing step, check the approval history, and test a correction before changing the service."
+validation: "In a synthetic support case, the recorded route passed four of five checks. An isolated replay with corrected routing passed all five. Replay time and cost are projections."
+lifecycle:
+  order: 4
+  stage: "Operate reliably"
+  description: "Trace a failed customer interaction and test a correction in an isolated replay."
 focus: "Trace and replay an agent’s decisions"
 summary: "I built a console for tracing an AI agent’s model and tool calls, investigating a failed check, and replaying the case locally."
 why: "A support agent can finish every step and still send a customer’s request to the wrong queue. A run marked successful gives an engineer little to go on."
@@ -15,7 +25,7 @@ decisions:
   - "The console keeps incomplete traces visible and marks checks with missing evidence as incomplete."
 tradeoffs:
   - "A simulated replay can test a routing change locally. Its time and cost figures are projections from the recorded run."
-outcome: "In a synthetic support case, the trace showed why an access request went to escalation. A simulated replay with the corrected configuration passed all five checks."
+outcome: "An engineer can connect a failed evaluation to a specific tool or decision, then compare that run with a replay before changing the application."
 order: -1
 ---
 
@@ -26,3 +36,7 @@ In the support demo, the agent found the playbook, received approval for a looku
 ## Replaying the same request
 
 I kept the recorded input and lookup result, changed the routing configuration, and ran the simulation again. The console showed both outcomes side by side. The route changed to “resolved” and the same evaluation went from four passing checks to five, without calling an outside service.
+
+## Reviewing a release
+
+I can save a set of recorded cases, compare configuration versions, and check the outcomes against rules for tool use, approvals, cost, and latency. An engineer can connect traces across instrumented workers and follow a summary back to the recorded events. Missing events stay visible as gaps in the evidence.

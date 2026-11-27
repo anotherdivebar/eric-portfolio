@@ -1,0 +1,65 @@
+---
+import { getCollection } from "astro:content";
+
+const projects = await getCollection("technical-projects");
+const lifecycle = projects.flatMap(({ slug, data }) => data.lifecycle ? [{
+  slug, title: data.title, status: data.status,
+  href: data.detailUrl ?? `/technical-projects/${slug}`,
+  ...data.lifecycle,
+}] : []).sort((a, b) => a.order - b.order);
+---
+
+<section id="enterprise-ai" class="ai-portfolio section-dark" aria-labelledby="ai-heading">
+  <div class="page-container section-space">
+    <div id="current-projects" class="ai-intro">
+      <h2 id="ai-heading" class="section-title">Building the infrastructure for enterprise AI adoption</h2>
+      <p>I built these projects around decisions a team faces as it adopts AI. The stages show how the work fits together. Each project runs independently.</p>
+    </div>
+    <ol class="ai-stages" aria-label="Enterprise AI adoption lifecycle">
+      {lifecycle.map((project) => (
+        <li>
+          <p class="stage">{project.stage}</p>
+          <h3><a href={project.href}>{project.title}<span aria-hidden="true"> ↗</span></a></h3>
+          <p class="description">{project.description}</p>
+          <p class="status">{project.status}</p>
+        </li>
+      ))}
+    </ol>
+    <a class="text-link all-projects" href="/technical-projects">Explore Technology &amp; AI <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<style>
+  .ai-intro { display: grid; grid-template-columns: 1.35fr 1fr; align-items: end; gap: clamp(1.2rem, 6vw, 6rem); }
+  .ai-intro h2 { max-width: 20ch; }
+  .ai-intro p, .description { color: #c9d7d7; line-height: 1.6; }
+  .ai-intro p { max-width: 46ch; }
+  .ai-stages { --rail: #50736d; margin-top: clamp(2rem, 4vw, 3.5rem); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .ai-stages li { position: relative; border-top: 1px solid var(--rail); padding: 1.25rem 1.25rem 0 0; }
+  .ai-stages li::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border: 2px solid var(--mint); border-radius: 50%; background: var(--night); }
+  .ai-stages li:last-child::before { background: var(--mint); }
+  .stage { color: var(--mint); font-size: .78rem; font-weight: 600; }
+  .ai-stages h3 { margin-top: .65rem; font: 400 clamp(1.55rem, 2.3vw, 2.15rem)/1.1 var(--display); }
+  .ai-stages a { text-decoration: underline; text-decoration-color: #6c8884; text-decoration-thickness: 1px; text-underline-offset: .19em; }
+  .ai-stages a:is(:hover, :focus-visible) { color: var(--mint); text-decoration-color: currentColor; }
+  .ai-stages a span { font: .8rem/1 system-ui, sans-serif; }
+  .description { font-size: .88rem; margin-top: .8rem; }
+  .status { margin-top: .7rem; font-size: .73rem; color: #b5c9c5; }
+  .all-projects { margin-top: 2rem; }
+  @media (max-width: 850px) {
+    .ai-intro { grid-template-columns: 1fr; gap: 1rem; }
+    .ai-intro p { max-width: 64ch; }
+    .ai-stages { grid-template-columns: 1fr; }
+    .ai-stages li { display: grid; grid-template-columns: minmax(12rem, .8fr) 1fr; gap: .25rem 1rem; align-items: baseline; border-top: 0; border-left: 1px solid var(--rail); padding: 0 0 1.6rem 1.35rem; }
+    .ai-stages li:last-child { border-left-color: transparent; padding-bottom: 0; }
+    .ai-stages li::before { top: .3rem; left: -5px; }
+    .stage { grid-column: 1; }
+    .ai-stages h3 { grid-column: 1; grid-row: 2; margin: 0; }
+    .description { grid-column: 2; grid-row: 2; margin: 0; }
+    .status { grid-column: 1; margin: .1rem 0 0; }
+  }
+  @media (max-width: 550px) {
+    .ai-stages li { display: block; }
+    .ai-stages h3, .description, .status { margin-top: .35rem; }
+  }
+</style>

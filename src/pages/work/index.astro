@@ -2,68 +2,72 @@
 import Base from "../../layouts/Base.astro";
 import OptimizedImage from "../../components/OptimizedImage.astro";
 import { getCollection } from "astro:content";
+import { commercialMetrics } from "../../data/profile";
+import { career } from "../../data/career";
 
 const caseStudies = (await getCollection("case-studies")).sort((a, b) => a.data.order - b.data.order);
-const results = {
-  "kansas-electric": {
-    years: "2024–2025",
-    value: "$2M",
-    context: "in new work I closed in my first 60 days",
-    description: "I won Walmart’s emergency lighting and relay work through someone I knew from Vale. I stayed on as Walmart’s contact for the Midwest and Southeast.",
-    link: "Read the Kansas Electric case study",
-  },
-  "program-delivery-at-scale": {
-    years: "2019–2024",
-    value: "$4M",
-    context: "in annual revenue as we grew to 35 people",
-    description: "I was Vale’s first employee. At first I installed point-of-sale systems myself. Later I ran operations for the crews putting them into hundreds of restaurants.",
-    link: "Read the Vale case study",
-  },
-};
-const commercialStories = caseStudies.flatMap((study) => {
-  const result = results[study.slug as keyof typeof results];
-  return result ? [{ study, result }] : [];
+const professionalStories = career.flatMap((role) => {
+  const study = caseStudies.find((entry) => role.href === `/work/${entry.slug}`);
+  return study ? [{ role, study }] : [];
 });
-const operatingExamples = caseStudies.filter((study) => !(study.slug in results));
+const founder = professionalStories.find(({ study }) => study.slug === "atlas-beren-systems");
+const results = professionalStories.flatMap(({ role, study }) => {
+  const metric = study.slug === "kansas-electric" ? commercialMetrics[0]
+    : study.slug === "program-delivery-at-scale" ? commercialMetrics[3] : undefined;
+  return metric ? [{ role, study, metric }] : [];
+});
+const earlierStories = professionalStories.filter(({ role }) => role.id === "quality-solutions" || role.id === "sedgwick-county-911");
+const operatingExamples = caseStudies.filter((study) => !professionalStories.some((story) => story.study === study));
 ---
 
-<Base title="Sales & Growth Results | Eric Martin" description="How I won electrical work at Kansas Electric, ran restaurant installations at Vale Field Services, and built sales software at Atlas-Beren Systems.">
+<Base title="Commercial & Professional Case Studies | Eric Martin" description="How I built a software business, won industrial electrical work, grew national field accounts, and led complex delivery.">
   <div class="page-container">
     <header class="work-intro">
-      <h1 class="page-title">Sales and<br /><em>field operations.</em></h1>
+      <h1 class="page-title">Case <em>studies.</em></h1>
+      <p class="page-intro mt-5">I’ve sold electrical projects, developed national accounts, and started a software business. These are the customers I worked with, the decisions I owned, and the results I can trace.</p>
     </header>
 
+    {founder && <article class="founder">
+      <div class="founder-copy">
+        <p class="eyebrow">{founder.study.data.category}</p>
+        <h2 class="section-title">{founder.study.data.title}</h2>
+        <p>{founder.study.data.summary}</p>
+        <a href={founder.role.href} class="button-secondary">Read the founder case study</a>
+      </div>
+      <figure class="founder-figure">
+        <div class="pipeline-preview">
+          <OptimizedImage src="/assets/abs-console/sales-pipeline.png" width="1265" height="1523" alt="ABS Console’s sample sales pipeline with opportunities organized by deal stage" sizes="(max-width: 760px) 86vw, (max-width: 1264px) 45vw, 540px" />
+        </div>
+        <figcaption>ABS Console <span>Sales pipeline · Demo workspace</span></figcaption>
+      </figure>
+    </article>}
+
     <section id="case-studies-heading" class="result-spread" aria-label="Commercial results and case studies">
-      {commercialStories.map(({ study, result }) => (
+      {results.map(({ role, study, metric }) => (
         <article class:list={["result", study.slug === "kansas-electric" && "result-ink"]}>
           <header class="result-meta">
             <h2>{study.data.title}</h2>
-            <span>{result.years}</span>
           </header>
-          <p class="result-value"><span class="sr-only">Approximately </span><span class="approx" aria-hidden="true">~</span>{result.value}</p>
-          <p class="result-context">{result.context}</p>
+          <p class="result-value">{metric.value}</p>
+          <p class="result-context">{metric.label}</p>
           <div class="result-detail">
-            <p>{result.description}</p>
-            <a class="story-link" href={`/work/${study.slug}`}>{result.link}</a>
+            <p>{study.data.summary}</p>
+            <a class="story-link" href={role.href}>Read the {study.data.title} case study</a>
           </div>
         </article>
       ))}
     </section>
 
-    <article class="founder">
-      <div class="founder-copy">
-        <p class="eyebrow">Founder, Atlas-Beren Systems · Since January 2026</p>
-        <h2 class="section-title">Building ABS Console</h2>
-        <p>Alongside the sales pipeline, I built a practice session for discovery calls. A rep can rehearse a budget objection in Deal Coach, then use Buyer Signals to turn the buyer’s own words into a sales brief.</p>
-        <a href="/abs-tooling" class="button-secondary">Explore ABS Console</a>
-      </div>
-      <figure class="founder-figure">
-        <div class="pipeline-preview">
-          <OptimizedImage src="/assets/abs-console/sales-pipeline.png" width="1265" height="1523" alt="The ABS Console sales pipeline showing sample opportunities, forecast controls, and deal stages" sizes="(max-width: 760px) 86vw, (max-width: 1264px) 45vw, 540px" />
-        </div>
-        <figcaption>ABS Console <span>Sales pipeline · Demo workspace</span></figcaption>
-      </figure>
-    </article>
+    <section class="operating section-space" aria-labelledby="earlier-heading">
+      <h2 id="earlier-heading" class="section-title">Construction and emergency communications</h2>
+      <div>{earlierStories.map(({ role, study }) => (
+        <article class="approach">
+          <p class="eyebrow">{study.data.category}</p>
+          <h3 class="mt-2 text-2xl font-semibold"><a class="focus-ring underline decoration-border underline-offset-4 hover:text-accent" href={role.href}>{study.data.title}</a></h3>
+          <p class="mt-3 leading-relaxed text-muted">{study.data.summary}</p>
+        </article>
+      ))}</div>
+    </section>
 
     <section class="operating section-space" aria-labelledby="operating-heading">
       <div>
@@ -81,7 +85,8 @@ const operatingExamples = caseStudies.filter((study) => !(study.slug in results)
     </section>
 
     <nav class="work-next" aria-label="Related portfolio pages">
-      <a class="text-link" href="/technical-projects">Browse all projects</a>
+      <a class="text-link" href="/commercial">My approach to commercial growth</a>
+      <a class="text-link" href="/technical-projects">Explore Technology &amp; AI</a>
       <a class="text-link" href="/resume">View my resume</a>
     </nav>
   </div>
@@ -95,17 +100,16 @@ const operatingExamples = caseStudies.filter((study) => !(study.slug in results)
   .result-ink { --result-ink: #f0faf7; --result-muted: #bdd5d0; --result-rule: #395752; background: var(--night); }
   .result-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 1.25rem; }
   .result-meta h2 { font-size: clamp(1.12rem, 1.65vw, 1.5rem); font-weight: 600; }
-  .result-meta > span { flex: none; font-family: ui-monospace, monospace; font-size: .81rem; color: var(--result-muted); }
   .result-value { margin-top: clamp(2rem, 5vw, 4rem); font-size: clamp(4.6rem, 9vw, 8rem); font-weight: 500; letter-spacing: -.09em; line-height: .92; }
   .result-ink .result-value { color: var(--mint); }
-  .approx { display: inline-block; margin-right: .08em; font-family: Georgia, serif; font-weight: 400; font-size: .56em; vertical-align: .16em; }
   .result-context { max-width: 29ch; margin-block: .9rem 1.8rem; font-size: clamp(1.05rem, 1.55vw, 1.3rem); line-height: 1.42; }
   .result-detail { margin-top: auto; padding-top: 1.35rem; border-top: 1px solid var(--result-rule); }
   .result-detail p { max-width: 48ch; color: var(--result-muted); line-height: 1.65; }
   .story-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: .8rem; font-size: .92rem; font-weight: 600; text-decoration: underline; text-decoration-color: var(--result-rule); text-underline-offset: .35em; }
   .story-link:hover { text-decoration-color: currentColor; }
   .result-ink a:focus-visible { outline-color: var(--mint); }
-  .founder { display: grid; grid-template-columns: 1fr 1.06fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; margin-block: clamp(3.25rem, 6.5vw, 6.5rem) 0; }
+  .founder { display: grid; grid-template-columns: 1fr 1.06fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; margin-bottom: clamp(3.25rem, 6.5vw, 6.5rem); }
+  .operating + .operating { padding-top: 0; }
   .founder-copy h2 { margin-block: .8rem 1rem; }
   .founder-copy > p:not(.eyebrow) { max-width: 54ch; color: var(--muted); line-height: 1.72; }
   .founder-copy a { margin-top: 1.5rem; }

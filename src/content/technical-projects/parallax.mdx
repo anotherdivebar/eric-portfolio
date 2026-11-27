@@ -1,7 +1,17 @@
 ---
 title: "Parallax"
+subtitle: "AI Impact and Engineering Intelligence"
+tagline: "Measure what AI actually changes."
+status: "In Development"
+audience: "Engineering leaders evaluating coding agents and executives deciding whether to expand an AI investment."
+commercialValue: "A team can weigh faster delivery against failed checks, rework, and spending per successful task before committing to a wider rollout."
+validation: "Across eight benchmark tasks, all eight prepared reference submissions passed. Each starter missed at least one requirement. These checks establish task correctness. The executive sample uses synthetic team data and editable financial assumptions."
+lifecycle:
+  order: 2
+  stage: "Evaluate the investment"
+  description: "Compare quality, delivery, and cost before expanding a coding tool rollout."
 focus: "Measure the impact of AI coding tools"
-summary: "An engineering research workspace for comparing AI-assisted development workflows on the same tasks and examining their quality, delivery time, and cost."
+summary: "I built a research workspace to register controlled studies, benchmark coding agents, compare models, and make the assumptions behind executive ROI reports visible."
 why: "A shorter pull request cycle can reflect less time in a review queue. An engineering lead evaluating an AI tool also needs to know which tasks succeeded, what broke, and what the attempts cost."
 constraints:
   - "The sample team dashboard uses synthetic repository activity. The benchmark records come from running checks against prepared submissions."
@@ -13,7 +23,7 @@ decisions:
   - "I keep failed attempts in the results and show missing submissions so readers can see how much of a planned study the report covers."
 tradeoffs:
   - "The benchmark records evaluation time. A claim about time saved writing software needs a separate measurement of authoring time."
-outcome: "In a verification run across eight tasks, all eight reference submissions passed. Each starter missed at least one requirement. The results identify the individual checks behind each verdict."
+outcome: "An engineering lead can trace a passing result to its checks, see failed attempts, and compare investment scenarios using the same study."
 order: -3
 ---
 

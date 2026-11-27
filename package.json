@@ -7,6 +7,10 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "check": "astro check",
+    "lint": "eslint src scripts/*.mjs astro.config.mjs eslint.config.mjs",
+    "pretest": "astro build",
+    "test": "node --test scripts/portfolio.test.mjs",
     "images:optimize": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
@@ -19,7 +23,14 @@
     "tailwindcss": "^3.4.19"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.6",
     "@tailwindcss/typography": "^0.5.19",
-    "sharp": "^0.34.5"
+    "cheerio": "^1.2.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-astro": "^3.2.2",
+    "sharp": "^0.34.5",
+    "typescript": "5.9",
+    "typescript-eslint": "^8.74.0"
   }
 }

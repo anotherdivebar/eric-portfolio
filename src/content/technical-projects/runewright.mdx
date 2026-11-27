@@ -1,5 +1,15 @@
 ---
 title: "Runewright"
+subtitle: "Repository Intelligence for Coding Agents"
+tagline: "Engineer your codebase for the agentic era."
+status: "In Development"
+audience: "Engineering teams preparing existing codebases for AI-assisted development."
+commercialValue: "Before rolling an agent out across a team, a maintainer can address unclear entry points, missing tests, and stale instructions that make its work harder to review."
+validation: "I scanned the ledger fixture, reviewed its proposed instructions, and compared the baseline and follow-up reports. The missing validation command stayed visible after the documentation change."
+lifecycle:
+  order: 1
+  stage: "Prepare the codebase"
+  description: "Find the missing instructions and checks an agent needs to work in a repository."
 focus: "Check a repository’s instructions for agents"
 summary: "I built an offline tool that checks whether a coding agent can find its way around a repository and verify a change."
 why: "An agent following a README can lose time on a release command that no longer exists. A maintainer needs to see which instruction is wrong and where it came from."
@@ -25,3 +35,5 @@ I used a small ledger application as a test case. Its README told contributors t
 ## Reviewing the proposed fix
 
 The generated instructions pointed to the application entry point and asked the maintainer to identify a valid check. After I applied the reviewed instructions, the fixture’s overall score moved from 88 to 89. The missing test command still appeared in the report, so the next person could pick up that work.
+
+I keep the scan local. The report covers architecture, documentation, build reproducibility, testing, agent instructions, and security. For potential credentials it records a location and a redacted description. A separate experiment export lets a team map before-and-after reports to an external evaluator’s task results.

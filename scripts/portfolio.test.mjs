@@ -1,0 +1,110 @@
+import assert from "node:assert/strict";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { join, relative, sep } from "node:path";
+import test from "node:test";
+import { load } from "cheerio";
+
+const build = "dist";
+const base = "https://eric-portfolio-five.vercel.app";
+const pages = new Map();
+
+function readPages(dir) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const file = join(dir, entry.name);
+    if (entry.isDirectory()) readPages(file);
+    if (entry.isFile() && file.endsWith(".html")) {
+      const pathname = "/" + relative(build, file).split(sep).join("/").replace(/(^|\/)index\.html$/, "");
+      pages.set(pathname, load(readFileSync(file, "utf8")));
+    }
+  }
+}
+readPages(build);
+
+test("every internal link, fragment, image and responsive source resolves", () => {
+  for (const [pathname, $] of pages) {
+    const ids = $("[id]").map((_, el) => $(el).attr("id")).get();
+    assert.equal(new Set(ids).size, ids.length, "Duplicate ID on " + pathname);
+    function verify(href) {
+      const url = new URL(href, base + pathname);
+      if (url.origin !== base) return;
+      const path = decodeURIComponent(url.pathname).replace(/\/$/, "") || "/";
+      const target = pages.get(path);
+      const file = join(build, path);
+      assert.ok(target || (existsSync(file) && statSync(file).isFile()), pathname + " links to " + href);
+      if (target && url.hash) {
+        const anchor = decodeURIComponent(url.hash.slice(1));
+        assert.ok(target("[id]").toArray().some((el) => target(el).attr("id") === anchor), pathname + " links to missing " + href);
+      }
+    }
+    $("a[href], link[rel=stylesheet], link[rel=preload]").each((_, el) => verify($(el).attr("href")));
+    $("img").each((_, el) => {
+      const img = $(el);
+      for (const attr of ["src", "alt", "width", "height"]) assert.ok(img.attr(attr) !== undefined, pathname + " image missing " + attr);
+      verify(img.attr("src"));
+      for (const source of (img.attr("srcset") || "").split(",").filter(Boolean)) verify(source.trim().split(/\s+/)[0]);
+    });
+  }
+});
+
+test("indexable pages have one primary heading, a canonical, metadata and a matching sitemap entry", () => {
+  const xml = load(readFileSync(join(build, "sitemap-0.xml"), "utf8"), { xmlMode: true });
+  const locs = new Set(xml("loc").map((_, el) => xml(el).text()).get());
+  const titles = new Set();
+  for (const [pathname, $] of pages) {
+    if ($('meta[http-equiv="refresh" i]').length || $('meta[name=robots]').attr("content")?.includes("noindex")) continue;
+    const url = base + pathname;
+    assert.equal($("h1").length, 1, pathname);
+    assert.equal($("link[rel=canonical]").attr("href"), url);
+    assert.equal($('meta[property="og:url"]').attr("content"), url);
+    assert.ok($('meta[name=description]').attr("content").trim());
+    const data = JSON.parse($('script[type="application/ld+json"]').text());
+    assert.ok(data["@graph"].some((entity) => entity["@type"] === "Person"));
+    assert.ok(locs.delete(url), "Missing from sitemap: " + url);
+    const title = $("title").text();
+    assert.ok(title && !titles.has(title), "Missing or duplicate title: " + title);
+    titles.add(title);
+  }
+  assert.equal(locs.size, 0, "Sitemap contains a redirect or unlisted route");
+});
+
+test("homepage preserves commercial positioning and the four distinct performance measures", () => {
+  const $ = pages.get("/");
+  assert.equal($("h1").text(), "I grow businesses through relationships, strategy, and technology.");
+  assert.deepEqual($("#growth-results li").toArray().map(el => $(el).find("strong, span").map((_, part) => $(part).text()).get()), [
+    ["$2M", "Closed in 60 days", "Kansas Electric"],
+    ["$100M+", "Presented opportunities", "Kansas Electric, 2025"],
+    ["$200M+", "Forward pipeline", "24-month outlook"],
+    ["~$4M", "Annual scale", "Vale Field Services"],
+  ]);
+  assert.equal($("main > section").eq(1).attr("id"), "growth-results");
+  assert.deepEqual($('nav[aria-label="Main navigation"] a').map((_, el) => $(el).text()).get(), [
+    "Home", "Commercial Experience", "Technology & AI", "Case Studies", "Resume", "About", "Contact",
+  ]);
+  for (const route of ["/work/kansas-electric", "/resume"]) {
+    const text = pages.get(route)("main").text();
+    assert.match(text, /from hours to minutes/i);
+    assert.doesNotMatch(text, /20 hours|10\s*[-–]\s*15 minutes|50\s*[-–]\s*60%/i);
+  }
+});
+
+test("the enterprise AI collection and resume links keep their evidence and status", () => {
+  const home = pages.get("/");
+  const aiLinks = home("#enterprise-ai ol a").map((_, el) => home(el).attr("href")).get();
+  assert.deepEqual(aiLinks, [
+    "/technical-projects/runewright", "/technical-projects/parallax", "/technical-projects/asterline", "/technical-projects/nightglass", "/abs-tooling",
+  ]);
+  for (const path of aiLinks.slice(0, 4)) {
+    const $ = pages.get(path);
+    assert.match($("header").text(), /In Development/);
+    assert.ok($("#evidence-heading").length);
+  }
+  const resume = pages.get("/resume");
+  const file = join(build, decodeURIComponent(resume("a[download]").attr("href")));
+  const expected = readFileSync(file);
+  assert.ok(expected.subarray(0, 5).equals(Buffer.from("%PDF-")));
+  const resumeFiles = readdirSync(build).filter((name) => name.endsWith(".pdf"));
+  assert.ok(resumeFiles.includes("Eric Martin 2026 Resume - Technical Solutions & Systems Lead.pdf"));
+  assert.ok(resumeFiles.includes("Eric Martin 2026 Resume - Technical Solutions %26 Systems Lead.pdf"));
+  assert.equal(resumeFiles.length, 12);
+  for (const name of resumeFiles) assert.ok(readFileSync(join(build, name)).equals(expected), "Outdated resume: " + name);
+});

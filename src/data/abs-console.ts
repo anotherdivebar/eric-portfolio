@@ -1,4 +1,6 @@
 /** Portfolio copy checked against ABS Console at c4e5a79 (November 19, 2026). */
+export const consoleStudioUrl = "https://atlas-beren-agent-console.vercel.app/demos";
+
 export const modules = [
   {
     id: "crm",

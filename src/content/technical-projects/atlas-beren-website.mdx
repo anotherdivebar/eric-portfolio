@@ -1,98 +1,103 @@
 ---
 title: "Atlas-Beren Systems Website"
-summary: "Contractors can build a sample estimate, see the saved proposal in dispatch, and compare the cost of software and onboarding."
-why: "A contractor evaluating the software needs to see how an estimate becomes a job and a bill, and what it would cost to get started."
+audience: "Trade contractors, service businesses, and industrial buyers evaluating an operations platform."
+commercialValue: "A contractor can bring one bottleneck, a recent job, and an investment range to our first conversation. That gives us a practical starting point for deciding whether an implementation makes sense."
+validation: "I checked the public company site on November 27, 2026. Build and browser checks from September and October covered the earlier release documented below, including demo handoffs, inquiry validation, and delivery confirmation."
+summary: "I built the company website to help industrial buyers explore estimating and preconstruction, revenue operations, field operations, and managed systems before requesting a consultation."
+why: "A buyer needs to understand which part of a real job we can improve, what the engagement might cost, and what their own team would have to change."
 constraints:
-  - "The public demos use fictional records. Trying a job or a payment in a demo has no effect on a real business."
-  - "Visitors can download sample PDFs. The files stay the same when a visitor edits a demo."
-  - "Analytics track selected actions on the site and exclude visitors’ email addresses and written descriptions of their work."
-  - "After an inquiry arrives, creating a customer record in ABS Console takes a separate step."
+  - "In the earlier release, the demos used fictional records. Visitors could download fixed sample PDFs."
+  - "Analytics in that release tracked selected actions and excluded visitors’ email addresses and written descriptions of their work."
+  - "Creating a customer record in ABS Console after a demo inquiry was a separate step."
 stack:
-  - "Next.js, React, and TypeScript"
-  - "Tailwind CSS and Framer Motion"
-  - "Resend and Vercel Analytics"
-  - "PDF.js and deterministic demo models"
+  - "I built the earlier interface with Next.js, React, TypeScript, Tailwind CSS, and Framer Motion."
+  - "That release used Resend, Vercel Analytics, PDF.js, and deterministic demo models."
 decisions: []
 tradeoffs: []
-outcome: "Each inquiry tells the team which task the visitor asked about, which type of buyer the page was for, and where the visitor opened the form."
+outcome: "Buyers can review indicative implementation costs, explore Console demos, and request a consultation about the handoff that is holding up their team."
 order: 0.5
 ---
 
 import ProjectScreenshot from "../../components/ProjectScreenshot.astro";
+import { contact } from "../../data/profile";
+
+## The company site today
+
+I lead with estimating and preconstruction because the first commercial decision often happens at the bid desk. The site also shows where a proposal loses its owner, a field change misses billing, or a critical connection needs ongoing support. A buyer can review implementation investment ranges, try an illustrative capacity model, follow links to [Atlas-Beren Console](/abs-tooling) demos, and bring a recent job to a discovery conversation. <a href={contact.companyUrl}>Visit Atlas-Beren Systems</a>.
 
 <div id="make-the-platform-understandable"></div>
 
 ## The service estimate on the homepage
 
-I built the public site for [ABS Console](/abs-tooling), Atlas-Beren’s operating software for service businesses.
+In an earlier release, I led the website with an interactive service estimate. The following screenshots and implementation notes document that release.
 
 <ProjectScreenshot
   src="/assets/atlas-beren-website/home.png"
-  alt="Atlas-Beren homepage with an interactive service estimate and a customer-to-payment walkthrough"
+  alt="Earlier Atlas-Beren homepage with an interactive service estimate and a customer-to-payment walkthrough"
   width={1440}
   height={6389}
   cropPreview={true}
-  caption="This September screenshot shows an earlier version of the subscription offer."
+  caption="Earlier release, September 2026. The homepage introduced the subscription through a sample service estimate."
 />
 
 <div id="let-visitors-try-the-handoffs"></div>
 
 ## From an estimate to a paid invoice
 
-In the guided demo, a visitor takes an estimate through to a completed job and invoice. Recording a partial payment reduces the balance on that invoice. Changes stay in browser memory and reset on refresh.
+In the guided demo, a visitor took an estimate through to a completed job and invoice. Recording a partial payment reduced the outstanding balance. Changes stayed in browser memory and reset on refresh.
 
-In the estimating demo, visitors select costs from a local catalog, specify what the job includes or excludes, and choose which suggestions to accept from a rules-based assistant. When they save the proposal, it appears in the sample CRM and dispatch views.
+Visitors selected costs from a local catalog, specified the scope and exclusions, and chose which suggestions to accept from a rules-based assistant. Saving the proposal carried it into the sample CRM and dispatch views.
 
-The scheduling demo shows which tasks have to finish before others can start and where crew assignments overlap.
+The scheduling demo showed task dependencies and overlapping crew assignments.
 
 <div id="give-different-buyers-a-clear-route"></div>
 
 ## Dispatch and maintenance demos by industry
 
-A service contractor can start with dispatch. An equipment operator can start with maintenance. Examples for light manufacturing and restaurants show how purchasing, inventory, scheduling, production, and checks fit those businesses. The site also groups website, growth, and operations services under Digital Foundation, Growth Engine, and Operations System.
+A service contractor could start with dispatch. An equipment operator could start with maintenance. Examples for light manufacturing and restaurants illustrated purchasing, inventory, scheduling, production, and checks. I grouped services into three offers called Digital Foundation, Growth Engine, and Operations System.
 
-A visitor looking at maintenance arrives at the inquiry form with maintenance already selected.
+A visitor who started in maintenance arrived at the inquiry form with that topic selected.
 
 <div id="make-the-offer-concrete"></div>
 
 ## Subscription pricing and service costs
 
-One subscription includes the supported core modules and accounts for ten full users. Buyers can add hands-on onboarding, custom implementation, or managed services. Links to retired packages still lead to the current inquiry form.
+In that release, the subscription included the supported core modules and accounts for ten full users. Buyers could add hands-on onboarding, custom implementation, or managed services. Links to retired packages led to the inquiry form.
 
-For each managed service, I listed the monthly work, what the customer handles, the setup cost, and the first-month total. I also listed usage charges from other providers, advertising costs, and any extra subscriptions a buyer may need. The team confirms early-access availability and whether it can take on the work.
+For each managed service, I listed the monthly work, the customer's responsibilities, setup costs, and the first-month total. I also listed external usage charges, advertising costs, and extra subscriptions. The team confirmed early-access availability and capacity individually.
 
 <ProjectScreenshot
   src="/assets/atlas-beren-website/pricing.png"
-  alt="Atlas-Beren pricing page showing the platform subscription, included activation, and optional usage and services"
+  alt="Earlier Atlas-Beren pricing page showing a subscription, included activation, and optional services"
   width={1440}
   height={950}
-  caption="The subscription includes activation. The pricing page lists usage charges and optional hands-on services separately."
+  caption="Earlier release. The pricing page separated subscription and activation costs from usage charges and optional services."
 />
 
 <div id="make-the-inquiry-useful"></div>
 
 ## Walkthrough requests and email delivery
 
-Someone requesting a walkthrough can suggest times and a time zone. A team member follows up to confirm availability.
+Someone requesting a walkthrough could suggest times and a time zone. A team member followed up to confirm availability.
 
 <ProjectScreenshot
   src="/assets/atlas-beren-website/contact.png"
-  alt="Atlas-Beren inquiry form with fields for the buyer’s business, existing tools, and workflow"
+  alt="Earlier Atlas-Beren inquiry form with fields for the buyer’s business, existing tools, and workflow"
   width={1440}
   height={1132}
-  caption="The form asks where work gets stuck and which tools the business already uses."
+  caption="Earlier release. The walkthrough form asked where work stalled and which tools the business used."
 />
 
-Before sending an inquiry through Resend, the Next.js route checks the request’s origin, content type, size, required fields, email address, and selected interests. A spam trap filters automated submissions. The form shows a confirmation only after Resend accepts the request. If Resend gives no clear answer, the form tells the visitor it couldn’t confirm delivery.
+Before sending an inquiry through Resend, the Next.js route checked the origin, content type, size, required fields, address, and selected interests. A spam trap filtered automated submissions. The form confirmed delivery only after Resend accepted the request and reported uncertain delivery when the provider gave no clear answer.
 
 <div id="build-a-consistent-experience"></div>
 
 ## Shared pricing and page design
 
-The pricing, onboarding, and product pages all read prices and subscription terms from the same source. The site publishes canonical URLs, structured data, a sitemap, and robots directives.
+The pricing, onboarding, and product pages shared one source for subscription terms. The release included canonical URLs, structured data, a sitemap, and robots directives.
 
-The same paper, ink, and gold palette carries through the product pages, pricing, and inquiry forms on desktop and mobile.
+The same paper, ink, and gold palette carried through the product pages, pricing, and inquiry forms on desktop and mobile.
 
 ## Evidence and current scope
 
-As of October 2, 2026, automated checks covered demo steps, inquiry validation, topic selection, analytics filtering, and email-provider errors. A September 30 production build passed, along with nine checks covering the steps from finding a product to sending an inquiry. The review covered the pricing page on desktop and onboarding on mobile. It did not confirm a production deployment or measure how many visitors became paying customers.
+By October 2, 2026, automated checks for that release covered demo steps, inquiry validation, topic selection, analytics filtering, and email-provider errors. A September 30 build passed, along with nine checks covering the steps from finding a product to sending an inquiry. The review covered desktop pricing and mobile onboarding. Conversion into paid work was outside its scope.

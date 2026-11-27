@@ -1,4 +1,5 @@
 import { defineCollection, z } from "astro:content";
+import { projectStatuses } from "../data/project-status";
 
 const caseStudies = defineCollection({
   type: "content",
@@ -30,6 +31,17 @@ const technicalProjects = defineCollection({
   schema: z.object({
     title: z.string(),
     focus: z.string().optional(),
+    status: z.enum(projectStatuses).optional(),
+    subtitle: z.string().optional(),
+    tagline: z.string().optional(),
+    audience: z.string(),
+    commercialValue: z.string(),
+    validation: z.string(),
+    lifecycle: z.object({
+      order: z.number(),
+      stage: z.string(),
+      description: z.string(),
+    }).optional(),
     summary: z.string(),
     why: z.string(),
     constraints: z.array(z.string()),

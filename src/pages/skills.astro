@@ -1,118 +1,37 @@
 ---
 import Base from "../layouts/Base.astro";
-
-const capabilities = [
-  {
-    title: "Evaluating AI coding tools",
-    description: "In Parallax, I compare attempts on the same task and keep the failed checks in the results. That lets me ask whether faster delivery also held up on quality and cost.",
-    evidence: "See a benchmark in Parallax",
-    href: "/technical-projects/parallax"
-  },
-  {
-    title: "Debugging AI agents",
-    description: "In Nightglass, I traced a sample support request that reached the wrong queue. I replayed the same input with a routing change and compared which checks passed.",
-    evidence: "Follow the trace in Nightglass",
-    href: "/technical-projects/nightglass"
-  },
-  {
-    title: "Contractor accounts",
-    description: "After I won Walmart’s emergency lighting work for Kansas Electric, I stayed on as Walmart’s contact and oversaw the project managers in the Midwest and Southeast.",
-    evidence: "How I won the Walmart project at Kansas Electric",
-    href: "/work/kansas-electric"
-  },
-  {
-    title: "Sales and marketing",
-    description: "I led Kansas Electric’s rebrand, designed signs and billboards, and ran its digital ads on about $5,000 a month.",
-    evidence: "Marketing at Kansas Electric",
-    href: "/work/kansas-electric#taking-ownership-of-marketing"
-  },
-  {
-    title: "Multi-site installations",
-    description: "At Vale, I checked which restaurants were ready for installation and scheduled crews with our four field supervisors and subcontractors.",
-    evidence: "How I led field operations at Vale",
-    href: "/work/program-delivery-at-scale"
-  },
-  {
-    title: "Job costing",
-    description: "In ABS Console, a contractor can open the margin report for a job and see the invoices, labor entries, and material costs behind the total.",
-    evidence: "How ABS Console calculates job profit",
-    href: "/abs-tooling#connected-profit-and-costs"
-  },
-  {
-    title: "Testing workflow changes",
-    description: "I built a way to test a rule change against up to 50 past inputs in ABS Console. The owner can see what happened on each run and which actions the current and proposed rules would take.",
-    evidence: "Explore automation in ABS Console",
-    href: "/abs-tooling#automation"
-  },
-  {
-    title: "Backup and recovery",
-    description: "I restored an encrypted ABS Console backup in a separate test environment to check that I could recover the sample records.",
-    evidence: "How I tested migration and recovery",
-    href: "/abs-tooling#migration-and-recovery"
-  }
-];
-
-const toolGroups = [
-  {
-    title: "Applications and interfaces",
-    tools: ["JavaScript / TypeScript", "React / Next.js", "Node.js", "PWAs", "React Query / Zod"]
-  },
-  {
-    title: "Data and integrations",
-    tools: ["SQL / PostgreSQL", "Supabase / RLS", "REST APIs / OAuth", "Stripe / QuickBooks / Xero", "Gmail / Microsoft Graph", "Python"]
-  },
-  {
-    title: "AI and automation",
-    tools: ["OpenAI API", "Vercel AI Gateway", "Google Cloud / Vertex AI", "OCR / vision", "MCP tools", "Scheduled workflows"]
-  },
-  {
-    title: "Testing and deployment",
-    tools: ["Vitest / Playwright", "PostgreSQL policy tests", "GitHub CI/CD", "Vercel", "C# / .NET"]
-  }
-];
+import { skillGroups } from "../data/skills";
 ---
-
-<Base title="Software, Sales & Operations Skills | Eric Martin" description="Examples from Eric Martin’s work with AI evaluation in Parallax, agent tracing in Nightglass, contractor software, sales, and multi-site field operations.">
-  <section class="page-heading">
-    <div class="page-container">
-      <div class="max-w-4xl">
-        <h1 class="page-title">Sales, operations,<br />and software.</h1>
-      </div>
-
-      <div class="mt-12 grid gap-x-12 gap-y-0 border-b border-border md:grid-cols-2 lg:mt-16 lg:gap-x-16">
-        {capabilities.map((capability) => (
-          <article class="capability flex flex-col border-t border-border py-8 sm:py-10">
-            <h2 class="max-w-sm text-2xl font-semibold text-ink">{capability.title}</h2>
-            <p class="mb-5 mt-5 leading-relaxed text-muted">{capability.description}</p>
-            <a class="text-link mt-auto text-sm leading-relaxed" href={capability.href}>
-              {capability.evidence} <span aria-hidden="true">↗</span>
-            </a>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="pb-16 sm:pb-24">
-    <div class="page-container">
-      <div class="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
-        <div>
-          <h2 class="text-3xl font-semibold text-ink sm:text-4xl">Tools I use</h2>
-        </div>
-        <div class="grid gap-8 sm:grid-cols-2">
-          {toolGroups.map((group) => (
-            <div class="border-t border-border pt-5">
-              <h3 class="text-lg font-semibold text-ink">{group.title}</h3>
-              <ul class="mt-4 flex flex-wrap gap-2" aria-label={group.title}>
-                {group.tools.map((tool) => (
-                  <li class="rounded-md border border-border bg-white/70 px-2.5 py-1.5 text-xs font-medium text-ink">{tool}</li>
-                ))}
-              </ul>
+<Base title="Sales, Leadership & Technology Skills | Eric Martin" description="How I apply consultative sales, strategic account development, national program delivery, and enterprise AI systems in customer work.">
+  <div class="page-container-mid page-heading">
+    <header>
+      <p class="eyebrow">Skills</p>
+      <h1 class="page-title mt-4">How I win work and deliver it.</h1>
+      <p class="page-intro mt-5">I use what I learn on a sales call to shape the proposal, plan the work, and decide which tools the team needs to deliver.</p>
+    </header>
+    <div class="mt-12 border-b border-border lg:mt-16">
+      {skillGroups.map((group) => (
+        <section class="skill-row">
+          <div>
+            <h2 class="skill-title">{group.title}</h2>
+            <p class="mt-4 leading-relaxed text-muted">{group.description}</p>
+            <div class="mt-4 flex flex-col items-start gap-1">
+              {group.evidence.map((source) => <a class="text-link" href={source.href}>{source.label}</a>)}
             </div>
-          ))}
-        </div>
-      </div>
-
+          </div>
+          <ul class="skill-list" aria-label={group.title}>
+            {group.capabilities.map((skill) => <li>{skill}</li>)}
+          </ul>
+        </section>
+      ))}
     </div>
-  </section>
+  </div>
 </Base>
+<style>
+  .skill-row { display: grid; grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr); gap: clamp(2rem,7vw,6rem); border-top: 1px solid var(--line); padding-block: clamp(2rem,4vw,3rem); }
+  .skill-title { font: 400 clamp(2rem,3.2vw,3rem)/1.1 var(--display); }
+  .skill-list { columns: 2; column-gap: 2rem; font-size: .92rem; align-self: start; }
+  .skill-list li { break-inside: avoid; padding-block: .4rem; border-bottom: 1px solid var(--line); }
+  @media (max-width: 750px) { .skill-row { grid-template-columns: 1fr; gap: 1.2rem; } }
+  @media (max-width: 390px) { .skill-list { columns: 1; } }
+</style>

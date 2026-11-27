@@ -1,0 +1,105 @@
+---
+import Base from "../layouts/Base.astro";
+import { getCollection } from "astro:content";
+import { career } from "../data/career";
+
+const allStudies = await getCollection("case-studies");
+const commercialRoles = career.slice(0, 3).flatMap((role) => {
+  const study = allStudies.find((entry) => role.href === `/work/${entry.slug}`);
+  return study ? [{ role, study }] : [];
+});
+
+const approach = [
+  { title: "Choose the market and account", body: "I look for work we can credibly deliver. At Kansas Electric that meant industrial owners and contractors with electrical infrastructure and automation needs." },
+  { title: "Earn the next conversation", body: "I stay in touch with the people who know my work. A relationship I built at Vale opened the conversation that led to Walmart’s emergency lighting and relay work." },
+  { title: "Understand the customer’s constraint", body: "I ask where time or money is being lost and who feels the effect. At a restaurant, that might be a crew arriving before the store is ready. At a contractor, it might be a bid sitting unread." },
+  { title: "Qualify the opportunity", body: "I work through scope, timing, budget, and who makes the decision. I bring estimators or field leads into the conversation when a promise depends on their judgment." },
+  { title: "Make the value concrete", body: "I connect a proposed change to a decision the customer makes. At Atlas-Beren, a contractor can try a sample estimate and see how the work and price carry through to dispatch and billing." },
+  { title: "Develop the proposal and agreement", body: "I price the scope, make exclusions clear, and work through the buyer’s questions. My field experience helps me discuss the consequences of a change in schedule or crew coverage." },
+  { title: "Own the handoff", body: "I bring the delivery team back to the commitments we made. On the Walmart program, I remained the customer’s contact and oversaw project managers in the Midwest and Southeast." },
+  { title: "Develop the account after delivery", body: "I follow up on the finished work, resolve open issues, and ask what the customer needs next. At Vale, those conversations helped me plan proposals for the next group of stores." },
+] as const;
+---
+
+<Base title="Commercial Experience & Enterprise Sales | Eric Martin" description="My approach to developing accounts, winning industrial electrical work, pricing national installation programs, and selling software and services at Atlas-Beren Systems.">
+  <header class="page-container page-heading commercial-heading">
+    <div>
+      <p class="eyebrow">Business development &amp; strategic relationships</p>
+      <h1 class="page-title mt-5">Commercial <em>experience.</em></h1>
+      <p class="page-intro mt-6">I originate opportunities, earn the customer’s business, and stay involved when the work moves into the field. I’ve done that in industrial contracting, national technology rollouts, and my own software business.</p>
+    </div>
+    <nav class="section-nav" aria-label="Commercial experience sections">
+      <a href="#philosophy">Sales philosophy</a>
+      <a href="#approach">How I pursue business</a>
+      <a href="#experience">Commercial case studies</a>
+    </nav>
+  </header>
+
+  <section id="philosophy" class="section-dark" aria-labelledby="philosophy-heading">
+    <div class="page-container philosophy">
+      <h2 class="eyebrow" id="philosophy-heading">My sales philosophy</h2>
+      <div>
+        <p class="philosophy-lead">Before I discuss a solution, I want to know what is getting in the customer’s way.</p>
+        <p class="philosophy-copy">Where are they losing time? Which commitment would be costly to miss? I’ve been the person answering for a crew, a bid, and a customer deadline. That experience helps me ask better questions, price a realistic scope, and earn the kind of trust that leads to another conversation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="approach" class="page-container section-space" aria-labelledby="approach-heading">
+    <h2 id="approach-heading" class="section-title">From the first conversation to the next opportunity</h2>
+    <ol class="pursuit-list">
+      {approach.map((step) => (
+        <li><h3>{step.title}</h3><p>{step.body}</p></li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="experience" class="experience" aria-labelledby="experience-heading">
+    <div class="page-container section-space">
+      <h2 id="experience-heading" class="section-title">Where I’ve put this into practice</h2>
+      <div class="case-list">
+        {commercialRoles.map(({ role, study }) => (
+          <article>
+            <div>
+              <p class="eyebrow">{study.data.category}</p>
+              <h3><a href={role.href}>{study.data.title}</a></h3>
+            </div>
+            <p>{study.data.summary}</p>
+            <a class="text-link" href={role.href} aria-label={`Read the ${study.data.title} case study`}>Read the case study <span aria-hidden="true">→</span></a>
+          </article>
+        ))}
+      </div>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a class="button-primary" href="/contact">Connect with me</a>
+        <a class="button-secondary" href="/resume">View resume</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .commercial-heading .section-nav { margin-top: 2rem; }
+  .page-title em { color: var(--accent); }
+  .philosophy { display: grid; grid-template-columns: minmax(12rem, .6fr) 1.4fr; gap: 2rem; padding-block: clamp(2.8rem, 5vw, 5rem); }
+  .philosophy .eyebrow { align-self: start; }
+  .philosophy-lead { max-width: 32ch; font: 400 clamp(2.1rem, 3.8vw, 3.45rem)/1.12 var(--display); }
+  .philosophy-copy { margin-top: 1.25rem; max-width: 62ch; line-height: 1.7; color: #c9dbd5; }
+  #approach .section-title { max-width: 23ch; }
+  .pursuit-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4rem; margin-top: 2rem; list-style: decimal; list-style-position: inside; }
+  .pursuit-list li { border-top: 1px solid var(--line); padding-block: 1.45rem 1.8rem; }
+  .pursuit-list li::marker { color: var(--accent); font-weight: 650; }
+  .pursuit-list h3 { display: inline; margin-left: .3rem; font-weight: 600; font-size: 1.13rem; }
+  .pursuit-list p, .case-list article > p { color: var(--muted); line-height: 1.7; }
+  .pursuit-list p { margin-top: .6rem; }
+  .experience { background: #eaf0eb; border-block: 1px solid var(--line); }
+  .case-list { margin-top: 2rem; }
+  .case-list article { display: grid; grid-template-columns: 1fr 1.35fr auto; gap: 2rem; align-items: center; padding-block: 1.5rem; border-block-start: 1px solid #bacac3; }
+  .case-list article:last-child { border-block-end: 1px solid #bacac3; }
+  .case-list h3 { margin-top: .5rem; font: 400 clamp(1.8rem, 2.7vw, 2.65rem)/1.1 var(--display); }
+  .case-list h3 a:hover { color: var(--accent); }
+  @media (max-width: 760px) {
+    .philosophy, .pursuit-list, .case-list article { grid-template-columns: 1fr; }
+    .philosophy { gap: 1rem; }
+    .case-list article { gap: .5rem; }
+  }
+</style>
