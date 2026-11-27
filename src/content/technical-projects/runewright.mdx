@@ -1,0 +1,27 @@
+---
+title: "Runewright"
+focus: "Check a repository’s instructions for agents"
+summary: "I built an offline tool that checks whether a coding agent can find its way around a repository and verify a change."
+why: "An agent following a README can lose time on a release command that no longer exists. A maintainer needs to see which instruction is wrong and where it came from."
+constraints:
+  - "The scanner reads local files and works offline. A maintainer reviews proposed instruction changes before applying them."
+stack:
+  - "TypeScript"
+  - "Node.js"
+  - "Next.js"
+decisions:
+  - "Each finding includes the evidence, confidence level, suggested fix, and estimated effort."
+  - "Low-confidence findings stay visible and carry no score deduction."
+tradeoffs:
+  - "The scan measures what a repository documents. Measuring how well an agent performs a task requires running a separate trial."
+outcome: "A maintainer can take a baseline, review proposed instructions, and rescan the same project to see which findings cleared."
+order: -2
+---
+
+## A release command that went missing
+
+I used a small ledger application as a test case. Its README told contributors to run `npm run release`. Its package manifest declared no such script. Runewright flagged both the mismatch and the missing validation command, giving the maintainer two specific things to fix.
+
+## Reviewing the proposed fix
+
+The generated instructions pointed to the application entry point and asked the maintainer to identify a valid check. After I applied the reviewed instructions, the fixture’s overall score moved from 88 to 89. The missing test command still appeared in the report, so the next person could pick up that work.

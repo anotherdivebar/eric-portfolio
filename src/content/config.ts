@@ -29,6 +29,7 @@ const technicalProjects = defineCollection({
   type: "content",
   schema: z.object({
     title: z.string(),
+    focus: z.string().optional(),
     summary: z.string(),
     why: z.string(),
     constraints: z.array(z.string()),

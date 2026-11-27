@@ -1,0 +1,28 @@
+---
+title: "Nightglass"
+focus: "Trace and replay an agent’s decisions"
+summary: "I built a console for tracing an AI agent’s model and tool calls, investigating a failed check, and replaying the case locally."
+why: "A support agent can finish every step and still send a customer’s request to the wrong queue. A run marked successful gives an engineer little to go on."
+constraints:
+  - "The local demo uses synthetic support cases and a deterministic provider, so replay works without a paid model account."
+stack:
+  - "TypeScript"
+  - "Next.js"
+  - "Node.js"
+  - "SQLite and PostgreSQL"
+decisions:
+  - "The SDK records individual events so a retry, timeout, or failed evaluation can be traced to the step that produced it."
+  - "The console keeps incomplete traces visible and marks checks with missing evidence as incomplete."
+tradeoffs:
+  - "A simulated replay can test a routing change locally. Its time and cost figures are projections from the recorded run."
+outcome: "In a synthetic support case, the trace showed why an access request went to escalation. A simulated replay with the corrected configuration passed all five checks."
+order: -1
+---
+
+## Finding the wrong turn
+
+In the support demo, the agent found the playbook, received approval for a lookup, and returned a valid response. I could follow those steps in one trace. The routing check showed the mistake at the end of the run. The agent chose “escalated” for a request the playbook marked “resolved.”
+
+## Replaying the same request
+
+I kept the recorded input and lookup result, changed the routing configuration, and ran the simulation again. The console showed both outcomes side by side. The route changed to “resolved” and the same evaluation went from four passing checks to five, without calling an outside service.

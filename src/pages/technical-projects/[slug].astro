@@ -23,7 +23,8 @@ const facts = [
   <section class="page-heading">
     <div class="page-container-mid">
       <a class="text-link" href={`/technical-projects#${project.slug}`}>← All projects</a>
-      <header class="mt-10 sm:mt-12">
+      <header class="mt-10 flex items-center gap-3 sm:mt-12 sm:gap-5">
+        {project.data.focus && <img class="h-12 w-12 shrink-0 sm:h-16 sm:w-16" src={`/assets/current-projects/${project.slug}.svg`} alt="" width="64" height="64" />}
         <h1 class="page-title">{project.data.title}</h1>
       </header>
       <div class="mt-10 grid gap-8 border-y border-border py-8 md:grid-cols-2 md:gap-12 sm:mt-12 sm:py-10">

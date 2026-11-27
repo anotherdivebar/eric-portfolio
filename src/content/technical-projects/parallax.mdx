@@ -1,0 +1,30 @@
+---
+title: "Parallax"
+focus: "Measure the impact of AI coding tools"
+summary: "An engineering research workspace for comparing AI-assisted development workflows on the same tasks and examining their quality, delivery time, and cost."
+why: "A shorter pull request cycle can reflect less time in a review queue. An engineering lead evaluating an AI tool also needs to know which tasks succeeded, what broke, and what the attempts cost."
+constraints:
+  - "The sample team dashboard uses synthetic repository activity. The benchmark records come from running checks against prepared submissions."
+stack:
+  - "Next.js, React, and TypeScript"
+  - "Node.js benchmark runner and Docker"
+  - "PostgreSQL and Supabase Auth for shared studies"
+decisions:
+  - "I keep failed attempts in the results and show missing submissions so readers can see how much of a planned study the report covers."
+tradeoffs:
+  - "The benchmark records evaluation time. A claim about time saved writing software needs a separate measurement of authoring time."
+outcome: "In a verification run across eight tasks, all eight reference submissions passed. Each starter missed at least one requirement. The results identify the individual checks behind each verdict."
+order: -3
+---
+
+## What a passing submission means
+
+One task asks for two examples in a delivery API guide. One example must explain how to retry after a rate limit. The other must show how to handle a successful request. The starter guide kept the original endpoint reference but supplied neither example. The revised guide passed both new checks and kept the endpoint reference intact.
+
+Parallax saves each attempt with its task version, submission checksum, and check results. Someone reading the study can trace a reported success back to the file that was tested.
+
+## Designing a team study
+
+A team can register its question, comparison groups, tasks, and measures before the first attempt. The executive report brings the results together with coverage and quality tradeoffs. An engineering lead can change the cost and capacity assumptions to see how the investment estimate moves across scenarios.
+
+[Read the sample executive brief with synthetic data (PDF)](/assets/current-projects/parallax-executive-brief.pdf)

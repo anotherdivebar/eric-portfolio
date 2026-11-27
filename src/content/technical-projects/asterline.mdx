@@ -1,0 +1,37 @@
+---
+title: "Asterline"
+focus: "Track adoption across customer accounts"
+summary: "A workspace for enterprise AI rollouts. Account teams can see where usage is falling, decide who should follow up, and track what happens next."
+why: "A deployment manager can see overall AI usage climb while an individual customer stops using the product ahead of renewal. I wanted the manager to be able to spot that account and find out what happened."
+constraints:
+  - "The demo uses 300 fictional customer accounts across 210 days of usage history."
+stack:
+  - "Next.js, React, and TypeScript"
+  - "SQLite for local demo sessions"
+  - "PostgreSQL and Supabase Auth for organization workspaces"
+decisions:
+  - "I calculate account health from usage, support, renewal timing, and other recorded signals. A reviewer can inspect the contribution of each signal before acting on a recommendation."
+tradeoffs: []
+outcome: "An account owner can trace a recommendation to customer records, approve the work, and carry the follow-up measurement into the next account review."
+order: -4
+---
+
+import ProjectScreenshot from "../../components/ProjectScreenshot.astro";
+
+## An account approaching renewal
+
+Meridian Labs is a fictional customer whose usage has fallen across consecutive reporting periods. The account view puts that trend beside open support issues, the rollout champion, and the renewal date. A deployment manager can check which departments are still active before deciding whom to call.
+
+<ProjectScreenshot
+  src="/assets/current-projects/asterline-command-center.webp"
+  alt="Asterline’s command center flags declining adoption at Meridian Labs above charts of daily active users and account health."
+  width={1440}
+  height={1000}
+  caption="In this fictional portfolio of 300 accounts, 19 need attention. Meridian Labs is first in the review queue."
+/>
+
+An investigation proposes a next step with supporting records, an owner, and a target. Approving and executing the proposal creates an internal task.
+
+## Measuring the follow-up
+
+The demo lets a reviewer run a simulated follow-up and save an executive report. In a connected organization workspace, Asterline compares daily active users across 14 days before the task and 14 complete days after it. If observations are missing, the review stays open. Each saved report preserves the figures and evidence available when the author generated it.

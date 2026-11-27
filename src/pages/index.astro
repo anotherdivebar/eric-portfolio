@@ -2,7 +2,10 @@
 import Base from "../layouts/Base.astro";
 import OptimizedImage from "../components/OptimizedImage.astro";
 import ConsolePreview from "../components/ConsolePreview.astro";
+import { getCollection } from "astro:content";
 
+const currentProjects = (await getCollection("technical-projects", ({ data }) => Boolean(data.focus)))
+  .sort((a, b) => a.data.order - b.data.order);
 const results = [
   { value: "~$2M", label: "in new work I closed in my first 60 days", source: "Kansas Electric", href: "/work/kansas-electric" },
   { value: "~$4M", label: "in annual revenue at Vale Field Services", source: "I helped grow Vale to 35 employees", href: "/work/program-delivery-at-scale" },
@@ -21,27 +24,42 @@ const stories = [
   }
 ];
 ---
-<Base title="Eric Martin | Sales Leadership & Business Development" description="Eric Martin built the sales function at Kansas Electric, led field operations at Vale, and founded Atlas-Beren Systems.">
+<Base title="Eric Martin | AI Projects, Software & Operations" description="Explore Eric Martin’s Asterline, Parallax, Runewright, and Nightglass projects, from tracking AI adoption to tracing an agent’s decisions.">
   <section class="hero section-dark" aria-labelledby="hero-heading">
     <div class="home-hero page-container">
       <div class="hero-copy">
-        <p class="eyebrow ruled-label">Business development &amp; sales leadership</p>
-        <h1 id="hero-heading">I built the sales program at <em>Kansas Electric.</em></h1>
-        <p class="hero-intro">When I joined, the project managers were also handling sales. I took over the contractor accounts, followed up on bids, and kept the sales forecast up to date.</p>
+        <div class="byline">
+          <OptimizedImage src="/eric%202026%20headshot.png" alt="" width="52" height="52" sizes="52px" loading="eager" />
+          <div><p class="byline-name">Eric Martin</p><p>Founder, <a href="/abs-tooling">Atlas-Beren Systems</a></p></div>
+        </div>
+        <h1 id="hero-heading">I build tools for teams adopting <em>AI.</em></h1>
+        <p class="hero-intro">I wanted to know when a customer’s rollout was losing momentum, whether a coding tool saved time, and why an agent made the wrong call. My latest projects grew out of those questions.</p>
         <div class="hero-actions">
-          <a class="button-primary" href="#growth-results">See my results</a>
+          <a class="button-primary" href="#current-projects">Explore the four projects</a>
           <a class="quiet-link" href="/resume">View my resume</a>
         </div>
       </div>
-      <figure class="portrait">
-        <div class="portrait-photo">
-          <OptimizedImage src="/eric%202026%20headshot.png" alt="Eric Martin" width="800" height="1200" sizes="(max-width: 640px) 66px, (max-width: 1000px) 33vw, 354px" loading="eager" decoding="sync" fetchpriority="high" />
-        </div>
-        <figcaption>
-          <span class="portrait-name">Eric Martin</span>
-          <span>Founder, <a href="/abs-tooling">Atlas-Beren Systems</a></span>
-        </figcaption>
+      <figure class="project-preview">
+        <a href="/technical-projects/asterline" aria-label="Read the Asterline project">
+          <img src="/assets/current-projects/asterline-command-center.webp" alt="Asterline’s command center showing adoption trends and accounts flagged for follow-up." width="1440" height="1000" fetchpriority="high" />
+        </a>
+        <figcaption><strong>Asterline</strong><span>Adoption across 300 fictional accounts</span></figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section id="current-projects" class="project-directory" aria-labelledby="current-heading">
+    <div class="page-container">
+      <h2 id="current-heading" class="eyebrow">Current projects</h2>
+      <ul class="current-projects">
+        {currentProjects.map((project) => (
+          <li><a href={`/technical-projects/${project.slug}`}>
+            <img src={`/assets/current-projects/${project.slug}.svg`} alt="" width="38" height="38" />
+            <span class="project-title">{project.data.title}<span aria-hidden="true">↗</span></span>
+            <span class="project-focus">{project.data.focus}</span>
+          </a></li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -76,7 +94,7 @@ const stories = [
   <section id="selected-work" class="product" aria-labelledby="console-heading">
     <div class="page-container section-space product-inner">
       <div class="product-copy">
-        <p class="eyebrow ruled-label">My current work</p>
+        <p class="eyebrow ruled-label">Software for contractors</p>
         <h2 id="console-heading">ABS Console<span>.</span></h2>
         <p class="product-body">I built ABS Console for contractors who estimate, schedule, and bill for field work. On a call from the job, a project manager can point to a valve on the technician’s camera and save the marked image with instructions for the next visit.</p>
         <a class="button-primary" href="/abs-tooling">Explore ABS Console</a>
@@ -99,28 +117,39 @@ const stories = [
   }
   .home-hero {
     display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr);
+    grid-template-columns: minmax(0, .91fr) minmax(0, 1.09fr);
     align-items: center;
     column-gap: clamp(2.5rem, 5vw, 5rem);
     padding-block: clamp(3.25rem, 5.1vw, 5.3rem);
   }
   .ruled-label { display: flex; align-items: center; gap: .85rem; font-size: .78rem; letter-spacing: .13em; }
   .ruled-label::before { content: ""; width: 2.4rem; height: 1px; background: currentColor; flex-shrink: 0; }
-  .hero-copy h1 { margin-top: 1.4rem; font: 400 clamp(4.8rem, 6.9vw, 6.65rem)/.89 var(--display); letter-spacing: -.025em; }
+  .hero-copy h1 { margin-top: 1.4rem; max-width: 14ch; font: 400 clamp(3.9rem, 6.2vw, 5.8rem)/.98 var(--display); letter-spacing: -.025em; }
   .hero-copy h1 em { color: var(--mint); }
   .hero-intro { max-width: 49ch; margin-top: 1.6rem; font-size: clamp(1rem, 1.15vw, 1.08rem); line-height: 1.65; color: #ccdadc; }
   .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.6rem; margin-top: 1.65rem; }
   .quiet-link, .inline-link { display: inline-flex; align-items: center; width: fit-content; min-height: 44px; font-size: .9rem; font-weight: 600; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
   .quiet-link { color: #e3eeed; text-decoration-color: #688785; }
   .quiet-link:hover { color: var(--mint); text-decoration-color: currentColor; }
-  .portrait { width: clamp(248px, 28vw, 354px); max-width: 100%; position: relative; justify-self: center; isolation: isolate; margin-top: .6rem; }
-  .portrait::before { content: ""; position: absolute; z-index: -1; inset: -13px -13px 14px 13px; border: 1px solid #86ada6; }
-  .portrait-photo { position: relative; background: #29444b; }
-  .portrait-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 58%, rgb(10 24 31 / 50%) 81%, rgb(10 24 31 / 96%)); }
-  .portrait-photo :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 32%; filter: saturate(.84); }
-  .portrait figcaption { display: grid; gap: .12rem; position: absolute; bottom: 1.2rem; left: 1.5rem; right: 1rem; color: #e0e8e6; font-size: .875rem; line-height: 1.6; }
-  .portrait-name { color: white; font: italic 2.1rem/1.15 var(--display); }
-  .portrait figcaption a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .byline { display: flex; gap: .8rem; align-items: center; color: #cbdbd8; font-size: .8rem; }
+  .byline :global(img) { width: 52px; height: 52px; border-radius: 50%; border: 1px solid #7c9b95; object-fit: cover; object-position: 50% 28%; }
+  .byline-name { margin-bottom: .15rem; font-weight: 650; color: #f8faf6; font-size: .95rem; }
+  .byline a:hover { text-decoration: underline; }
+  .project-preview { min-width: 0; }
+  .project-preview > a { display: block; padding: clamp(8px, 1.1vw, 16px); border: 1px solid #6a9891; border-radius: .7rem; background: linear-gradient(125deg, #385553, #1f3a3d); box-shadow: 0 16px 40px #09141c50; }
+  .project-preview > a:hover { border-color: var(--mint); }
+  .project-preview img { display: block; width: 100%; height: auto; border-radius: .25rem; }
+  .project-preview figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .25rem .8rem; align-items: baseline; margin-top: .7rem; color: #c3d6d3; font-size: .8rem; }
+  .project-preview figcaption strong { color: #eef7f3; font-weight: 650; }
+  .project-directory { padding-block: 2.3rem 2.75rem; }
+  .current-projects { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.8rem; margin-top: 1rem; }
+  .current-projects li { min-width: 0; border-top: 1px solid #9cb2aa; }
+  .current-projects a { height: 100%; display: grid; grid-template-columns: auto 1fr; align-content: start; align-items: center; gap: .65rem .65rem; padding-block: 1rem .3rem; }
+  .current-projects img { display: block; width: 38px; height: 38px; }
+  .project-title { display: flex; align-items: center; justify-content: space-between; gap: .3rem; font: 400 clamp(1.7rem, 2.5vw, 2.25rem)/1.15 var(--display); }
+  .project-title span { color: var(--accent); font: 1rem/1 system-ui, sans-serif; }
+  .project-focus { grid-column: 1 / -1; color: var(--muted); font-size: .9rem; }
+  .current-projects a:hover .project-title { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
   .results { background: #eff2eb; border-bottom: 1px solid var(--line); }
   .proof-band { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: clamp(1.8rem, 3vw, 2.8rem); }
   .proof-item { display: grid; align-content: start; gap: .7rem; padding-inline: clamp(1.5rem, 3.3vw, 3.4rem); border-left: 1px solid #c7d2ca; }
@@ -156,8 +185,9 @@ const stories = [
   .more-title { font: 400 clamp(1.75rem, 2.7vw, 2.6rem)/1.15 var(--display); }
   .more-work a:hover .more-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; color: var(--accent); }
   @media (max-width: 900px) {
-    .home-hero { grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr); gap: 2rem; }
-    .hero-copy h1 { font-size: clamp(4.15rem, 8.1vw, 4.8rem); }
+    .home-hero { gap: 2rem; }
+    .hero-copy h1 { font-size: clamp(3.45rem, 6.5vw, 4.8rem); }
+    .current-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; }
     .story-section { grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: 2.5rem; }
   }
   @media (max-width: 800px) {
@@ -174,12 +204,8 @@ const stories = [
     .hero-copy h1 { margin-top: 1.2rem; font-size: clamp(3.8rem, 13vw, 5rem); line-height: .96; }
     .hero-intro { max-width: 46ch; margin-top: 1.15rem; }
     .hero-actions { gap: 1.3rem; margin-top: 1.35rem; }
-    .portrait { display: flex; align-items: center; gap: .95rem; justify-self: start; width: auto; margin: 0; }
-    .portrait::before, .portrait-photo::after { display: none; }
-    .portrait-photo { width: 66px; border: 1px solid #64827e; padding: 3px; }
-    .portrait-photo :global(img) { aspect-ratio: 1; object-position: 50% 27%; }
-    .portrait figcaption { position: static; font-size: .8125rem; }
-    .portrait-name { font-size: 1.65rem; }
+    .byline :global(img) { width: 44px; height: 44px; }
+    .project-directory { padding-block: 1.6rem 2rem; }
     .proof-band { grid-template-columns: 1fr; padding-block: .35rem; }
     .proof-item, .proof-item:first-child, .proof-item:last-child { grid-template-columns: minmax(6.5rem, .72fr) 1.6fr; align-items: center; gap: .9rem; border: 0; padding: 1rem 0; }
     .proof-item + .proof-item { border-top: 1px solid #c7d2ca; }
@@ -191,5 +217,11 @@ const stories = [
     .more-work { grid-template-columns: 1fr; }
     .more-work a + a { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
     .more-work a { padding-block: 1.3rem; }
+  }
+  @media (max-width: 480px) {
+    .current-projects { grid-template-columns: 1fr; gap: 0; }
+    .current-projects a { grid-template-columns: 38px 1fr; gap: .15rem .9rem; padding-block: .9rem; }
+    .current-projects img { grid-row: span 2; }
+    .project-focus { grid-column: 2; }
   }
 </style>

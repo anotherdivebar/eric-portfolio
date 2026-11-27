@@ -2,23 +2,23 @@
 import Analytics from "@vercel/analytics/astro";
 import "../styles/global.css";
 const {
-  title = "Eric Martin | Sales Leadership & Business Development",
-  description = "Eric Martin built Kansas Electric’s sales program, led operations at Vale Field Services, and founded Atlas-Beren Systems.",
+  title = "Eric Martin | Software, AI & Operations",
+  description = "Eric Martin’s portfolio of AI tools, contractor software, and sales and field operations work.",
   type = "website",
   noindex = false
 } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const navigation = [
+  { href: "/technical-projects", label: "Projects", active: path.startsWith("/technical-projects") || path === "/eden" },
   { href: "/work", label: "Sales & growth", active: path.startsWith("/work") },
   { href: "/abs-tooling", label: "ABS Console", active: path === "/abs-tooling" },
-  { href: "/technical-projects", label: "Projects", active: path.startsWith("/technical-projects") || path === "/eden" },
   { href: "/about", label: "About", active: ["/about", "/skills"].includes(path) || path.startsWith("/blog") },
   { href: "/resume", label: "Resume", active: path === "/resume" }
 ];
 const moreWork = [
+  { href: "/technical-projects", label: "Projects & engineering" },
   { href: "/work", label: "Sales & growth results" },
   { href: "/abs-tooling", label: "ABS Console" },
-  { href: "/technical-projects", label: "Projects & engineering" },
   { href: "/skills", label: "Skills" },
   { href: "/resume", label: "Resume" },
   { href: "/blog", label: "Field notes" }
