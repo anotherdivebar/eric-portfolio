@@ -166,6 +166,39 @@ test("each Alder Bend stage shows its own captioned Console screenshot", async (
   }
 });
 
+test("the Alder Bend tour connects its seven stops to distinct decisions and screenshot details", () => {
+  const $ = pages.get("/abs-tooling/account-walkthrough");
+  const tour = $("account-tour");
+  assert.equal(tour.length, 1, "Missing account tour");
+  const stops = tour.find("section.chapter");
+  assert.deepEqual(stops.map((_, el) => $(el).attr("id")).get(), walkthroughStages);
+  for (const control of ["prev", "next"]) {
+    const button = tour.find(`button[data-tour-${control}]`);
+    assert.ok(button.length, "Missing tour button: " + control);
+    assert.ok(button.attr("aria-label") || button.text().trim(), "Tour button needs an accessible name: " + control);
+  }
+  assert.ok(tour.find('[data-tour-status]').is('[role="status"], [aria-live="polite"], output'), "Tour progress must be announced");
+
+  const decisions = new Set();
+  for (const el of stops) {
+    const stop = $(el);
+    const id = stop.attr("id");
+    assert.ok($(`nav a[href="#${id}"]`).length, "Missing direct navigation to " + id);
+    assert.equal(stop.closest("[hidden]").length, 0, "Stage unavailable before the tour script runs: " + id);
+    const figure = stop.find("figure.stage-screen");
+    const callout = figure.find(".decision-callout");
+    assert.equal(callout.length, 1, "Expected one decision callout for " + id);
+    const heading = callout.find("h3").text().trim();
+    assert.ok(heading && callout.find("p").text().trim(), "Missing decision or explanation for " + id);
+    assert.ok(!decisions.has(heading), "Repeated decision: " + heading);
+    decisions.add(heading);
+    const target = callout.attr("id") || callout.find("h3").attr("id");
+    assert.ok(target && figure.find(`a[href="#${target}"]`).length, "Screenshot must link to its own decision for " + id);
+    const src = figure.find("img").attr("src");
+    assert.ok(figure.find(`a[href="${src}"]`).length, "Full-size screenshot missing for " + id);
+  }
+});
+
 test("the enterprise AI collection and resume links keep their evidence and status", () => {
   const home = pages.get("/");
   const aiLinks = home("#enterprise-ai ol a").map((_, el) => home(el).attr("href")).get();
