@@ -21,45 +21,52 @@ const stages = [
     id: "prospecting", nav: "Find the plant", title: "A second shift gives the seller a reason to call.",
     body: "Alder Bend Foods has posted an opening for a second-shift packaging supervisor. A seller saves the dated posting in Finder, checks the company’s plant location, and selects the account for CRM. She calls Lena, the packaging manager, with a question about the new shift.",
     record: "First call", detail: "How will finished cases get from the end of Line 2 to shipping when the second shift starts?",
+    screen: { role: "Seller", width: 1264, height: 361, alt: "Finder shows the dated opening for a Line 2 packaging supervisor and a second source confirming the Wichita plant.", caption: "The seller can check where the hiring signal came from and call Lena with a question specific to her line." },
   },
   {
     id: "crm", nav: "Earn the site visit", title: "Lena shows her where the cases pile up.",
     body: "Two operators leave the line to stack pallets whenever cartons back up at the conveyor. Lena wants help, but she has a Monday shipping commitment. The seller records that constraint and earns an introduction to Dev in maintenance. Purchasing will need his sign-off before it can issue an order.",
     record: "Agreed next step", detail: "Thursday site walk with Lena and Dev to measure the bay and confirm the weekend shutdown window.",
+    screen: { role: "Seller", width: 1395, height: 1191, alt: "CRM maps the connection from the seller to Lena to Dev, with the November 17 introduction note open.", caption: "Lena is the seller’s only recorded route to Dev. Bringing both people to the site walk lets maintenance weigh in before the team commits to a design." },
   },
   {
     id: "marketing", nav: "Reach the buying team", title: "A checklist brings a missing requirement into the bid.",
     body: "The seller sends Lena a shutdown-planning checklist from a Console campaign. Lena shares it with Dev, who replies that the shift lead needs hands-on training before the plant can accept the line. The seller records the response on the existing deal. Marketing can follow the campaign’s role, and the estimator has a requirement straight from the buyer.",
     record: "Added to scope", detail: "Include operator training in the Sunday handover. Dev will witness the acceptance run.",
+    screen: { role: "Seller", width: 1180, height: 793, alt: "The Line 2 shutdown checklist campaign records one buyer response about Sunday training.", caption: "The seller can see what the checklist prompted. Dev’s reply gives the estimator a specific commitment to price into the bid." },
   },
   {
     id: "operations", nav: "Price and win the work", title: "Purchasing can see exactly what it is buying.",
     body: "At the site walk, the estimator lays a single pallet station onto the bay photo and prices a second station as an option. Lena chooses one to keep the forklift aisle clear. After the supplier confirms its price, purchasing accepts the revised quote for equipment, installation, commissioning, and training. The seller marks the opportunity won in CRM.",
     record: "Accepted quote", detail: `${usd.format(acceptedPrice)} before tax for one station, with a ${usd.format(deposit)} deposit.`,
+    screen: { role: "Seller", width: 1305, height: 1103, alt: "Accepted Line 2 estimate showing the $140,000 single-station choice, the $154,000 two-station option, and a planned margin of 20%.", caption: "The seller can show purchasing exactly what the second station would add. The accepted quote keeps the aisle clear and gives delivery a $140,000 scope to work from." },
   },
   {
     id: "projects", nav: "Commit the crew", title: "The shutdown promise becomes the project schedule.",
     body: "The project manager reviews the won deal and links the delivery project to the accepted estimate and its job. She checks the crew’s other bookings before confirming the weekend with Lena. Dev owns the Friday evening release of the line. The commissioning lead owns Sunday’s test run and operator training.",
     record: "Friday installation depends on", detail: "Control panel received, crew available, and Line 2 released by maintenance.",
+    screen: { role: "Project manager", width: 1512, height: 946, alt: "The project’s Next 7 days list shows the panel check and Friday line release as prerequisites for installation, followed by Sunday training.", caption: "Before promising the weekend to Lena, the project manager checks the two things the installation crew needs — the panel at the dock and Dev’s release of Line 2." },
   },
   {
     id: "automation", nav: "Resolve the delivery exception", title: "The supplier says the panel arrived. Receiving still needs to find it.",
     body: "On Thursday, the supplier marks the panel delivered while the purchase order still shows one outstanding. A configured rule alerts the receiving lead. He finds the crate at the plant’s other dock, checks the packing slip, and records receipt. Dispatch can now confirm Friday’s visit against the parts on hand.",
     record: "Field closeout", detail: "The crew needs one extra shift to get cases feeding evenly. Dev signs off after the run and training. Line 2 restarts Monday, and the supervisor approves the extra hours against the job.",
+    screen: { role: "Project manager", width: 1305, height: 878, alt: "The workflow run for the Line 2 panel shows a supplier-reported delivery, one unit outstanding, and a notification sent to the receiving lead.", caption: "The project manager can see why receiving was alerted. The supplier reported delivery, but the crew still needs someone at the dock to verify the panel." },
   },
   {
     id: "financial", nav: "Read the job margin", title: "What did Line 2 actually earn?",
     body: `The office issues the ${usd.format(acceptedPrice)} installation invoice, applies the ${usd.format(deposit)} deposit, and records the remaining ${usd.format(acceptedPrice - deposit)} when purchasing pays. The owner can now compare the sold estimate with the invoice and the costs recorded against the same job.`,
+    screen: { role: "Owner", width: 1512, height: 852, alt: "Financial shows $140,000 of revenue, $115,500 in costs, and $24,500 in contribution, with the Line 2 invoice and cost records expanded.", caption: "The owner can open the cost records behind the $24,500 contribution. The approved labor came to $26,500, which explains why the job closed at 17.5% instead of the quoted 20%." },
   },
 ];
 const walkthrough = stages.map((stage) => {
   const module = modules.find((item) => item.id === stage.id);
   if (!module) throw new Error(`Unknown Console module in the account walkthrough: ${stage.id}`);
-  return { ...stage, module };
+  return { ...stage, module, screenUrl: `/assets/abs-console/alder-bend/${stage.id}.webp` };
 });
 ---
 
-<Base title="An Industrial Account from First Call to Job Margin | Atlas-Beren Console" description="Follow fictional Alder Bend Foods through all seven Console modules, from a seller’s first call and an accepted installation quote to the crew’s timecards and the job’s actual margin." type="article">
+<Base title="An Industrial Account from First Call to Job Margin | Atlas-Beren Console" description="See seven Console screenshots from a fictional Alder Bend Foods installation, from the seller’s first lead and plant introduction to the owner’s job margin report." type="article">
   <article>
     <header class="page-container story-hero">
       <nav class="story-links" aria-label="Breadcrumb"><a href="/abs-tooling">Atlas-Beren Console</a><span aria-hidden="true">/</span><a href="/abs-tooling#modules">Module guide</a></nav>
@@ -67,7 +74,7 @@ const walkthrough = stages.map((stage) => {
         <div>
           <p class="eyebrow">Industrial account walkthrough · Fictional example</p>
           <h1 class="page-title">A Friday shutdown at Alder Bend Foods.</h1>
-          <p class="page-intro">A food plant is adding a second shift. It has one weekend to change how it stacks cases and still ship Monday’s orders. Follow the people who win the installation, deliver it, and check what the job earned.</p>
+          <p class="page-intro">A food plant is adding a second shift. It has one weekend to change how it stacks cases and still ship Monday’s orders. Follow the seller, project manager, and owner through seven Console screens using the fictional plant’s records.</p>
           <a class="text-link" href="#financial">Jump to the job margin</a>
         </div>
         <figure>
@@ -89,6 +96,16 @@ const walkthrough = stages.map((stage) => {
               <a class="module-name" href={`/abs-tooling/${stage.id}`}>{stage.module.title}</a>
               <h2 id={`heading-${stage.id}`}>{stage.title}</h2>
               <p class="narrative">{stage.body}</p>
+              <figure class="stage-screen" style={`--screen-ratio: ${stage.screen.width} / ${stage.screen.height}`}>
+                <img src={stage.screenUrl} width={stage.screen.width} height={stage.screen.height} alt={stage.screen.alt} loading="lazy" decoding="async" />
+                <figcaption>
+                  <div class="screen-heading">
+                    <strong>{stage.screen.role}’s view</strong>
+                    <a href={stage.screenUrl} aria-label={`View the ${stage.module.title} screenshot at full size`}>View full size</a>
+                  </div>
+                  <p>{stage.screen.caption}</p>
+                </figcaption>
+              </figure>
               {stage.record && <dl class="handoff"><dt>{stage.record}</dt><dd>{stage.detail}</dd></dl>}
               {stage.id === "operations" && <a class="text-link budget-link" href="/assets/abs-console/palletizing-sample-proposal.pdf">See the earlier budgetary proposal (PDF)</a>}
               {stage.id === "financial" && (
@@ -139,6 +156,14 @@ const walkthrough = stages.map((stage) => {
   .module-name { display: inline-block; padding-block: .25rem; font-weight: 650; }
   .chapter h2 { margin-block: .45rem .85rem; max-width: 28ch; font: 400 clamp(2rem, 3.2vw, 3.3rem)/1.08 var(--display); }
   .narrative, .takeaway { line-height: 1.7; max-width: 68ch; }
+  .stage-screen { position: relative; margin-block: 1.25rem; border: 1px solid var(--line); border-radius: .65rem; background: #fff; }
+  .stage-screen img { display: block; width: 100%; height: auto; border-radius: .65rem .65rem 0 0; }
+  .stage-screen figcaption { padding: .85rem 1rem 1rem; border-top: 1px solid var(--line); font-size: 1rem; line-height: 1.55; }
+  .screen-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .3rem 1rem; }
+  .screen-heading strong { color: var(--night); }
+  .screen-heading a { color: var(--accent); font-size: .9rem; text-decoration: underline; text-underline-offset: .2em; }
+  .screen-heading a::after { content: ""; position: absolute; inset: 0 0 auto; height: auto; aspect-ratio: var(--screen-ratio); border-radius: .65rem .65rem 0 0; cursor: zoom-in; }
+  .stage-screen figcaption p { margin-top: .25rem; }
   .handoff { margin-top: 1rem; padding: .85rem 1.1rem; border-left: 3px solid var(--accent); background: #eaf0eb; }
   .handoff dt { font-weight: 650; }
   .handoff dd { margin-top: .2rem; color: var(--muted); line-height: 1.55; }

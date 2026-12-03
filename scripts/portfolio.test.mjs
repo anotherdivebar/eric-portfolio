@@ -3,10 +3,12 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import test from "node:test";
 import { load } from "cheerio";
+import sharp from "sharp";
 
 const build = "dist";
 const base = "https://eric-portfolio-five.vercel.app";
 const pages = new Map();
+const walkthroughStages = ["prospecting", "crm", "marketing", "operations", "projects", "automation", "financial"];
 
 function readPages(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -114,8 +116,7 @@ test("the account walkthrough connects seven modules to the job’s closeout con
   const $ = pages.get(path);
   assert.ok($, "Missing account walkthrough");
   assert.ok(pages.get("/abs-tooling")(`#customer-journey a[href="${path}"]`).length);
-  const stages = ["prospecting", "crm", "marketing", "operations", "projects", "automation", "financial"];
-  for (const id of stages) {
+  for (const id of walkthroughStages) {
     const modulePath = "/abs-tooling/" + id;
     assert.ok($(`#${id} a[href="${modulePath}"]`).length, "Missing module link for " + id);
     assert.ok(pages.get(modulePath)(`main a[href="${path}#${id}"]`).length, "Missing return link for " + id);
@@ -138,6 +139,31 @@ test("the account walkthrough connects seven modules to the job’s closeout con
   const contribution = closeoutValue("Job contribution");
   assert.equal(contribution, revenue - costs);
   assert.equal(closeoutValue("Contribution margin"), contribution / revenue * 100);
+});
+
+test("each Alder Bend stage shows its own captioned Console screenshot", async () => {
+  const $ = pages.get("/abs-tooling/account-walkthrough");
+  const sources = new Set();
+  for (const id of walkthroughStages) {
+    const figure = $(`section#${id} figure.stage-screen`);
+    assert.equal(figure.length, 1, "Expected one screenshot figure for " + id);
+    const img = figure.find("img");
+    assert.equal(img.length, 1, "Missing screenshot for " + id);
+    const alt = img.attr("alt")?.trim();
+    const caption = figure.find("figcaption").text().trim();
+    assert.ok(alt && caption, "Missing screenshot description or caption for " + id);
+    assert.notEqual(caption, alt, "The caption repeats the image description for " + id);
+
+    const src = img.attr("src");
+    assert.match(src || "", /^\/(?!\/)/, "Screenshot must be local for " + id);
+    const file = decodeURIComponent(new URL(src, base).pathname);
+    assert.ok(!sources.has(file), "Repeated screenshot for " + id);
+    sources.add(file);
+    const { format, width, height } = await sharp(join(build, file)).metadata();
+    assert.ok(["png", "webp", "jpeg", "heif", "avif"].includes(format), "Expected a raster screenshot for " + id);
+    const declaredRatio = Number(img.attr("width")) / Number(img.attr("height"));
+    assert.ok(Math.abs(declaredRatio / (width / height) - 1) < 0.01, "Screenshot dimensions distort " + id);
+  }
 });
 
 test("the enterprise AI collection and resume links keep their evidence and status", () => {
