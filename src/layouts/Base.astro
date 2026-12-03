@@ -19,7 +19,7 @@ const personId = new URL("/#eric-martin", origin).href;
 const navigation = [
   { href: "/", label: "Home", active: path === "/" },
   { href: "/commercial", label: "Commercial Experience", active: path === "/commercial" },
-  { href: "/technical-projects", label: "Technology & AI", active: path.startsWith("/technical-projects") || ["/abs-tooling", "/eden"].includes(path) },
+  { href: "/technical-projects", label: "Technology & AI", active: path.startsWith("/technical-projects") || path.startsWith("/abs-tooling") || path === "/eden" },
   { href: "/work", label: "Case Studies", active: path.startsWith("/work") },
   { href: "/resume", label: "Resume", active: path === "/resume" },
   { href: "/about", label: "About", active: path === "/about" || path === "/skills" || path.startsWith("/blog") },

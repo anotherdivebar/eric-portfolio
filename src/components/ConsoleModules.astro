@@ -1,0 +1,41 @@
+---
+import { modules } from "../data/abs-console";
+---
+
+<section id="modules" class="module-guide" aria-labelledby="modules-heading">
+  <div class="page-container section-space">
+    <div class="module-grid">
+      <header>
+        <h2 id="modules-heading" class="section-title">Explore the seven Console modules.</h2>
+        <p>Prospect Finding and CRM share a sales workspace. Once a customer approves a quote, the team can follow the job through delivery, invoicing, and collection.</p>
+      </header>
+      {modules.map((module) => (
+        <article id={module.id}>
+          <a href={`/abs-tooling/${module.id}`} aria-labelledby={`name-${module.id} outcome-${module.id}`}>
+            <h3 id={`name-${module.id}`}>{module.title}</h3>
+            <p class="outcome" id={`outcome-${module.id}`}>{module.headline}</p>
+            <p class="summary">{module.summary}</p>
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .module-guide { background: #eaf0ea; border-block: 1px solid var(--line); }
+  .module-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; overflow: hidden; border: 1px solid var(--line); border-radius: .75rem; background: var(--line); }
+  .module-grid header, .module-grid a { padding: clamp(1.25rem, 2.2vw, 2rem); }
+  .module-grid header { background: var(--night); color: #f8faf6; }
+  .module-grid h2 { font-size: clamp(2.35rem, 3.4vw, 3.45rem); }
+  .module-grid header p { margin-top: 1rem; color: #d2dfdc; line-height: 1.6; }
+  .module-grid article { background: var(--canvas); }
+  .module-grid a { display: block; height: 100%; }
+  .module-grid a:hover, .module-grid a:focus-visible, .module-grid article:target { background: #f1f7ee; }
+  .module-grid a:focus-visible { outline-offset: -4px; }
+  .module-grid h3 { color: var(--accent); font-size: 1rem; font-weight: 650; text-decoration: underline; text-underline-offset: .22em; }
+  .outcome { margin-block: .85rem .65rem; color: var(--ink); font: 400 clamp(1.6rem, 2.1vw, 2.1rem)/1.07 var(--display); }
+  .summary { color: var(--muted); line-height: 1.55; }
+  @media (max-width: 1099px) { .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .module-grid { grid-template-columns: 1fr; } .module-grid a { padding-block: 1.35rem; } }
+</style>

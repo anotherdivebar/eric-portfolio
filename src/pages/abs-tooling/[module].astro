@@ -1,0 +1,91 @@
+---
+import Base from "../../layouts/Base.astro";
+import OptimizedImage from "../../components/OptimizedImage.astro";
+import { modules } from "../../data/abs-console";
+
+export function getStaticPaths() {
+  return modules.map((item) => ({ params: { module: item.id }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const { visual } = item;
+---
+
+<Base title={`${item.title} | Atlas-Beren Console | Eric Martin`} description={item.summary}>
+  <div class="page-container">
+    <nav class="module-path" aria-label="Breadcrumb">
+      <a href="/abs-tooling">Atlas-Beren Console</a>
+      <span aria-hidden="true">/</span>
+      <a href="/abs-tooling#modules">All seven modules</a>
+    </nav>
+
+    <header class="module-hero">
+      <div class="module-intro">
+        <p class="eyebrow">{item.title}</p>
+        <h1 class="page-title">{item.headline}</h1>
+        <p class="page-intro">{item.summary}</p>
+        <a class="button-primary module-proof" href={item.proof.href}>{item.proof.label}</a>
+      </div>
+      <figure>
+        <a class="capture" href={visual.fullSize ?? visual.src} aria-label={`Open the full-size ${item.title} image`}>
+          <OptimizedImage src={visual.src} alt={visual.alt} width={visual.width} height={visual.height}
+            sizes="(max-width: 820px) 94vw, (max-width: 1264px) 50vw, 640px" loading="eager" fetchpriority="high" />
+        </a>
+        <figcaption><p>{visual.caption}</p><a href={visual.fullSize ?? visual.src}>View full size</a></figcaption>
+      </figure>
+    </header>
+  </div>
+
+  <section id="workflow" class="workflow" aria-labelledby="workflow-heading">
+    <div class="page-container workflow-grid">
+      <div class="example">
+        <p class="eyebrow">Example workflow</p>
+        <h2 id="workflow-heading" class="section-title">{item.example.title}</h2>
+        <p>{item.example.body}</p>
+      </div>
+      <div class="capabilities">
+        <h2>What you can do</h2>
+        <ul>{item.capabilities.map((capability) => <li>{capability}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <nav class="page-container related" aria-labelledby="related-heading">
+    <h2 id="related-heading" class="section-title">Explore another module.</h2>
+    <ul>{modules.filter((other) => other.id !== item.id).map((other) =>
+      <li><a href={`/abs-tooling/${other.id}`}>{other.title}</a></li>
+    )}</ul>
+  </nav>
+</Base>
+
+<style>
+  .module-path, .related ul { display: flex; flex-wrap: wrap; align-items: center; }
+  .module-path { padding-top: 1.5rem; gap: .75rem; color: var(--muted); font-size: .9rem; }
+  .module-path a, figcaption a, .related a { color: var(--accent); text-decoration: underline; text-underline-offset: .22em; }
+  .module-path a, .related a { display: inline-flex; align-items: center; min-height: 44px; }
+  .module-hero, .workflow-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(2rem, 5.5vw, 5.2rem); }
+  .module-hero { padding-block: clamp(2rem, 5vw, 4.5rem); }
+  .module-intro h1 { margin-block: .85rem 1rem; font-size: clamp(3rem, 5.1vw, 4.9rem); line-height: 1.02; }
+  .module-intro .page-intro { max-width: 47ch; }
+  .module-proof { margin-top: 1.45rem; }
+  figure { min-width: 0; }
+  .capture { display: grid; place-items: center; min-height: clamp(11rem, 21vw, 17.5rem); overflow: hidden; padding: clamp(.6rem, 1.4vw, 1.25rem); border-radius: .65rem; background: #1c3439; }
+  .capture :global(img) { display: block; max-width: 100%; max-height: 27rem; width: auto; height: auto; object-fit: contain; border-radius: .2rem; }
+  figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: .4rem 1.1rem; flex-wrap: wrap; padding: .7rem .1rem 0; color: var(--muted); font-size: .9rem; line-height: 1.55; }
+  figcaption p { flex: 1 1 28ch; }
+  figcaption a { white-space: nowrap; }
+  .workflow { border-block: 1px solid var(--line); background: #edf1ea; }
+  .workflow-grid { align-items: start; padding-block: clamp(2.4rem, 5vw, 4.4rem); }
+  .example h2 { margin-block: .65rem .95rem; max-width: 21ch; font-size: clamp(2.15rem, 3.5vw, 3.5rem); }
+  .example > p:last-child, .capabilities li { line-height: 1.65; }
+  .capabilities h2 { margin-bottom: .8rem; font-size: 1.25rem; font-weight: 650; }
+  .capabilities li { padding-block: .7rem; border-top: 1px solid #c8d4cb; }
+  .related { padding-block: 2rem 0; }
+  .related h2 { font-size: 2.2rem; }
+  .related ul { margin-top: .5rem; gap: .1rem 1.35rem; }
+  @media (max-width: 820px) {
+    .module-hero, .workflow-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+    .module-intro h1 { max-width: 19ch; }
+    .capture { min-height: 0; }
+  }
+</style>

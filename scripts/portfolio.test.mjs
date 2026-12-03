@@ -87,6 +87,28 @@ test("homepage preserves commercial positioning and the four distinct performanc
   }
 });
 
+test("all seven Console modules are discoverable and publish their workflow and evidence in HTML", () => {
+  const hub = pages.get("/abs-tooling")("#modules");
+  const ids = ["crm", "prospecting", "marketing", "financial", "projects", "operations", "automation"];
+  const proofUrls = new Set();
+  for (const id of ids) {
+    const path = "/abs-tooling/" + id;
+    assert.equal(hub.find("#" + id).length, 1, "Missing module anchor: " + id);
+    assert.ok(hub.find(`a[href="${path}"]`).length, "Missing module link: " + path);
+    const $ = pages.get(path);
+    assert.ok($, "Missing built page: " + path);
+    assert.ok($("main h1").text().trim() && $("#workflow").text().trim(), "Missing module content: " + path);
+    assert.ok($('main img[src][alt]:not([alt=""])').length, "Missing module visual: " + path);
+    assert.ok($('main a[href="/abs-tooling#modules"]').length, "Missing return link: " + path);
+    const proof = $("main a.module-proof");
+    assert.equal(proof.length, 1, "Expected a proof link on " + path);
+    const href = proof.attr("href");
+    assert.match(href || "", /^(?:https:\/\/|\/(?!\/)).+/, "Missing proof destination: " + path);
+    proofUrls.add(href);
+  }
+  assert.equal(proofUrls.size, ids.length, "Each module needs its own example");
+});
+
 test("the enterprise AI collection and resume links keep their evidence and status", () => {
   const home = pages.get("/");
   const aiLinks = home("#enterprise-ai ol a").map((_, el) => home(el).attr("href")).get();

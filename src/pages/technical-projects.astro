@@ -51,7 +51,7 @@ const projectHref = (project: typeof projects[number]) => project.data.detailUrl
                 {visual?.stack && <ul class="build-stack" aria-label="Selected technologies">
                   {visual.stack.map((item) => (<li>{item}</li>))}
                 </ul>}
-                <a class="build-link" href={projectHref(project)}>{isConsole ? "Inside ABS Console" : "Explore the company site and its earlier demos"}</a>
+                <a class="build-link" href={isConsole ? "/abs-tooling#modules" : projectHref(project)}>{isConsole ? "Explore the seven Console modules" : "Explore the company site and its earlier demos"}</a>
               </div>
               {visual && (
                 <a class="build-stage" href={projectHref(project)} aria-label={`Explore ${project.data.title}`}>
