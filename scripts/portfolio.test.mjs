@@ -109,6 +109,37 @@ test("all seven Console modules are discoverable and publish their workflow and 
   assert.equal(proofUrls.size, ids.length, "Each module needs its own example");
 });
 
+test("the account walkthrough connects seven modules to the job’s closeout contribution", () => {
+  const path = "/abs-tooling/account-walkthrough";
+  const $ = pages.get(path);
+  assert.ok($, "Missing account walkthrough");
+  assert.ok(pages.get("/abs-tooling")(`#customer-journey a[href="${path}"]`).length);
+  const stages = ["prospecting", "crm", "marketing", "operations", "projects", "automation", "financial"];
+  for (const id of stages) {
+    const modulePath = "/abs-tooling/" + id;
+    assert.ok($(`#${id} a[href="${modulePath}"]`).length, "Missing module link for " + id);
+    assert.ok(pages.get(modulePath)(`main a[href="${path}#${id}"]`).length, "Missing return link for " + id);
+  }
+
+  const table = $("main table").filter((_, el) => $(el).text().includes("At closeout"));
+  assert.equal(table.length, 1);
+  const headings = table.find("tr").first().children().map((_, el) => $(el).text().trim()).get();
+  assert.ok(headings.includes("At award"));
+  const closeout = headings.indexOf("At closeout");
+  assert.ok(closeout >= 0);
+  function closeoutValue(label) {
+    const row = table.find("tr").filter((_, el) => $(el).children().first().text().trim() === label);
+    assert.equal(row.length, 1, "Missing closeout row for " + label);
+    return Number(row.children().eq(closeout).text().replace(/[$,%\s]/g, ""));
+  }
+  const revenue = closeoutValue("Installation revenue");
+  const costs = closeoutValue("Total job costs");
+  assert.deepEqual([revenue, costs], [140000, 115500]);
+  const contribution = closeoutValue("Job contribution");
+  assert.equal(contribution, revenue - costs);
+  assert.equal(closeoutValue("Contribution margin"), contribution / revenue * 100);
+});
+
 test("the enterprise AI collection and resume links keep their evidence and status", () => {
   const home = pages.get("/");
   const aiLinks = home("#enterprise-ai ol a").map((_, el) => home(el).attr("href")).get();
