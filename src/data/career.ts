@@ -11,10 +11,10 @@ export interface CareerEntry {
   linkLabel: string;
 }
 
-export const resumeSummary = "I originate industrial and commercial opportunities, develop enterprise customer relationships, and lead the teams that deliver the work. My experience spans electrical contracting, national technology installations, and AI-enabled business software. I use what I learn in customer conversations to shape proposals, plan delivery, and help accounts grow.";
+export const resumeSummary = "I grow revenue by building long-term customer relationships in industrial contracting and national field services. I work with buyers to define the job, price it with the people who will deliver it, and stay involved through closeout. When bid volume outgrew our estimating capacity at Kansas Electric, I built software to help our estimators respond sooner.";
 
 export const resumeUrl = "/Resume%20-%20Eric%20Martin.pdf";
-export const selectedTechnology = "I built the Atlas-Beren website so a buyer can try a sample workflow, compare pricing, and discuss an implementation. My enterprise AI projects explore adoption, evaluation, readiness, and reliability.";
+export const selectedTechnology = "I built the Atlas-Beren website to help buyers evaluate an engagement. My enterprise AI projects include Asterline for identifying adoption risks and Parallax for reviewing the cost and quality of AI-assisted work.";
 
 const [closed, presented, pipeline, annual] = commercialMetrics;
 
@@ -28,7 +28,7 @@ export const career: CareerEntry[] = [
     bullets: [
       "I founded Atlas-Beren Systems. I find prospective customers, lead discovery, set pricing, and write proposals. I stay responsible for scope, delivery, and the customer relationship.",
       "I deliver websites, customer-facing digital infrastructure, and custom software for logistics, service, and healthcare clients.",
-      "I designed and built the seven modules of ABS Console so contractors can follow a prospect through the estimate, job, and invoice. Its AI assistant cites the records behind an answer and requests approval before a change."
+      "I built ABS Console to connect sales, estimating, and delivery. I developed a robotic palletizing planner that turns a proposed equipment layout into an itemized estimate so a seller can explain the scope and price to a buyer."
     ],
     href: "/work/atlas-beren-systems",
     linkLabel: "How I develop business at Atlas-Beren"

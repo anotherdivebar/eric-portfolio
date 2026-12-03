@@ -12,9 +12,9 @@ export const contact = {
 export const positioning = {
   title: "Commercial Growth & Technology Leader",
   hero: "I grow businesses through relationships, strategy, and technology.",
-  label: "BUSINESS DEVELOPMENT / STRATEGIC RELATIONSHIPS / AI & TECHNOLOGY",
-  pageTitle: "Eric Martin | Business Development, Commercial Growth & AI Technology",
-  description: "Eric Martin is a commercial growth and technology leader with experience in enterprise business development, strategic customer relationships, industrial technology, operational leadership, and agentic AI systems.",
+  label: "Industrial sales & business development",
+  pageTitle: "Eric Martin | Revenue Growth, Industrial Sales & Technology",
+  description: "Eric Martin grows industrial accounts through long-term customer relationships and builds sales and estimating tools. Explore his work at Kansas Electric, Vale, and Atlas-Beren Systems.",
 } as const;
 
 interface CommercialMetric {
@@ -40,9 +40,9 @@ interface ExperienceLink {
 }
 
 export const disciplines = [
-  { title: "Commercial Growth", description: "I develop industrial accounts, find the people who own the buying decision, and turn a conversation into a qualified pursuit. At Kansas Electric I carried that work through proposals, negotiations, and award.", href: "/commercial", linkText: "How I pursue business" },
-  { title: "Operational Leadership", description: "I’ve been the person who made the promise and the one the customer called when a site wasn’t ready. At Vale, I led field supervisors, coordinated vendors, trained crews, and checked the work before billing.", href: "/work/program-delivery-at-scale", linkText: "Inside a national rollout" },
-  { title: "Technology & AI", description: "When our bid volume outgrew our estimating capacity, I built an AI-assisted application that cut document review and takeoff preparation from hours to minutes. Estimators checked the quantities and approved the final estimate.", href: "/technical-projects", linkText: "Explore my technology work" },
+  { title: "Earn the next call", description: "A relationship I built at Vale helped me win Walmart’s emergency lighting and relay work at Kansas Electric. I stayed on as Walmart’s contact while our project managers delivered in two regions.", href: "/work/kansas-electric#from-an-existing-relationship-to-a-walmart-project", linkText: "How I won the Walmart work" },
+  { title: "Give estimators time to bid", description: "At Kansas Electric, bid packages were arriving faster than we could review them. I built a tool that cut document review and takeoff preparation from hours to minutes. Our estimators checked the quantities before pricing.", href: "/work/kansas-electric#estimate-accelerator-documents-to-reviewable-take-offs", linkText: "See the estimating tool" },
+  { title: "Stay close through delivery", description: "At Vale, the store manager knew whether a site was ready for an overnight install. Staying in touch helped me move crews to ready stores, resolve issues, and plan the next group of installations with the customer.", href: "/work/program-delivery-at-scale", linkText: "Inside a national rollout" },
 ] as const satisfies readonly ExperienceLink[];
 
 export const industries = [

@@ -1,12 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
-import OptimizedImage from "../components/OptimizedImage.astro";
 import PageContents from "../components/PageContents.astro";
 import AbsWorkflow from "../components/AbsWorkflow.astro";
 import ConsoleDemos from "../components/ConsoleDemos.astro";
 import ConsolePreview from "../components/ConsolePreview.astro";
 import { getEntry } from "astro:content";
-import { modules, stackGroups, integrationNote, consoleStudioUrl } from "../data/abs-console";
+import { modules, stackGroups, integrationNote } from "../data/abs-console";
 const project = await getEntry("technical-projects", "atlas-beren-console");
 if (!project) throw new Error("ABS Console case study is missing.");
 const { Content, headings } = await project.render();
@@ -16,32 +15,40 @@ const moduleScreens: Record<string, { href: string; label: string }> = {
   operations: { href: "/assets/abs-console/operations-dashboard.png", label: "View full-size operations dashboard" },
 };
 ---
-<Base title="Atlas-Beren Console | Contractor Sales and Operations | Eric Martin" description="How I connect a contractor’s prospect research, sales forecast, estimate, field delivery, and job margin in Atlas-Beren Console. Includes nine interactive demos.">
+<Base title="Atlas-Beren Console | Industrial Sales &amp; Estimating | Eric Martin" description="Explore how Eric Martin built Console to qualify industrial accounts, coordinate buyer follow-up, and price installation options. View a sample proposal and try the sales demos.">
   <section class="page-container abs-hero" aria-labelledby="abs-title">
     <a href="/technical-projects" class="text-link">All projects</a>
     <div class="abs-heading-grid">
       <div id="problem">
         <p class="eyebrow mb-3">Flagship platform · {project.data.status}</p>
         <h1 id="abs-title">Atlas-Beren <em>Console.</em></h1>
-        <p id="the-business-problem" class="abs-intro"><span id="problem-heading">When I quote a job, I need to know that the crew can meet the start date and that the terms will cover the work. I built ABS Console to carry that commitment from the first sales conversation through estimating, scheduling, field delivery, and the final invoice.</span></p>
+        <p id="the-business-problem" class="abs-intro"><span id="problem-heading">I built Console around the decisions I’ve had to make in industrial sales. Who at the plant owns the problem? What did we promise on the last call? Can we deliver the job at the price we’re about to quote? The seller, estimator, and project manager can follow the answers from the account record through to job margin.</span></p>
         <div class="mt-6 flex flex-wrap gap-3">
-          <a class="button-primary" href="#ai-studio">Try the demos</a>
-          <a class="button-secondary" href="#customer-journey">Follow the workflow</a>
+          <a class="button-primary" href="#industrial-account-qualification">How I qualify an account</a>
+          <a class="button-secondary" href="#ai-studio">Try the demos</a>
         </div>
       </div>
       <figure class="product-stage">
-        <a class="product-frame" href={`${consoleStudioUrl}/room-memory`} aria-label="Try the Room Memory demo">
-          <OptimizedImage src="/assets/abs-console/room-memory.jpg" alt="A divider lines up two photos of the same pump. Its housing is gray on the first visit and green on the second." width="810" height="450" sizes="(max-width: 800px) calc(100vw - 70px), (max-width: 1264px) 48vw, 590px" loading="eager" fetchpriority="high" />
-        </a>
-        <figcaption><span>Room Memory · Sample return visit</span><a href={`${consoleStudioUrl}/room-memory`}>Compare the visits</a></figcaption>
+        <fieldset class="site-comparison">
+          <legend class="sr-only">Compare the sample palletizing site and proposed installation</legend>
+          <div class="view-options">
+            <label><input type="radio" name="site-view" value="existing" />Existing site</label>
+            <label><input type="radio" name="site-view" value="proposed" checked />Proposed installation</label>
+          </div>
+          <div class="product-frame">
+            <img class="existing-site" src="/assets/abs-console/palletizing-site.webp" width="1128" height="752" alt="A case conveyor ends beside an open bay on the plant floor." />
+            <img class="proposed-site" src="/assets/abs-console/palletizing-concept.webp" width="1128" height="752" fetchpriority="high" alt="The same bay with a proposed robot, guarded pallet station, and control panel beside the conveyor." />
+          </div>
+        </fieldset>
+        <figcaption><span>Illustrative palletizing bid</span><a href="/assets/abs-console/palletizing-sample-proposal.pdf">Read the sample proposal (PDF)</a></figcaption>
       </figure>
     </div>
     <dl class="abs-facts"><div><dt>My role</dt><dd>As founder of <a class="underline underline-offset-2" href="/work/atlas-beren-systems">Atlas-Beren Systems</a>, I shaped the offer, designed the interface, and built the underlying data model.</dd></div><div><dt>Built for</dt><dd>{project.data.audience}</dd></div></dl>
-    <nav class="section-nav mt-8" aria-label="ABS Console sections"><a href="#ai-studio">AI Studio</a><a href="#customer-journey">Workflow</a><a href="#modules">Modules</a><a href="#full-stack">Technology</a><a href="#engineering">Engineering</a><a href="#delivery-and-boundaries">Current scope</a></nav>
+    <nav class="section-nav mt-8" aria-label="ABS Console sections"><a href="#customer-journey">Workflow</a><a href="#ai-studio">AI Studio</a><a href="#modules">Modules</a><a href="#full-stack">Technology</a><a href="#engineering">Engineering</a><a href="#delivery-and-boundaries">Current scope</a></nav>
   </section>
 
-  <ConsoleDemos />
   <AbsWorkflow />
+  <ConsoleDemos />
 
   <section id="modules" class="module-section" aria-labelledby="modules-heading">
     <div class="page-container section-space">
@@ -144,9 +151,16 @@ const moduleScreens: Record<string, { href: string; label: string }> = {
   .abs-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; margin-top: clamp(2rem, 4vw, 3rem); padding-top: 1.5rem; border-top: 1px solid var(--line); }
   .abs-facts dt { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   .abs-facts dd { margin-top: .5rem; font-size: .92rem; line-height: 1.6; }
-  .product-stage { min-width: 0; padding: clamp(.85rem, 2.5vw, 2.25rem) clamp(.85rem, 2.5vw, 2.25rem) 0; border-radius: 1rem; background: linear-gradient(145deg, #275354, var(--night) 82%); }
+  .product-stage { min-width: 0; padding: clamp(.85rem, 2vw, 1.5rem) clamp(.85rem, 2vw, 1.5rem) .25rem; border-radius: 1rem; background: linear-gradient(145deg, #275354, var(--night) 82%); }
+  .site-comparison { min-width: 0; }
+  .view-options { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; margin-bottom: .65rem; }
+  .view-options label { display: inline-flex; align-items: center; gap: .45rem; min-height: 36px; cursor: pointer; font-size: .9rem; color: #fff; }
+  .view-options input { accent-color: var(--mint); }
+  .view-options input:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
   .product-frame { display: block; overflow: hidden; border: 1px solid #829e99; border-radius: .55rem; box-shadow: 0 .8rem 2rem #07191d4d; }
   .product-frame :global(img) { display: block; width: 100%; height: auto; }
+  .product-frame .existing-site, .site-comparison:has([value="existing"]:checked) .proposed-site { display: none; }
+  .site-comparison:has([value="existing"]:checked) .existing-site { display: block; }
   .product-stage figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .15rem 1rem; padding-block: .35rem; color: #d4e3de; font-size: .8rem; }
   .product-stage figcaption a { display: inline-flex; align-items: center; min-height: 40px; color: var(--mint); font-weight: 600; }
   .product-stage a:focus-visible { outline-color: var(--mint); }

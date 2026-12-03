@@ -1,4 +1,4 @@
-/** Portfolio copy checked against ABS Console at c4e5a79 (November 19, 2026). */
+/** Portfolio copy checked against ABS Console at 7c7c64a (December 2, 2026). */
 export const consoleStudioUrl = "https://atlas-beren-agent-console.vercel.app/demos";
 
 export const modules = [
@@ -6,7 +6,7 @@ export const modules = [
     id: "crm",
     title: "CRM & revenue management",
     capabilities: [
-      "Configure deal stages, assign owners, and keep an activity history for each account.",
+      "Map the people involved in a purchase, from the technical decision-maker to the operations sponsor and purchasing contact. The shared follow-up list shows overdue conversations and deals missing a next step.",
       "Build sales reports from custom fields and formulas. Open the deals behind a total and save the view to a dashboard.",
       "Set sales quotas and record what managers have committed to. Each rep can submit a forecast and schedule their own reports.",
       "Compare the buyer’s request with the scope and exclusions in the draft quote. Review the passages behind a possible conflict.",
@@ -20,7 +20,7 @@ export const modules = [
       "Search a territory with Overture Maps, filter for relevant businesses, and save the search.",
       "Save the source and date behind each finding. Compare a prospect with customers whose completed jobs earned more than their recorded costs, then check the fit with the buyer.",
       "Record who a contact is and check their email separately with Hunter.",
-      "Track company news and send reviewed research to the CRM or a marketing campaign. Research can cover a website, social media, or a specific business workflow.",
+      "In the ABS industrial workspace, review dated sources and choose whether to pursue a company as a customer or a referral partner. After a discovery meeting, record what the buyer needs and the basis for any deal value.",
     ],
   },
   {
@@ -57,7 +57,7 @@ export const modules = [
     id: "operations",
     title: "Connected Operations & CMMS",
     capabilities: [
-      "Measure a scaled drawing. When pricing the job, check suggested changes to labor or material waste against similar completed jobs.",
+      "Build an estimate from measured quantities, supplier prices, and labor allowances. Review which lines still need evidence. Give the buyer a presentation with scope, options, and price while keeping costs and margin in the estimator’s worksheet.",
       "Use Supplier Finder to compare quotes for an outstanding purchase line. Check the cost and expected arrival against the job’s dates before drafting a purchase.",
       "When a supplier or subcontractor changes a date, compare the cost of expediting with moving the visits. Review replacement crews and arrival windows together before saving the schedule.",
       "Record a narrated walkthrough for office review, or call the project manager from the job. The manager can point at equipment on camera and save a marked still with the agreed next step.",

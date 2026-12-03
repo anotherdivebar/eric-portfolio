@@ -2,14 +2,14 @@
 title: "Atlas-Beren Console"
 status: "Public Demo"
 audience: "Contractor owners, sales teams, estimators, project managers, dispatchers, and field technicians."
-commercialValue: "Winning the right job means knowing what the crew can deliver, which materials are available, and what the quoted terms will do to cash."
-validation: "The public AI Studio has nine interactive demos using fictional jobs and accounts. The engineering notes document reviewed edits, quote handoffs, source-linked job costs, and an isolated backup restoration."
+commercialValue: "A seller can trace an industrial lead to its source, plan the next buyer conversation, and show how the price changes when the customer changes the scope."
+validation: "The public AI Studio has nine demos using sample jobs and accounts. The sample palletizing proposal shows the estimator’s customer output. I also tested the industrial CRM and referral handoffs with synthetic accounts on the production database and rolled back the test records."
 lifecycle:
   order: 5
   stage: "Apply AI to operations"
-  description: "Carry a customer request through a reviewed quote, a scheduled visit, and a bill."
-summary: "I built ABS Console so contractors can compare bids against the crew and cash they have, get a project manager’s decision on a field video call, and trace the final invoice back to the quote."
-why: "An estimate can lose its connection to the original sales conversation or the final invoice. The team needs those records when a customer asks what they agreed to or why a bill changed."
+  description: "Use sourced research to prepare for discovery and a reviewed estimate to explain the offer."
+summary: "I built ABS Console to help a seller decide whom to call, prepare a proposal the customer can compare, and see what the work earned after delivery. The sample palletizing proposal shows how a change in scope affects an industrial bid."
+why: "The person pricing the work needs to know what the buyer asked for. The person following up needs to know who makes the decision and which questions are still open."
 constraints:
   - "Keep each organization’s records private and let it grant an agency access"
   - "Keep the source record and the person who approved each change"
@@ -40,6 +40,20 @@ order: 0
 detailUrl: "/abs-tooling"
 ---
 
+## Industrial account qualification
+
+I built Industrial Finder for my own prospecting at Atlas-Beren. It keeps a dated source beside each finding, so I can check why a plant might need help and prepare a question for the first call. I can save a contractor as a potential customer or add an integrator to the referral-partner list.
+
+After discovery, I can record the buyer’s problem, who makes the decision, and what we agreed to do next. A deal can stay unpriced until I have a basis for an amount. In the sales workspace, the team can name its technical, operations, and purchasing contacts and see which conversations need follow-up.
+
+## From site walk to proposal
+
+Consider a plant comparing one pallet position with two. In Robot Cell Planner, I can place each layout on a calibrated site photo and show the buyer how a second position changes the footprint, installation work, and budget. The photo supports a discussion about fit. The final design still needs surveyed dimensions and the chosen equipment specifications.
+
+The selected configuration carries its quantities and assumptions into the estimator. I can check which costs depend on a supplier allowance or an unconfirmed crew estimate before I commit to a price. The same review works on general estimates. The customer presentation opens with the scope I’m quoting and shows priced options and exclusions. My internal worksheet retains rates, supplier evidence, and margin.
+
+[Read the sample palletizing proposal (PDF).](/assets/abs-console/palletizing-sample-proposal.pdf)
+
 ## Connected records and handoffs
 
 The console links original records by ID. When a deal closes, the team can keep using its existing project. An invoice imported from accounting can link back to the original, but a matching name or amount alone isn’t enough to join the two.
@@ -49,6 +63,8 @@ If the link is missing or two records disagree, someone has to check them. The c
 ## Revenue decisions with evidence
 
 Once a rep submits a forecast, that version stays on file. A manager can look back and see which deals actually closed. Scheduled reports also preserve their filters, dates, and underlying figures.
+
+In the industrial acquisition report I can follow accounts from research through meetings and qualified opportunities. Alongside the forecast, I can open linked financial records to see the contract we booked and how much the customer has paid.
 
 Before a rep promises a start date, they can compare up to three open deals with draft estimates. The comparison shows which combinations the crew can cover, when materials would run short, and what a larger deposit would do for cash. The rep can carry the chosen terms into the draft quote for review.
 
