@@ -4,6 +4,7 @@ import { join, relative, sep } from "node:path";
 import test from "node:test";
 import { load } from "cheerio";
 import sharp from "sharp";
+import { evaluateScenario } from "../src/lib/alder-bend-scenario.ts";
 
 const build = "dist";
 const base = "https://eric-portfolio-five.vercel.app";
@@ -197,6 +198,110 @@ test("the Alder Bend tour connects its seven stops to distinct decisions and scr
     const src = figure.find("img").attr("src");
     assert.ok(figure.find(`a[href="${src}"]`).length, "Full-size screenshot missing for " + id);
   }
+});
+
+test("each tour stop offers an account decision and three outcome measures", () => {
+  const $ = pages.get("/abs-tooling/account-walkthrough");
+  for (const id of walkthroughStages) {
+    const stage = $("account-tour").find("section#" + id);
+    const options = stage.find("fieldset[data-scenario-options]");
+    assert.equal(options.length, 1, "Missing decision at " + id);
+    const radios = options.find('input[type="radio"]');
+    assert.deepEqual(radios.map((_, el) => $(el).attr("value")).get().sort(), ["alternate", "reference"]);
+    const labels = new Set();
+    for (const radio of radios.toArray()) {
+      const input = $(radio);
+      assert.equal(input.attr("name"), "choice-" + id);
+      const label = input.closest("label").length
+        ? input.closest("label")
+        : options.find("label").filter((_, el) => input.attr("id") && $(el).attr("for") === input.attr("id"));
+      const text = label.text().trim();
+      assert.ok(text && !labels.has(text), "Missing or repeated choice label at " + id);
+      labels.add(text);
+    }
+    const results = stage.find("[data-scenario-results]");
+    assert.equal(results.length, 1, "Missing outcome summary at " + id);
+    for (const measure of ["relationship", "schedule", "contribution"]) {
+      assert.equal(results.find(`[data-outcome="${measure}"]`).length, 1, `Missing ${measure} at ${id}`);
+    }
+  }
+});
+
+const referenceChoices = Object.freeze(Object.fromEntries(walkthroughStages.map(id => [id, "reference"])));
+
+test("the unplayed estimate and the fully played reference closeout match the job records", () => {
+  const estimate = evaluateScenario({});
+  assert.equal(estimate.answered, 0);
+  assert.equal(estimate.complete, false);
+  assert.deepEqual([estimate.revenue, estimate.cost, estimate.contribution], [140000, 112000, 28000]);
+
+  const closed = evaluateScenario(referenceChoices);
+  assert.equal(closed.answered, 7);
+  assert.equal(closed.complete, true);
+  assert.deepEqual([closed.revenue, closed.cost, closed.contribution, closed.marginPercent, closed.delayHours],
+    [140000, 115500, 24500, 17.5, 0]);
+});
+
+test("revising the shutdown plan changes the cost of a late panel and recovers restart time", () => {
+  const latePanel = { ...referenceChoices, automation: "alternate" };
+  const delayed = evaluateScenario(latePanel);
+  assert.equal(delayed.delayHours, 4);
+  assert.equal(delayed.cost, 116700);
+  assert.equal(delayed.contribution, 23300);
+
+  const recovered = evaluateScenario({ ...latePanel, projects: "alternate" });
+  assert.equal(recovered.delayHours, 0);
+  assert.equal(recovered.cost, 118300);
+  assert.equal(recovered.contribution, 21700);
+
+  const rehearsal = evaluateScenario({ ...latePanel, marketing: "alternate" });
+  assert.equal(rehearsal.cost, delayed.cost + 900);
+  assert.equal(rehearsal.delayHours, 2);
+  assert.deepEqual(evaluateScenario({ ...latePanel, automation: "reference" }), evaluateScenario(referenceChoices));
+});
+
+test("the closeout credit reduces contribution without changing job costs or the restart", () => {
+  const closed = evaluateScenario(referenceChoices);
+  const credit = evaluateScenario({ ...referenceChoices, financial: "alternate" });
+  assert.equal(credit.revenue, closed.revenue - 1500);
+  assert.equal(credit.contribution, closed.contribution - 1500);
+  assert.equal(credit.cost, closed.cost);
+  assert.equal(credit.delayHours, closed.delayHours);
+
+  const partial = evaluateScenario({ financial: "alternate" });
+  assert.equal(partial.answered, 1);
+  assert.equal(partial.complete, false);
+});
+
+test("the first introduction and site walk carry into the closeout relationship", () => {
+  const reference = evaluateScenario(referenceChoices);
+  for (const stage of ["prospecting", "crm"]) {
+    const revised = evaluateScenario({ ...referenceChoices, [stage]: "alternate" });
+    assert.notEqual(revised.relationshipDetail, reference.relationshipDetail);
+    assert.equal(revised.contribution, reference.contribution);
+    assert.equal(revised.delayHours, reference.delayHours);
+  }
+});
+
+test("every complete route produces a reconciled job ledger and the choices can change all three outcomes", () => {
+  let routes = [{}];
+  for (const id of walkthroughStages) {
+    routes = routes.flatMap(route => ["reference", "alternate"].map(choice => ({ ...route, [id]: choice })));
+  }
+  const relationships = new Set();
+  const restartDelays = new Set();
+  const contributions = new Set();
+  for (const choices of routes) {
+    const result = evaluateScenario(choices);
+    assert.ok(result.complete && result.answered === 7);
+    assert.equal(result.contribution, result.revenue - result.cost);
+    assert.equal(result.ledger.reduce((sum, row) => sum + row.amount, 0), result.contribution);
+    assert.ok(Math.abs(result.marginPercent - result.contribution / result.revenue * 100) <= 0.051);
+    relationships.add(result.relationship);
+    restartDelays.add(result.delayHours);
+    contributions.add(result.contribution);
+  }
+  assert.ok(relationships.size > 1 && restartDelays.size > 1 && contributions.size > 1);
 });
 
 test("the enterprise AI collection and resume links keep their evidence and status", () => {

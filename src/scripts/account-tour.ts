@@ -1,3 +1,5 @@
+import { setupAlderBendChoices } from "./alder-bend-play";
+
 class AccountTour extends HTMLElement {
   private listeners?: AbortController;
 
@@ -77,6 +79,11 @@ class AccountTour extends HTMLElement {
       (next.disabled ? previous : next).focus({ preventScroll: true });
     }, { signal });
     window.addEventListener("hashchange", followLocation, { signal });
+
+    setupAlderBendChoices(this, chapters, signal, (index) => {
+      stepTo(index);
+      (next.disabled ? previous : next).focus({ preventScroll: true });
+    });
 
     controls.hidden = false;
     this.setAttribute("data-enhanced", "");
