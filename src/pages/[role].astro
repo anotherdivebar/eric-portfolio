@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+import AiPortfolio from "../components/AiPortfolio.astro";
+import Measures from "../components/Measures.astro";
+import StudyList from "../components/StudyList.astro";
+import RoleNav from "../components/RoleNav.astro";
+import { roles } from "../data/roles";
+export function getStaticPaths() {
+  return Object.entries(roles).map(([id, role]) => ({ params: { role: id }, props: { role } }));
+}
+const { role } = Astro.props;
+---
+<Base title={`${role.label} Experience | Eric Martin`} description={role.description}>
+  <div class="page-container-mid page-heading">
+    <header><a class="text-link" href="/experience">← Experience</a>
+      <p class="eyebrow mt-6">{role.label} / Eric Martin</p>
+      <h1 class="page-title mt-3">{role.headline}</h1><p class="page-intro mt-5">{role.description}</p>
+      <a href={role.next.href} class="text-link mt-4">{role.next.label} <span aria-hidden="true">→</span></a>
+    </header>
+    <div class="mt-9"><Measures ids={role.measures}/></div>
+    <section class="editor-section"><h2 class="section-title mb-7">Selected work</h2><StudyList ids={role.cases}/></section>
+    <section><h2 class="section-title mb-6">How I work</h2>
+      <dl class="practice-list">{role.capabilities.map(([name,copy]) => <div><dt>{name}</dt><dd>{copy}</dd></div>)}</dl>
+    </section>
+    <section class="role-section"><h2 class="section-title">Career perspective</h2><p class="page-intro">{role.career}</p>
+      <p><a class="text-link" href="/contact">Discuss a full-time role <span aria-hidden="true">→</span></a></p>
+    </section><RoleNav/>
+  </div>
+  {Astro.params.role === "engineering" && <AiPortfolio/>}
+</Base>

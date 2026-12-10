@@ -96,7 +96,7 @@ const walkthrough = stages.map((stage) => {
       <div class="page-container story-grid">
         <nav class="timeline" aria-label="Tour steps">
           <h2 class="sr-only">Tour steps</h2>
-          <ol>{walkthrough.map((stage, i) => <li><a href={`#${stage.id}`} aria-label={`Step ${i + 1}: ${stage.nav}`}><span class="step-index" aria-hidden="true">{i + 1}</span><span class="step-label">{stage.nav}</span></a></li>)}</ol>
+          <ol>{walkthrough.map((stage, i) => <li><a href={`#${stage.id}`}><span class="step-index">{i + 1}</span><span class="step-label">{stage.nav}</span></a></li>)}</ol>
         </nav>
         <div class="chapters">
           <div class="tour-controls" data-tour-controls hidden>
@@ -113,11 +113,11 @@ const walkthrough = stages.map((stage) => {
                 <div class="screen-frame">
                   <div class="screen-heading">
                     <strong>{stage.screen.role}’s view <span>· Reference job</span></strong>
-                    <a href={stage.screenUrl} aria-label={`View the ${stage.module.title} screenshot at full size`}>View full size</a>
+                    <a href={stage.screenUrl} aria-label={`View full size for ${stage.module.title}`}>View full size</a>
                   </div>
                   <div class="screen-image">
                     <a class="image-link" href={stage.screenUrl} tabindex="-1"><img src={stage.screenUrl} width={stage.screen.width} height={stage.screen.height} alt={stage.screen.alt} loading={i === 0 ? "eager" : "lazy"} decoding="async" /></a>
-                    <a class:list={["hotspot", { "align-end": stage.decision.x > 65 }]} style={`--pin-x: ${stage.decision.x}%; --pin-y: ${stage.decision.y}%`} href={`#decision-${stage.id}`} aria-label={`Go to the decision. ${stage.scenario.prompt}`}>
+                    <a class:list={["hotspot", { "align-end": stage.decision.x > 65 }]} style={`--pin-x: ${stage.decision.x}%; --pin-y: ${stage.decision.y}%`} href={`#decision-${stage.id}`} aria-label={`${i + 1} ${stage.decision.label}. ${stage.scenario.prompt}`}>
                       <span class="pin" aria-hidden="true">{i + 1}</span>
                       <span class="pin-label" aria-hidden="true">{stage.decision.label}</span>
                     </a>

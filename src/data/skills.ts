@@ -12,7 +12,7 @@ export const skillGroups: SkillGroup[] = [
     resume: "Consultative B2B sales, customer acquisition, strategic accounts, proposals, negotiation, and revenue forecasting.",
     description: "I developed electrical contractor and industrial accounts at Kansas Electric. I qualified work with estimating, reviewed open bids with leadership, and kept the customer relationship through project delivery.",
     capabilities: ["Relationship-driven selling", "Enterprise account development", "Strategic account management", "Opportunity origination", "Consultative selling", "Customer acquisition", "Proposal development and RFP pursuit", "Commercial negotiation", "Market development", "Pipeline management", "Revenue forecasting", "Account expansion"],
-    evidence: [{ label: "Winning the Walmart work", href: "/work/kansas-electric" }, { label: "My commercial approach", href: "/commercial" }]
+    evidence: [{ label: "Winning multi-region electrical work", href: "/work/kansas-electric" }, { label: "My commercial approach", href: "/commercial" }]
   },
   {
     title: "Strategic Leadership",
@@ -30,13 +30,13 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "AI & Technical Systems",
-    resume: "Enterprise AI deployment, AI evaluation and orchestration, CRM and ERP systems, business intelligence, governance, and observability.",
+    resume: "Document extraction, permission-aware AI assistants, reviewed automation, offline field reporting, and audit trails.",
     description: "I built ABS Console to connect sales, job delivery, and finance. In Parallax I compare the quality and cost of coding-tool results. In Nightglass I trace a failed agent decision to the step that produced it.",
     capabilities: ["Agentic AI", "Enterprise AI deployment", "AI workflow automation", "AI evaluation", "Agent orchestration", "Enterprise systems architecture", "API integrations", "CRM and ERP systems", "Business intelligence", "Governance and observability"],
     evidence: [{ label: "ABS Console workflows", href: "/abs-tooling" }, { label: "Evaluating coding tools in Parallax", href: "/technical-projects/parallax" }, { label: "Tracing decisions in Nightglass", href: "/technical-projects/nightglass" }]
   },
   {
-    title: "Development & Infrastructure",
+    title: "Software & Systems Architecture",
     resume: "JavaScript, TypeScript, C#/.NET, SQL, PostgreSQL, React, Next.js, Supabase, REST APIs, Git/GitHub, Vercel, RBAC, and RLS.",
     description: "I use TypeScript, React, and PostgreSQL for ABS Console. I tested an encrypted restore with synthetic records and used permission checks to control which workspace records each person can see.",
     capabilities: ["JavaScript and TypeScript", "C# / .NET", "Python and Node.js", "SQL and PostgreSQL", "Next.js and React", "Supabase", "REST APIs and OAuth", "Git and GitHub CI/CD", "Vercel", "Cursor and Codex", "Workflow orchestration", "Role-based access control (RBAC)", "Row-level security (RLS)", "PWAs", "React Query and Zod", "Vitest and Playwright", "Vercel AI Gateway", "OpenAI API, Google Cloud, and Vertex AI", "OCR and computer vision", "MCP tools", "Stripe, QuickBooks, and Xero APIs", "Gmail and Microsoft Graph"],

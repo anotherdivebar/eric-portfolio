@@ -1,0 +1,10 @@
+---
+import { roles } from "../data/roles";
+const path = Astro.url.pathname.replace(/\/$/, "");
+---
+<nav class="role-nav" aria-label="Experience by role">
+  {Object.entries(roles).map(([id,role]) => <a href={`/${id}`} aria-current={path === `/${id}` ? "page" : undefined}>{role.label} <span aria-hidden="true">↗</span></a>)}
+</nav>
+<style>
+.role-nav{display:flex;flex-wrap:wrap;gap:0 1.8rem}.role-nav a{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;color:var(--accent);font-size:.93rem;font-weight:600}.role-nav a:hover,.role-nav [aria-current]{text-decoration:underline;text-underline-offset:4px}
+</style>

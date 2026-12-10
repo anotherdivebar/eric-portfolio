@@ -1,25 +1,78 @@
 ---
 title: "Kansas Electric"
-category: "Industrial sales & market development"
-summary: "I won Walmart’s emergency lighting and relay work in two regions through a relationship I had built at Vale. As our list of opportunities grew, I worked with estimating and project teams to make more bids possible."
-impact: "I developed industrial and commercial accounts, won new work, and kept leadership’s forecast tied to the bids we were actually pursuing."
+subtitle: "Solving a commercial growth bottleneck"
+category: "Business development & applied engineering"
+summary: "Only about 3.6% of tracked opportunities reached bidding. I built an estimating tool that cut document review and takeoff preparation from hours to minutes."
+impact: "Only about 3.6% of the opportunities I tracked reached bidding. I independently built an AI-assisted tool that reduced document review and takeoff preparation from hours to minutes. Estimators checked the quantities and approved the final price."
 bullets:
-  - "Developed accounts with industrial and commercial contractors and business owners"
-  - "Set up the sales process and took on Director of Marketing responsibilities"
-  - "Led the rebrand and advertising campaigns with about $5,000 in monthly ad spend"
-  - "Built tools for estimating, CRM, field reporting, and labor planning"
+  - "Developed industrial and commercial accounts"
+  - "Independently designed and built the estimating application"
 scope: "October 2024 to December 2025"
-ownership: "Director, Business Development & Technical Systems"
+ownership: "Business Development Manager"
 order: 1
+visual:
+  src: "/assets/kse/Estimate%20Parsing%20and%20Take-Off.png"
+  alt: "Estimate Accelerator dictionary settings and quantity review fields"
+  width: 708
+  height: 793
+  caption: "Estimate Accelerator · Internal tool"
 ---
+import WorkflowDiagram from "../../components/WorkflowDiagram.astro";
 import AppShowcaseCard from "../../components/AppShowcaseCard.astro";
 import ProjectScreenshot from "../../components/ProjectScreenshot.astro";
 
-## <span id="from-an-existing-relationship-to-a-walmart-project">How I won the Walmart work</span>
+## Where the bids stopped
 
-<p id="developing-relationships-across-industrial-and-commercial-markets">Walmart needed emergency lighting and relay work at stores in the Midwest and Southeast. A contact I knew from Vale helped me win the work for Kansas Electric. I stayed on as the person Walmart called and oversaw the project managers doing the work in both regions.</p>
+When I compared the opportunities we tracked with the jobs that reached bidding, only about 3.6% made it through. Over 12 months I generated approximately $100M in opportunities, and I won approximately $2M in new business within 60 days. The estimating backlog limited how much of the remaining work we could pursue. In forecast reviews with leadership, I could distinguish work we had found from work our estimating team could actually pursue.
 
-## <span id="building-a-dedicated-sales-function">Why I took over sales</span>
+I worked with estimators on scope and pricing. Reading specifications and schedules and preparing a first takeoff absorbed hours before an estimator could decide what the customer needed. I independently designed and engineered software to do that first pass.
+
+## From bid documents to a reviewed estimate
+
+<WorkflowDiagram label="Estimating workflow" steps={[
+  { title: "Bid documents", detail: "The estimator supplies specifications and schedules, including scanned pages." },
+  { title: "Quantity extraction", detail: "The application extracts text, uses OCR when needed, and flags proposed lines for review." },
+  { title: "Estimator review", detail: "An estimator checks quantities against the source, resolves scope questions, and approves pricing." }
+]} />
+
+
+**Document review and takeoff preparation went from hours to minutes.** The figures for opportunities and wins describe my commercial work. The measured result of the tool was time saved in estimating.
+
+## <span id="estimate-accelerator-documents-to-reviewable-take-offs">Getting quantities out of a bid package</span>
+
+<div class="grid gap-5 md:grid-cols-2">
+  <div class="md:col-span-2">
+    <AppShowcaseCard
+      title="Estimate Accelerator"
+      problem="Before our estimators could price a job, they had to go through the bid documents and pull out the quantities by hand."
+      impact="I built the app to extract a first pass at scope and quantities. Estimators reviewed confidence indicators alongside the source documents, corrected the takeoff, and approved the figures for pricing."
+      stack="PWA, Web Workers, OpenAI Vision with an OCR fallback"
+    />
+  </div>
+</div>
+
+<div id="estimate-accelerator-snapshots" class="grid gap-4 md:grid-cols-2">
+  <ProjectScreenshot
+    src="/assets/kse/Estimate%20Upload.png"
+    alt="Estimate Accelerator upload flow for bid packages and RFP documents"
+    caption="Document intake before upload. The optional market-data panel is unavailable in this capture."
+    width={697}
+    height={810}
+  />
+  <ProjectScreenshot
+    src="/assets/kse/Estimate%20Parsing%20and%20Take-Off.png"
+    alt="Empty takeoff table with columns for quantity, unit, confidence, and source"
+    caption="The takeoff review screen before analysis. Each extracted line has fields for quantity, confidence, and source."
+    width={708}
+    height={793}
+  />
+</div>
+
+## Winning a multi-region electrical program
+
+<p id="developing-relationships-across-industrial-and-commercial-markets">A national retailer needed emergency lighting and relay work at stores in the Midwest and Southeast. A contact I knew from Vale helped me win the work for Kansas Electric. I stayed on as the person the customer called and oversaw the project managers doing the work in both regions.</p>
+
+## <span id="building-a-dedicated-sales-function">Building the sales process</span>
 
 When I joined, project managers were selling the next job while running the current one. I took responsibility for new business and developed relationships with industrial customers, commercial contractors, and owners. I worked with estimating on scope and pricing, pursued proposals with customers, and reviewed open bids with leadership. We kept signed work, opportunities presented to buyers, and the longer-term pipeline in separate totals.
 
@@ -27,15 +80,7 @@ When I joined, project managers were selling the next job while running the curr
 
 I worked with Rensenhouse on industrial project and supply coordination. I also helped develop and position portable 480V power distribution panels. That work gave me a concrete product to discuss with contractors who needed temporary power. In 2025 I attended the Automation Fair in Chicago to learn more about the automation technologies our industrial customers were considering.
 
-## From hours to minutes
-
-I was finding more opportunities than our estimators had time to price. Reading the bid documents and preparing the first takeoff absorbed time before anyone could weigh the job’s scope or risk.
-
-I developed an AI-assisted estimating application that reduced document review and takeoff preparation from hours to minutes. Our estimators checked the proposed quantities against the original documents, resolved questions about scope, and validated the final estimate before it went to a customer.
-
-## <span id="taking-ownership-of-marketing">Billboards, the website, and digital advertising</span>
-
-As Director of Marketing, I led the rebrand, rebuilt the website, and designed our signs and billboards. I ran the online ads on a budget of about $5,000 a month and helped with recruiting.
+I also led marketing initiatives, including the rebrand, website, and advertising.
 
 ## <span id="constraints">Working around crew schedules and patchy connections</span>
 
@@ -51,46 +96,6 @@ As Director of Marketing, I led the rebrand, rebuilt the website, and designed o
       stack="JavaScript PWA, Dexie, IndexedDB, Chart.js"
     />
   </div>
-</div>
-
-<div id="crm-interface" class="grid gap-4 md:grid-cols-2">
-  <div class="md:col-span-2">
-    <ProjectScreenshot
-      src="/assets/kse/CRM%20Main.png"
-      alt="Kansas Electric CRM showing customer accounts and recent sales activity"
-      caption="The main screen shows accounts and recent sales activity together."
-      width={1255}
-      height={942}
-    />
-  </div>
-  <ProjectScreenshot
-    src="/assets/kse/CRM%20Activity.png"
-    alt="Kansas Electric CRM screen for logging a sales call and checking the pipeline"
-    caption="Reps can record a call and see how quickly opportunities are moving."
-    width={901}
-    height={764}
-  />
-  <ProjectScreenshot
-    src="/assets/kse/CRM%20AI%20Assist.png"
-    alt="Kansas Electric CRM AI assistant for narration and structured notes"
-    caption="The assistant turns a spoken update into fields and notes for review."
-    width={605}
-    height={550}
-  />
-  <ProjectScreenshot
-    src="/assets/kse/CRM%20Briefing.png"
-    alt="Kansas Electric customer briefing with account context and early opportunity signals"
-    caption="Before a customer puts a job out for bid, the rep can already see account notes and signs of upcoming work."
-    width={700}
-    height={409}
-  />
-  <ProjectScreenshot
-    src="/assets/kse/CRM%20Debrief.png"
-    alt="Kansas Electric CRM debrief showing next steps and follow-up planning"
-    caption="After a meeting, the rep records what they agreed with the customer and when to call back."
-    width={708}
-    height={419}
-  />
 </div>
 
 ## <span id="field-reports-capture-now-synchronize-later">Filing a report from a site with no signal</span>
@@ -115,8 +120,8 @@ As Director of Marketing, I led the rebrand, rebuilt the website, and designed o
   />
   <ProjectScreenshot
     src="/assets/kse/Field%20Reporting%20Parsed%20Transcript%20Fields.png"
-    alt="Field reporting transcript mapped into structured report fields"
-    caption="The app fills in report fields from the video transcript."
+    alt="Blank field-report form with sections for completed work, materials, risks, and next steps"
+    caption="The review form groups the technician’s report by work completed, materials, risks, and next steps."
     width={515}
     height={605}
   />
@@ -126,43 +131,6 @@ As Director of Marketing, I led the rebrand, rebuilt the website, and designed o
     caption="The technician checks the report before sending it."
     width={523}
     height={539}
-  />
-</div>
-
-## <span id="estimate-accelerator-documents-to-reviewable-take-offs">Getting quantities out of a bid package</span>
-
-<div class="grid gap-5 md:grid-cols-2">
-  <div class="md:col-span-2">
-    <AppShowcaseCard
-      title="Estimate Accelerator"
-      problem="Before our estimators could price a job, they had to go through the bid documents and pull out the quantities by hand."
-      impact="I built the app to extract a first pass at scope and quantities. Estimators reviewed confidence indicators alongside the source documents, corrected the takeoff, and approved the figures for pricing."
-      stack="PWA, Web Workers, OpenAI Vision with an OCR fallback"
-    />
-  </div>
-</div>
-
-<div id="estimate-accelerator-snapshots" class="grid gap-4 md:grid-cols-2">
-  <ProjectScreenshot
-    src="/assets/kse/Estimate%20Upload.png"
-    alt="Estimate Accelerator upload flow for bid packages and RFP documents"
-    caption="An estimator uploads the bid package or request for proposals."
-    width={697}
-    height={810}
-  />
-  <ProjectScreenshot
-    src="/assets/kse/Estimate%20Parsing%20and%20Take-Off.png"
-    alt="Estimate Accelerator parsed take-off showing scope and quantities"
-    caption="The app extracts scope and quantities from the documents."
-    width={708}
-    height={793}
-  />
-  <ProjectScreenshot
-    src="/assets/kse/Estimate%20Confidence%20and%20Intelligence.png"
-    alt="Estimate Accelerator confidence scores and pricing intelligence for review"
-    caption="Confidence scores and past pricing help the estimator check the take-off."
-    width={706}
-    height={822}
   />
 </div>
 

@@ -1,6 +1,7 @@
 ---
-import Analytics from "@vercel/analytics/astro";
-import { contact, positioning } from "../data/profile";
+import { roles } from "../data/roles";
+import { resumeUrl } from "../data/career";
+import { contact, positioning, socialProfiles } from "../data/profile";
 import images from "../data/image-manifest.json";
 import "../styles/global.css";
 
@@ -15,25 +16,19 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const origin = Astro.site!;
 const canonical = new URL(path, origin).href;
 const photo = new URL(images["/eric 2026 headshot.png"].src, origin).href;
+const shareImage = new URL("/images/eric-martin-portfolio.jpg", origin).href;
 const personId = new URL("/#eric-martin", origin).href;
 const navigation = [
   { href: "/", label: "Home", active: path === "/" },
-  { href: "/commercial", label: "Commercial Experience", active: path === "/commercial" },
-  { href: "/technical-projects", label: "Technology & AI", active: path.startsWith("/technical-projects") || path.startsWith("/abs-tooling") || path === "/eden" },
-  { href: "/work", label: "Case Studies", active: path.startsWith("/work") },
+  { href: "/experience", label: "Experience", active: path === "/experience" || path.slice(1) in roles },
+  { href: "/work", label: "Case Studies", active: path.startsWith("/work") || path.startsWith("/abs-tooling") || path.startsWith("/technical-projects") },
+  { href: "/about", label: "About", active: path === "/about" },
   { href: "/resume", label: "Resume", active: path === "/resume" },
-  { href: "/about", label: "About", active: path === "/about" || path === "/skills" || path.startsWith("/blog") },
   { href: "/contact", label: "Contact", active: path === "/contact" },
 ];
-const moreWork = [
-  { href: "/commercial", label: "Commercial experience" },
-  { href: "/work", label: "Case studies" },
-  { href: "/technical-projects", label: "Technology & AI" },
-  { href: "/abs-tooling", label: "Atlas-Beren Console" },
-  { href: "/skills", label: "Skills" },
-  { href: "/eden", label: "Eden" },
-  { href: "/blog", label: "Field notes" },
-];
+const moreWork = Object.entries(roles).map(([id, role]) => ({ href: "/" + id, label: role.label }));
+const viewKind = path.slice(1) in roles ? "Role view" : path.startsWith("/work/") || path.startsWith("/technical-projects/") || path === "/abs-tooling" ? "Case study view" : path === "/resume" ? "Resume view" : undefined;
+const contentId = viewKind ? path.split("/").pop() : undefined;
 const isContact = path === "/contact";
 const structured = {
   "@context": "https://schema.org",
@@ -41,12 +36,12 @@ const structured = {
     {
       "@type": "Person", "@id": personId, name: contact.name, jobTitle: positioning.title,
       url: origin.href, image: photo, email: contact.email, telephone: contact.phone,
-      homeLocation: { "@type": "Place", name: contact.location }, sameAs: [contact.linkedin],
+      homeLocation: { "@type": "Place", name: contact.location }, sameAs: socialProfiles.length ? socialProfiles.map(profile => profile.url) : undefined,
       worksFor: { "@type": "Organization", name: "Atlas-Beren Systems", url: contact.companyUrl },
     },
     {
-      "@type": type === "article" ? "Article" : path === "/contact" ? "ContactPage" : path === "/about" ? "AboutPage" : "WebPage",
-      "@id": canonical + "#content", url: canonical, name: title, description, author: { "@id": personId },
+      "@type": type === "article" ? "Article" : path === "/contact" ? "ContactPage" : (path === "/about" || path === "/") ? "ProfilePage" : "WebPage",
+      "@id": canonical + "#content", url: canonical, name: title, description, mainEntity: path === "/about" || path === "/" ? { "@id": personId } : undefined, author: { "@id": personId },
     },
   ],
 };
@@ -56,6 +51,7 @@ const structured = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin" />
     <meta name="theme-color" content="#101f29" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -63,28 +59,29 @@ const structured = {
     <meta name="author" content={contact.name} />
     {!noindex && <link rel="canonical" href={canonical} />}
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={photo} />
-    <meta property="og:image:alt" content={contact.name} />
-    <meta name="twitter:image" content={photo} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:alt" content={contact.name + " | " + positioning.title} />
+    <meta name="twitter:image" content={shareImage} />
     {!noindex && <script type="application/ld+json" set:html={JSON.stringify(structured).replace(/</g, "\\u003c")} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content="Eric Martin" />
     <meta property="og:locale" content="en_US" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
   </head>
-  <body class="flex min-h-screen flex-col text-ink">
+  <body data-page-path={!noindex ? path : undefined} data-view-kind={viewKind} data-content-id={contentId} class="flex min-h-screen flex-col text-ink">
     <a href="#main-content" class="focus-ring sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:text-ink">Skip to content</a>
     <header class="site-header">
       <div class="page-container header-row">
-        <a href="/" class="wordmark" aria-label="Eric Martin home">
-          <span class="wordmark-symbol" aria-hidden="true">em</span>
-          <span class="wordmark-name">Eric Martin</span>
+        <a href="/" class="wordmark" aria-label={contact.name + " home"}>
+          <span class="wordmark-name">{contact.name}</span>
         </a>
         <nav aria-label="Main navigation" class="desktop-nav">
           {navigation.map((item) => <a href={item.href} class={item.href === "/contact" ? "button-primary" : "nav-link"} aria-current={item.active ? (item.href === path ? "page" : "location") : undefined}>{item.label}</a>)}
@@ -102,13 +99,13 @@ const structured = {
       <div class="page-container">
         <div class="footer-grid">
           <div>
-            <a href="/" class="text-xl font-semibold tracking-tight text-white">Eric Martin<span class="text-mint">.</span></a>
+            <a href="/" class="text-xl font-semibold tracking-tight text-white">{contact.name}<span class="text-mint">.</span></a>
             <p class="mt-2 text-sm">{positioning.title}</p>
             <p class="mt-1 text-sm">{contact.location}</p>
             {!isContact && <p class="mt-3"><a class="text-link underline underline-offset-4" href="/contact">Get in touch</a></p>}
           </div>
           <nav aria-label="More work">
-            <h2 class="eyebrow">Explore</h2>
+            <h2 class="eyebrow">Experience by role</h2>
             <ul class="mt-4 grid gap-2 text-sm">
               {moreWork.map((item) => <li><a class="inline-flex py-1" href={item.href}>{item.label}</a></li>)}
             </ul>
@@ -119,14 +116,15 @@ const structured = {
               <li><a class="break-all" href={`mailto:${contact.email}`}>{contact.email}</a></li>
               <li><a href={contact.phoneHref}>{contact.phone}</a></li>
               <li><a href={contact.companyUrl}>Atlas-Beren Systems ↗</a></li>
-              <li><a href={contact.linkedin}>LinkedIn ↗</a></li>
+              {socialProfiles.map(profile => <li><a href={profile.url} data-social={profile.label}>{profile.label} ↗</a></li>)}
+              <li><a href={resumeUrl} download>Download resume (PDF) ↓</a></li>
             </ul>
           </div>
         </div>
-        <div class="footer-meta"><p>© {new Date().getFullYear()} Eric Martin</p><a href="#main-content">Back to top <span aria-hidden="true">↑</span></a></div>
+        <div class="footer-meta"><p>© {new Date().getFullYear()} {contact.name}</p><a href="#main-content">Back to top <span aria-hidden="true">↑</span></a></div>
       </div>
     </footer>
-    <Analytics />
+    <script>import "../scripts/engagement";</script>
     <script>
       const menus = Array.from(document.querySelectorAll<HTMLDetailsElement>('[data-nav-disclosure]'));
       const closeMenu = (menu: HTMLDetailsElement, restoreFocus = false) => {

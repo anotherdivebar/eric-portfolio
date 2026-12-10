@@ -1,129 +1,18 @@
 ---
 import Base from "../../layouts/Base.astro";
-import OptimizedImage from "../../components/OptimizedImage.astro";
+import StudyList from "../../components/StudyList.astro";
+import { featuredCases } from "../../data/profile";
 import { getCollection } from "astro:content";
-import { commercialMetrics } from "../../data/profile";
-import { career } from "../../data/career";
-
-const caseStudies = (await getCollection("case-studies")).sort((a, b) => a.data.order - b.data.order);
-const professionalStories = career.flatMap((role) => {
-  const study = caseStudies.find((entry) => role.href === `/work/${entry.slug}`);
-  return study ? [{ role, study }] : [];
-});
-const founder = professionalStories.find(({ study }) => study.slug === "atlas-beren-systems");
-const results = professionalStories.flatMap(({ role, study }) => {
-  const metric = study.slug === "kansas-electric" ? commercialMetrics[0]
-    : study.slug === "program-delivery-at-scale" ? commercialMetrics[3] : undefined;
-  return metric ? [{ role, study, metric }] : [];
-});
-const earlierStories = professionalStories.filter(({ role }) => role.id === "quality-solutions" || role.id === "sedgwick-county-911");
-const operatingExamples = caseStudies.filter((study) => !professionalStories.some((story) => story.study === study));
+const others = (await getCollection("case-studies")).filter(entry => !featuredCases.some(id => id === entry.slug)).sort((a,b) => a.data.order - b.data.order);
 ---
-
-<Base title="Commercial & Professional Case Studies | Eric Martin" description="How I built a software business, won industrial electrical work, grew national field accounts, and led complex delivery.">
-  <div class="page-container">
-    <header class="work-intro">
-      <h1 class="page-title">Case <em>studies.</em></h1>
-      <p class="page-intro mt-5">I’ve sold electrical projects, developed national accounts, and started a software business. These are the customers I worked with, the decisions I owned, and the results I can trace.</p>
-    </header>
-
-    {founder && <article class="founder">
-      <div class="founder-copy">
-        <p class="eyebrow">{founder.study.data.category}</p>
-        <h2 class="section-title">{founder.study.data.title}</h2>
-        <p>{founder.study.data.summary}</p>
-        <a href={founder.role.href} class="button-secondary">Read the founder case study</a>
-      </div>
-      <figure class="founder-figure">
-        <div class="pipeline-preview">
-          <OptimizedImage src="/assets/abs-console/sales-pipeline.png" width="1265" height="1523" alt="ABS Console’s sample sales pipeline with opportunities organized by deal stage" sizes="(max-width: 760px) 86vw, (max-width: 1264px) 45vw, 540px" />
-        </div>
-        <figcaption>ABS Console <span>Sales pipeline · Demo workspace</span></figcaption>
-      </figure>
-    </article>}
-
-    <section id="case-studies-heading" class="result-spread" aria-label="Commercial results and case studies">
-      {results.map(({ role, study, metric }) => (
-        <article class:list={["result", study.slug === "kansas-electric" && "result-ink"]}>
-          <header class="result-meta">
-            <h2>{study.data.title}</h2>
-          </header>
-          <p class="result-value">{metric.value}</p>
-          <p class="result-context">{metric.label}</p>
-          <div class="result-detail">
-            <p>{study.data.summary}</p>
-            <a class="story-link" href={role.href}>Read the {study.data.title} case study</a>
-          </div>
-        </article>
-      ))}
+<Base title="Case Studies | Eric Martin" description="Explore the bidding bottleneck at Kansas Electric, national enterprise rollouts at Vale, Atlas-Beren Console, and live software development on Eden.">
+  <div class="page-container page-heading">
+    <p class="eyebrow">Eric Martin / Selected work</p><h1 class="page-title mt-4">Case studies</h1>
+    <p class="page-intro mt-5">What was getting in the way, the decisions I made, and what changed for the people doing the work.</p>
+    <section class="mt-10"><h2 class="sr-only">Featured case studies</h2><StudyList ids={featuredCases} images/></section>
+    <section class="editor-section"><h2 class="section-title mb-6">Additional experience</h2>
+      <ul class="support-list">{others.map(entry => <li><a href={`/work/${entry.slug}`}>{entry.data.title} <span aria-hidden="true">→</span></a><p>{entry.data.summary}</p></li>)}</ul>
+      <a class="text-link mt-5" href="/technical-projects">Explore the engineering projects <span aria-hidden="true">→</span></a>
     </section>
-
-    <section class="operating section-space" aria-labelledby="earlier-heading">
-      <h2 id="earlier-heading" class="section-title">Construction and emergency communications</h2>
-      <div>{earlierStories.map(({ role, study }) => (
-        <article class="approach">
-          <p class="eyebrow">{study.data.category}</p>
-          <h3 class="mt-2 text-2xl font-semibold"><a class="focus-ring underline decoration-border underline-offset-4 hover:text-accent" href={role.href}>{study.data.title}</a></h3>
-          <p class="mt-3 leading-relaxed text-muted">{study.data.summary}</p>
-        </article>
-      ))}</div>
-    </section>
-
-    <section class="operating section-space" aria-labelledby="operating-heading">
-      <div>
-        <h2 id="operating-heading" class="section-title">Sales forecasts and lead routing</h2>
-      </div>
-      <div>
-        {operatingExamples.map((study) => (
-          <article class="approach">
-            <p class="eyebrow">{study.data.category}</p>
-            <h3 class="mt-2 text-2xl font-semibold"><a class="focus-ring underline decoration-border underline-offset-4 hover:text-accent" href={`/work/${study.slug}`}>{study.data.title}</a></h3>
-            <p class="mt-3 leading-relaxed text-muted">{study.data.summary}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-
-    <nav class="work-next" aria-label="Related portfolio pages">
-      <a class="text-link" href="/commercial">My approach to commercial growth</a>
-      <a class="text-link" href="/technical-projects">Explore Technology &amp; AI</a>
-      <a class="text-link" href="/resume">View my resume</a>
-    </nav>
   </div>
 </Base>
-
-<style>
-  .work-intro { padding-block: clamp(3rem, 6.5vw, 6rem) clamp(2.5rem, 5vw, 4.5rem); }
-  .page-title em { color: var(--accent); }
-  .result-spread { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: hidden; border-radius: 1rem; }
-  .result { --result-ink: #153834; --result-muted: #385c56; --result-rule: #aacac0; display: flex; flex-direction: column; padding: clamp(1.5rem, 3.9vw, 3.7rem); background: #d7eee5; color: var(--result-ink); }
-  .result-ink { --result-ink: #f0faf7; --result-muted: #bdd5d0; --result-rule: #395752; background: var(--night); }
-  .result-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 1.25rem; }
-  .result-meta h2 { font-size: clamp(1.12rem, 1.65vw, 1.5rem); font-weight: 600; }
-  .result-value { margin-top: clamp(2rem, 5vw, 4rem); font-size: clamp(4.6rem, 9vw, 8rem); font-weight: 500; letter-spacing: -.09em; line-height: .92; }
-  .result-ink .result-value { color: var(--mint); }
-  .result-context { max-width: 29ch; margin-block: .9rem 1.8rem; font-size: clamp(1.05rem, 1.55vw, 1.3rem); line-height: 1.42; }
-  .result-detail { margin-top: auto; padding-top: 1.35rem; border-top: 1px solid var(--result-rule); }
-  .result-detail p { max-width: 48ch; color: var(--result-muted); line-height: 1.65; }
-  .story-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: .8rem; font-size: .92rem; font-weight: 600; text-decoration: underline; text-decoration-color: var(--result-rule); text-underline-offset: .35em; }
-  .story-link:hover { text-decoration-color: currentColor; }
-  .result-ink a:focus-visible { outline-color: var(--mint); }
-  .founder { display: grid; grid-template-columns: 1fr 1.06fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; margin-bottom: clamp(3.25rem, 6.5vw, 6.5rem); }
-  .operating + .operating { padding-top: 0; }
-  .founder-copy h2 { margin-block: .8rem 1rem; }
-  .founder-copy > p:not(.eyebrow) { max-width: 54ch; color: var(--muted); line-height: 1.72; }
-  .founder-copy a { margin-top: 1.5rem; }
-  .pipeline-preview { aspect-ratio: 1.75; overflow: hidden; padding: 6% 7% 0; border-radius: .85rem; border: 1px solid var(--line); background: #dceae7; }
-  .pipeline-preview :global(img) { display: block; width: 100%; height: auto; border: 1px solid #aabbb6; border-radius: .5rem; box-shadow: 0 .7rem 2rem #0e31342b; }
-  .founder-figure figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; padding-top: .6rem; font-size: .8rem; font-weight: 600; color: var(--ink); }
-  .founder-figure figcaption span { font-weight: 400; color: var(--muted); }
-  .operating { display: grid; grid-template-columns: .82fr 1fr; gap: clamp(2rem, 9vw, 9rem); align-items: start; }
-  .approach { border-top: 1px solid var(--line); padding-block: 1.35rem; }
-  .work-next { display: flex; flex-wrap: wrap; gap: .75rem 2rem; padding-block: 1.4rem; border-top: 1px solid var(--line); }
-  @media (max-width: 760px) {
-    .result-spread, .founder, .operating { grid-template-columns: 1fr; }
-    .result { padding: clamp(1.5rem, 6vw, 2.5rem); }
-    .result-context { max-width: 35ch; }
-    .founder-figure { max-width: 36rem; }
-  }
-</style>

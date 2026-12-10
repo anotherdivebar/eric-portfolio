@@ -9,7 +9,7 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: (url) => !["/kansas-electric", "/404", "/404.html"].includes(new URL(url).pathname.replace(/\/$/, "")),
+      filter: (url) => !["/eden", "/kansas-electric", "/404", "/404.html"].includes(new URL(url).pathname.replace(/\/$/, "")),
       serialize: (item) => ({ ...item, url: new URL(item.url).pathname === "/" ? item.url : item.url.replace(/\/$/, "") }),
     }),
     tailwind({

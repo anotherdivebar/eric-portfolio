@@ -2,8 +2,9 @@
 import Base from "../../layouts/Base.astro";
 import PageContents from "../../components/PageContents.astro";
 import { getCollection, type CollectionEntry } from "astro:content";
-import { commercialMetrics } from "../../data/profile";
-import { career } from "../../data/career";
+import Measures from "../../components/Measures.astro";
+import type { MeasureId } from "../../data/profile";
+import { career, edenExperience } from "../../data/career";
 
 export async function getStaticPaths() {
   const entries = await getCollection("case-studies");
@@ -25,23 +26,25 @@ const resultsAnchors: Record<string, string> = {
   "program-delivery-at-scale": "business-context"
 };
 const resultsAnchor = resultsAnchors[entry.slug];
-const metrics = entry.slug === "kansas-electric" ? commercialMetrics.slice(0, 3)
-  : entry.slug === "program-delivery-at-scale" ? commercialMetrics.slice(3, 4) : [];
-const role = career.find((item) => item.href === `/work/${entry.slug}`);
+const caseMeasures: Record<string, MeasureId[]> = {
+  "kansas-electric": ["opportunities", "wins", "bidRate"],
+  "program-delivery-at-scale": ["scale", "speed", "productivity"],
+  eden: ["players"]
+};
+const metrics = caseMeasures[entry.slug] ?? [];
+const role = [...career, edenExperience].find((item) => item.href === `/work/${entry.slug}`);
 ---
 
-<Base title={`${entry.data.title} | Eric Martin`} description={entry.data.summary}>
-  <section class="page-heading">
+<Base type="article" title={`${entry.data.title} | ${entry.data.subtitle ?? entry.data.category} | Eric Martin`} description={entry.data.summary}>
+  <section class="page-heading study-heading">
     <div class="page-container">
       <a href="/work" class="text-link">← All case studies</a>
-      <div class="mt-10 max-w-4xl sm:mt-12">
-        <p class="eyebrow">{entry.data.category}</p>
-        <h1 class="page-title mt-5">{entry.data.title}</h1>
-        {metrics.length > 0 && <dl id={resultsAnchor} class="case-metrics" aria-label={`${entry.data.title} commercial results`}>
-          {metrics.map((metric) => <div><dt>{metric.label}<span>{metric.context}</span></dt><dd>{metric.value}</dd></div>)}
-        </dl>}
-        <p class="page-intro mt-7">{metrics.length > 0 ? entry.data.impact : entry.data.summary}</p>
-        {role && <p class="mt-5 text-sm leading-relaxed text-muted">{role.role} · {role.dates}</p>}
+      <div class="mt-6 max-w-4xl">
+        <p class="eyebrow">{entry.data.title} / {entry.data.category}</p>
+        <h1 class="page-title mt-5">{entry.data.subtitle ?? entry.data.title}</h1>
+        <p class="page-intro mt-6">{entry.data.impact}</p>
+        <p class="mt-4 text-sm leading-relaxed text-muted">{role?.role ?? entry.data.ownership} · {role?.dates ?? entry.data.scope}</p>
+        {metrics.length > 0 && <div class="mt-7" id={resultsAnchor}><Measures ids={metrics}/></div>}
       </div>
     </div>
   </section>
@@ -57,7 +60,7 @@ const role = career.find((item) => item.href === `/work/${entry.slug}`);
         <Content />
       </article>
       <nav aria-label="Related portfolio pages" class="mt-14 flex flex-wrap gap-x-6 gap-y-3 border-t border-border pt-5">
-        <a href="/commercial" class="text-link">Explore my commercial experience</a>
+        <a href="/experience" class="text-link">Explore my experience</a>
         <a href="/contact" class="text-link">Contact Eric</a>
       </nav>
     </div>
@@ -65,11 +68,7 @@ const role = career.find((item) => item.href === `/work/${entry.slug}`);
 </Base>
 
 <style>
-  .case-metrics { display: flex; flex-wrap: wrap; gap: 1.5rem clamp(2rem, 4vw, 4rem); margin-top: 2rem; padding-block: 1.4rem; border-block: 1px solid var(--line); }
-  .case-metrics div { display: flex; flex-direction: column; gap: .55rem; }
-  .case-metrics dt { font-size: .91rem; font-weight: 600; }
-  .case-metrics dt span { display: block; color: var(--muted); font-size: .8rem; font-weight: 400; }
-  .case-metrics dd { order: -1; font: 400 clamp(2.6rem, 5vw, 4.1rem)/1 var(--display); color: var(--accent); }
+  .study-heading { padding-top:clamp(2rem,4vw,3.6rem); }
   .work-story :global([id]) { scroll-margin-top: 9rem; }
   .work-story :global(h2) {
     margin-top: 2.75rem;

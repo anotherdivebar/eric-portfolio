@@ -1,0 +1,21 @@
+---
+import { career, edenExperience } from "../data/career";
+interface Props { detail?: boolean }
+const { detail = false } = Astro.props;
+---
+<ol class="career-list">
+  {career.map(job => <li>
+    <span>{job.dates}</span>
+    <div><h3><a href={job.href}>{job.company}</a></h3><p>{job.role}</p>
+      {detail && <p class="detail">{job.bullets[0]}</p>}
+    </div>
+  </li>)}
+</ol>
+<p class="parallel-work">Additional product and engineering experience · <a href={edenExperience.href}>{edenExperience.company}, {edenExperience.role}</a> · {edenExperience.dates}</p>
+<style>
+li {display:grid;grid-template-columns:minmax(9rem,.4fr) 1fr;gap:1rem;border-top:1px solid var(--line);padding:1.3rem 0}
+li > span,.parallel-work {font-size:.85rem;color:var(--muted)}
+h3{font-size:1.15rem;font-weight:650} p {color:var(--muted);line-height:1.65} .detail {margin-top:.5rem;max-width:62ch} a:hover,a:focus-visible,.parallel-work a{text-decoration:underline;text-underline-offset:4px}
+.parallel-work{border-top:1px solid var(--line);padding-top:1rem}.parallel-work a{color:var(--accent)}
+@media(max-width:560px){li{grid-template-columns:1fr;gap:.25rem}}
+</style>

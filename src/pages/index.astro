@@ -1,167 +1,65 @@
 ---
-import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import OptimizedImage from "../components/OptimizedImage.astro";
-import AiPortfolio from "../components/AiPortfolio.astro";
-import { commercialMetrics, contact, disciplines, industries, positioning } from "../data/profile";
-import { career } from "../data/career";
-
-const allStudies = await getCollection("case-studies");
-const featuredStudies = ["atlas-beren-systems", "kansas-electric", "program-delivery-at-scale"].map((slug) => {
-  const study = allStudies.find((entry) => entry.slug === slug);
-  if (!study) throw new Error("Missing featured case study: " + slug);
-  return study;
-});
+import Measures from "../components/Measures.astro";
+import StudyList from "../components/StudyList.astro";
+import CareerList from "../components/CareerList.astro";
+import RoleNav from "../components/RoleNav.astro";
+import { contact, featuredCases, homeMeasures, positioning } from "../data/profile";
+import { resumeUrl } from "../data/career";
 ---
-<Base title={positioning.pageTitle} description={positioning.description}>
-  <section class="hero section-dark" aria-labelledby="hero-heading">
-    <div class="page-container hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow hero-label">{positioning.label}</p>
-        <h1 id="hero-heading">{positioning.hero}</h1>
-        <p class="hero-intro">At Kansas Electric, I closed $2M in new work in my first 60 days. I stayed involved with customers after the award and built software when our estimators couldn’t keep up with bids. That experience shapes the sales and estimating tools I build at Atlas-Beren Systems today.</p>
-        <div class="hero-actions">
-          <a class="button-primary" href="/commercial">Explore My Commercial Experience</a>
-          <a class="button-secondary" href="/resume">View Resume</a>
+<Base>
+  <div class="page-container">
+    <section class="intro" aria-labelledby="intro-title">
+      <div>
+        <p class="eyebrow"><b>{contact.name}</b> <span aria-hidden="true"> / </span> {positioning.title}</p>
+        <h1 id="intro-title">{positioning.hero.lead} <em>{positioning.hero.emphasis}</em></h1>
+        <p class="intro-copy">{positioning.introduction}</p>
+        <p class="availability">{positioning.availability}</p>
+        <div class="actions">
+          <a class="button-primary" href="/experience">Explore My Experience <span aria-hidden="true">→</span></a>
+          <a class="button-secondary" href={resumeUrl} download>Download Resume <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="/contact">Get in Touch</a>
         </div>
-        <div class="hero-secondary"><a href="/abs-tooling">See Atlas-Beren Console</a><a href="/contact">Connect With Me</a></div>
       </div>
       <figure class="portrait">
-        <OptimizedImage src="/eric%202026%20headshot.png" alt="Eric Martin" width="800" height="1200" sizes="(max-width: 640px) 80px, (max-width: 1000px) 33vw, 345px" loading="eager" fetchpriority="high" />
-        <figcaption><strong>{contact.name}</strong><span>{positioning.title}</span></figcaption>
+        <OptimizedImage src="/eric%202026%20headshot.png" width="800" height="1200" alt="Eric Martin" sizes="(max-width: 760px) 94px, (max-width: 1200px) 29vw, 340px" loading="eager" fetchpriority="high" />
+        <figcaption><span>{contact.name}</span><span>{contact.location}</span></figcaption>
       </figure>
-    </div>
-  </section>
-
-  <section id="growth-results" class="proof" aria-label="Commercial performance">
-    <ul class="page-container proof-grid">
-      {commercialMetrics.map((item) => <li><a href={item.href}>
-        <strong>{item.value}</strong><span class="metric-label">{item.label}</span><span class="metric-context">{item.context}</span>
-      </a></li>)}
-    </ul>
-  </section>
-
-  <section id="approach-heading" class="page-container section-space" aria-labelledby="disciplines-heading">
-    <h2 id="disciplines-heading" class="section-title"><span id="sales-heading">How I grow an account.</span></h2>
-    <div class="disciplines">{disciplines.map((item) => <article>
-      <h3>{item.title}</h3><p>{item.description}</p><a class="text-link" href={item.href}>{item.linkText} <span aria-hidden="true">→</span></a>
-    </article>)}</div>
-  </section>
-
-  <section class="console-feature section-dark" aria-labelledby="console-feature-heading">
-    <div class="page-container section-space console-feature-grid">
-      <div>
-        <p class="eyebrow">Sales engineering at Atlas-Beren Systems</p>
-        <h2 id="console-feature-heading" class="section-title">What would a second pallet station cost?</h2>
-        <p class="feature-copy">In this sample bid, it adds about $14,000 before tax. I built Console so a seller can show the plant manager the proposed layout, compare the options, and explain which assumptions still need a site visit or a supplier quote.</p>
-        <div class="feature-links"><a class="button-secondary" href="/abs-tooling/account-walkthrough">Follow an industrial account</a><a class="text-link" href="/abs-tooling#modules">Explore all seven Console modules</a></div>
-      </div>
-      <figure>
-        <img src="/assets/abs-console/palletizing-concept.webp" width="1128" height="752" alt="A proposed robot, pallet station, and protective fencing drawn into a plant photo beside an existing conveyor." loading="lazy" decoding="async" />
-        <figcaption>Proposed single-station layout · <a href="/assets/abs-console/palletizing-sample-proposal.pdf">Read the sample proposal (PDF)</a></figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="case-section" aria-labelledby="case-heading">
-    <div class="page-container section-space editorial-grid">
-      <div class="section-aside"><h2 id="case-heading" class="section-title">Commercial<br /><em>case studies.</em></h2><a class="text-link" href="/work">All case studies <span aria-hidden="true">→</span></a></div>
-      <div class="cases">{featuredStudies.map((study) => <article>
-        <h3><a href={'/work/' + study.slug}>{study.data.title}<span aria-hidden="true">↗</span></a></h3>
-        <p>{study.data.summary}</p>
-      </article>)}</div>
-    </div>
-  </section>
-
-  <section class="page-container section-space" aria-labelledby="industry-heading">
-    <h2 id="industry-heading" class="section-title">Industry experience.</h2>
-    <div class="industries">{industries.map((item) => <article>
-      <h3><a href={item.href}>{item.title}<span aria-hidden="true">↗</span></a></h3><p>{item.description}</p>
-    </article>)}</div>
-  </section>
-
-  <div id="selected-work"><AiPortfolio /></div>
-
-  <section class="page-container section-space editorial-grid" aria-labelledby="career-heading">
-    <div class="section-aside"><h2 id="career-heading" class="section-title">Professional<br /><em>experience.</em></h2><a class="text-link" href="/resume">View my resume <span aria-hidden="true">→</span></a></div>
-    <ol class="career">{career.map((entry) => <li>
-      <div><h3><a href={entry.href}>{entry.company}</a></h3><p>{entry.role}</p></div><span>{entry.dates}</span>
-    </li>)}</ol>
-  </section>
-
-  <section id="more-work-heading" class="page-container closing" aria-labelledby="intro-heading">
-    <div><h2 id="intro-heading" class="section-title">A little about me.</h2>
-      <p>I’m based in Newton, Kansas. Outside of customer work, I make music and develop games. On Eden, I’ve been able to build something, hear directly from the people who use it, and keep improving it alongside them.</p>
-      <a class="text-link" href="/about">More about me <span aria-hidden="true">→</span></a></div>
-    <div class="closing-actions"><a class="button-primary" href="/contact">Connect With Me</a><a class="button-secondary" href="/resume">View Resume</a></div>
-  </section>
+    </section>
+    <section id="growth-results" aria-label="Selected career outcomes"><Measures ids={homeMeasures}/></section>
+    <section class="editor-section" aria-labelledby="cases-heading">
+      <div class="section-line"><h2 class="section-title" id="cases-heading">Selected case studies</h2><a class="text-link" href="/work">All case studies <span aria-hidden="true">→</span></a></div>
+      <StudyList ids={featuredCases} images/>
+    </section>
+    <section class="career-section" aria-labelledby="career-heading">
+      <div><h2 class="section-title" id="career-heading">Career overview</h2><a class="text-link mt-4" href="/resume">View my resume <span aria-hidden="true">→</span></a></div>
+      <CareerList/>
+    </section>
+    <section class="role-section" aria-labelledby="role-heading"><h2 class="section-title" id="role-heading">Experience by role</h2><RoleNav/></section>
+  </div>
 </Base>
-
 <style>
-  .hero { background: var(--night) url("/images/portfolio-contours.webp") center / cover no-repeat; }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(235px, .8fr); gap: clamp(2.25rem, 6vw, 6rem); align-items: center; padding-block: clamp(3.2rem, 5vw, 5rem); }
-  .hero-label { font-size: clamp(.64rem, .9vw, .76rem); letter-spacing: .10em; }
-  .hero-copy h1 { max-width: 19ch; margin-block: 1.2rem; font: 400 clamp(3.45rem, 5.6vw, 5.6rem)/.98 var(--display); letter-spacing: -.022em; text-wrap: balance; }
-  .hero-intro { max-width: 63ch; font-size: clamp(1rem, 1.2vw, 1.12rem); line-height: 1.65; color: #d1dddf; }
-  .hero-actions, .hero-secondary, .closing-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; }
-  .hero-actions { margin-top: 1.5rem; }
-  .hero-secondary { margin-top: .5rem; gap: 1.5rem; }
-  .hero-secondary a { display: inline-flex; align-items: center; min-height: 42px; color: #c3dad5; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: #718e88; font-size: .85rem; }
-  .portrait { max-width: 345px; justify-self: end; width: 100%; padding: .55rem; border: 1px solid #63817d; background: #1c3039; }
-  .portrait :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 4.5; object-fit: cover; object-position: center 30%; }
-  .portrait figcaption { display: grid; gap: .13rem; padding: .85rem .5rem .35rem; color: #c1d6d2; font-size: .82rem; }
-  .portrait strong { color: #fff; font: italic 2.05rem/1.08 var(--display); }
-  .proof { border-bottom: 1px solid var(--line); background: #e8efe8; }
-  .proof-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); padding-block: clamp(1.5rem, 3vw, 2.75rem); }
-  .proof-grid li + li { padding-left: clamp(1rem, 2.7vw, 3rem); border-left: 1px solid #bccac3; }
-  .proof-grid a { display: grid; gap: .22rem; width: fit-content; }
-  .proof-grid strong { color: var(--ink); font: 400 clamp(2.8rem, 4.7vw, 4.9rem)/1 var(--display); letter-spacing: -.045em; }
-  .proof-grid a:hover strong, .cases a:hover, .career a:hover, .industries a:hover { color: var(--accent); }
-  .metric-label { margin-top: .4rem; font-weight: 650; }
-  .metric-context { color: var(--muted); font-size: .84rem; }
-  .disciplines, .industries { display: grid; gap: clamp(1.25rem, 3vw, 3rem); margin-top: clamp(1.6rem, 3.5vw, 3rem); }
-  .disciplines { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  .disciplines article, .industries article, .cases article, .career li { padding-top: 1.25rem; border-top: 1px solid var(--line); }
-  .disciplines h3, .industries h3 { font-size: clamp(1.23rem, 1.8vw, 1.6rem); font-weight: 600; line-height: 1.25; }
-  .disciplines p, .cases p, .industries p, .closing p { color: var(--muted); line-height: 1.7; margin-top: .7rem; }
-  .disciplines a, .section-aside a, .closing .text-link { margin-top: 1rem; }
-  .case-section { background: #eef1ea; border-top: 1px solid var(--line); }
-  .editorial-grid { display: grid; grid-template-columns: minmax(0,.82fr) minmax(0,1.3fr); gap: clamp(2rem, 6vw, 5.5rem); }
-  .section-title em { color: var(--accent); }
-  .cases, .career { display: grid; gap: 1.5rem; }
-  .cases h3 { font: 400 clamp(1.9rem, 3vw, 3rem)/1.1 var(--display); }
-  .cases h3 a, .industries h3 a, .career li { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
-  .cases h3 span, .industries h3 span { flex-shrink: 0; color: var(--accent); font: 400 1rem/1 system-ui, sans-serif; }
-  .console-feature-grid { display: grid; grid-template-columns: minmax(0, .98fr) minmax(0, 1.12fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-  .console-feature h2 { max-width: 19ch; margin-top: .8rem; }
-  .feature-copy { margin-block: 1rem 1.4rem; max-width: 52ch; color: #d1dddf; line-height: 1.7; }
-  .feature-links { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem 1.4rem; }
-  .console-feature img { width: 100%; height: auto; border-radius: .5rem; }
-  .console-feature figcaption { margin-top: .6rem; color: #c3dad5; font-size: .875rem; }
-  .console-feature figcaption a { text-decoration: underline; text-underline-offset: .2em; }
-  .industries { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  .industries p { font-size: .95rem; }
-  .career li { flex-wrap: wrap; }
-  .career h3 { font-size: 1.17rem; font-weight: 650; }
-  .career p, .career li > span { font-size: .88rem; color: var(--muted); }
-  .closing { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem; border-top: 1px solid var(--line); padding-block: 2rem 0; }
-  .closing p { max-width: 60ch; }
-  @media(max-width:900px) {
-    .hero-grid { grid-template-columns: minmax(0,1.5fr) minmax(190px,.7fr); gap: 1.8rem; }
-    .industries { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  }
-  @media(max-width:700px) {
-    .hero-grid { grid-template-columns: 1fr; padding-block: 2.5rem 2rem; }
-    .hero-copy h1 { max-width: none; font-size: clamp(2.75rem, 10.4vw, 4.1rem); }
-    .portrait { display: flex; gap: .85rem; align-items: center; justify-self: start; width: auto; border: 0; background: transparent; padding: 0; }
-    .portrait :global(img) { width: 72px; height: 80px; border: 1px solid #63817d; }
-    .portrait figcaption { padding: 0; }
-    .portrait strong { font-size: 1.7rem; }
-    .proof-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem 0; }
-    .proof-grid li:nth-child(odd) { padding-left: 0; border-left: 0; }
-    .proof-grid li:nth-child(n+3) { padding-top: 1rem; border-top: 1px solid #bccac3; }
-    .metric-label { font-size: .92rem; } .metric-context { font-size: .8rem; }
-    .editorial-grid, .disciplines, .console-feature-grid { grid-template-columns: 1fr; gap: 1.6rem; }
-  }
-  @media(max-width:480px) { .industries { grid-template-columns: 1fr; } .hero-actions .button-primary { padding-inline: 14px; } .hero-secondary { gap: 1.1rem; } }
+.intro{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,.76fr);align-items:center;gap:clamp(2rem,6vw,6rem);padding-block:clamp(2rem,3.5vw,3.5rem)}
+.intro .eyebrow span{margin-inline:.45rem;color:#89978c}
+h1{font:400 clamp(3.6rem,5.4vw,5.2rem)/1.01 var(--display);letter-spacing:-.035em;max-width:19ch;margin:1rem 0 1.15rem}
+h1 em{color:var(--accent)}
+.intro-copy{max-width:58ch;font-size:clamp(1rem,1.4vw,1.16rem);color:var(--muted);line-height:1.65}
+.availability{display:flex;align-items:center;gap:.5rem;margin-top:1.2rem;font-size:.86rem;color:var(--accent);font-weight:600}
+.availability::before{content:"";width:.48rem;height:.48rem;border-radius:50%;background:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:.65rem 1rem;align-items:center;margin-top:1.2rem}
+.portrait{justify-self:end;max-width:340px;width:100%;align-self:center}
+.portrait :global(img){display:block;aspect-ratio:4/4.3;width:100%;object-fit:cover;object-position:center 24%;border-radius:2px}
+figcaption{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:.6rem 0;color:var(--muted);font-size:.77rem}
+.career-section{display:grid;grid-template-columns:.7fr 1.3fr;gap:3rem}
+@media(max-width:760px){
+  .intro{grid-template-columns:56px minmax(0,1fr);gap:0 .9rem;align-items:center;padding-block:1.5rem 1.8rem}
+  .intro > div{display:contents}
+  .portrait{grid-column:1;grid-row:1}.portrait :global(img){width:56px;height:64px;aspect-ratio:auto}.portrait figcaption{display:none}
+  .intro .eyebrow{grid-column:2;grid-row:1;max-width:22rem}.intro .eyebrow span{display:none}.intro .eyebrow b{display:block}
+  .intro h1,.intro-copy,.availability,.actions{grid-column:1/-1}
+  .intro h1{font-size:clamp(2.85rem,9.7vw,4.3rem);margin:.85rem 0 .75rem}
+  .actions{gap:.55rem}.actions .button-primary,.actions .button-secondary{padding-inline:.8rem}
+  .career-section{grid-template-columns:1fr;gap:1.3rem}
+}
 </style>

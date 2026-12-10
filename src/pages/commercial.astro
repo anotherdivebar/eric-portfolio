@@ -11,12 +11,12 @@ const commercialRoles = career.slice(0, 3).flatMap((role) => {
 
 const approach = [
   { title: "Choose the market and account", body: "At Atlas-Beren, a contractor might be a customer and a controls integrator might be a referral partner. I built Industrial Finder to keep the sources behind each lead and the questions I still need to ask." },
-  { title: "Earn the next conversation", body: "I stay in touch with the people who know my work. A relationship I built at Vale opened the conversation that led to Walmart’s emergency lighting and relay work." },
+  { title: "Earn the next conversation", body: "I stay in touch with the people who know my work. A relationship I built at Vale opened the conversation that led to a multi-region electrical program." },
   { title: "Understand the customer’s constraint", body: "I ask where time or money is being lost and who feels the effect. At a restaurant, that might be a crew arriving before the store is ready. At a contractor, it might be a bid sitting unread." },
   { title: "Qualify the opportunity", body: "The engineer evaluating an installation, the manager who runs the line, and the person approving the spend may all care about different things. I record who needs to weigh in, what the buyer confirmed, and the next step we agreed on." },
   { title: "Give the buyer a choice", body: "For a plant considering a robotic palletizing cell, I can put one station and two stations side by side. The buyer sees what changes in the layout and budget. The estimator sees which costs still need a supplier quote." },
   { title: "Develop the proposal and agreement", body: "I price the scope, make exclusions clear, and work through the buyer’s questions. My field experience helps me discuss the consequences of a change in schedule or crew coverage." },
-  { title: "Own the handoff", body: "I bring the delivery team back to the commitments we made. On the Walmart program, I remained the customer’s contact and oversaw project managers in the Midwest and Southeast." },
+  { title: "Own the handoff", body: "I bring the delivery team back to the commitments we made. On the retail lighting program, I remained the customer’s contact and oversaw project managers in the Midwest and Southeast." },
   { title: "Develop the account after delivery", body: "I follow up on the finished work, resolve open issues, and ask what the customer needs next. At Vale, those conversations helped me plan proposals for the next group of stores." },
 ] as const;
 ---
@@ -66,7 +66,7 @@ const approach = [
               <h3><a href={role.href}>{study.data.title}</a></h3>
             </div>
             <p>{study.data.summary}</p>
-            <a class="text-link" href={role.href} aria-label={`Read the ${study.data.title} case study`}>Read the case study <span aria-hidden="true">→</span></a>
+            <a class="text-link" href={role.href} aria-label={`Read the case study for ${study.data.title}`}>Read the case study <span aria-hidden="true">→</span></a>
           </article>
         ))}
       </div>

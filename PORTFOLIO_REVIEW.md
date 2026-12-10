@@ -1,82 +1,80 @@
-# Eric Martin portfolio review
+# Eric Martin portfolio implementation report
 
-Reviewed November 27, 2026. The repositioning is implemented in the existing Astro repository and verified locally. Production deployment requires Eric’s separate authorization.
+**December 9, 2026.** The employment-focused refactor is implemented in the existing Astro repository. The production build is in `dist/`. Public release requires Eric’s authorization.
 
-## Positioning and information architecture
+## Audit and changes
 
-The homepage introduces Eric as a **Commercial Growth & Technology Leader**. The original professional photograph accompanies the requested headline, “I grow businesses through relationships, strategy, and technology.” Commercial Experience and Resume are the primary actions. The four commercial figures follow the hero immediately.
+The deployed homepage led with industrial sales. Its metric strip mixed won work, presented opportunities, forward pipeline, and company revenue. Both the HTML and downloadable résumé used older titles. The founder case led the case index, and a reader had to work through the sales story to find the estimating constraint. Web Analytics was present, with no hiring-event instrumentation.
 
-The next sections move from commercial growth, operational leadership, and technology to customer case studies, sales philosophy, six industries, the enterprise AI lifecycle, career history, and a personal introduction. Visitors can understand which work Eric won, what he delivered, and why he built the software before opening a project page.
+The homepage now introduces Eric as a business and technology leader, shows full-time availability, and offers experience, résumé download, and contact actions. The four linked outcomes distinguish approximately $100M of opportunities generated in 12 months, approximately $2M of new business won in 60 days, Vale’s approximately $4M annual revenue scale within 18 months, and estimating preparation reduced from hours to minutes. The prior $200M forward-looking figure was retired.
 
-| Area | Changes |
+The redesign uses Eric’s original portrait, a locally hosted serif typeface, a restrained green accent, and ruled editorial sections. Featured work uses real interface captures where suitable imagery exists. On narrow screens the portrait and identity share one row. The technical archive, Console module guides, public demo links, and the interactive account walkthrough remain accessible.
+
+## Navigation and routes
+
+| Routes | Purpose or change |
 | --- | --- |
-| Home and shared navigation | Added the seven requested primary destinations. Kept skills, Eden, field notes, and the Console accessible through secondary links. |
-| Commercial Experience | Added `/commercial` with a first-person sales philosophy, eight stages from account selection through expansion, and examples of how Eric applied them. |
-| Professional cases | Reworked `/work` around Atlas-Beren Systems, Kansas Electric, and Vale, followed by Quality Solutions and Sedgwick County 911. Retained the forecasting and lead-routing cases and the older Kansas Electric entry point. |
-| Technology & AI | The project index at `/technical-projects` links to Atlas-Beren Console at `/abs-tooling`, the company website case, four enterprise AI projects, and internal sales and field tools. Each technical record identifies the customer, problem, business relevance, build, outcome, implementation, and evidence. |
-| Skills, About, and Contact | Placed sales and business development first, linked capabilities to evidence, and included music and game development in the personal narrative. Centralized the current Newton contact details and company and LinkedIn destinations. |
-| Resume | Rebuilt the HTML and two-page PDF from shared career data. The original download address and older filenames now serve the current text-readable PDF. The HTML retains its on-demand PDF preview. |
-| Eden and field notes | Positioned Eden as product stewardship, community feedback, and live-service engineering. Retained its technical detail and the practical field-reporting article. |
-| Discovery | Added per-page canonical URLs, social metadata, Person and page structured data, a generated sitemap, and its robots declaration. The sitemap includes 27 indexable pages. |
+| `/`, `/experience` | Hiring overview and new career hub. Atlas-Beren precedes Kansas Electric in chronological sections. Eden appears as parallel experience from 2022 to the present. |
+| `/growth`, `/operations`, `/engineering`, `/solutions`, `/product` | Five new, direct-share hiring views with individual messaging, accomplishment selections, case ordering, capabilities, career perspective, next action and metadata. |
+| `/work` | Featured order is Kansas Electric, Vale, Atlas-Beren, Eden. Earlier employers, forecasting, and routing cases follow. |
+| `/work/kansas-electric` | Starts with the 3.6% bidding constraint, Eric’s independent engineering work, and estimator review. Includes a document-to-pricing diagram, actual tool screens, industrial relationships, Rensenhouse, and Automation Fair 2025. |
+| `/work/program-delivery-at-scale` | Preserves Vale’s established URL. Covers enterprise commitments, four supervisors, up to ten nightly crews, site readiness and quality controls. Reports approximately 15% faster completion and 20% higher team productivity. |
+| `/work/atlas-beren-systems` | Connects founder ownership with the Console’s record flow, access control, human approval, offline work, and reconciliation. Links to a fictional account and architecture evidence. Administrative savings remain a design objective. |
+| `/work/eden` | New shared case-study presentation. Preserves C#, PostgreSQL persistence, concurrency, production troubleshooting, release recovery and moderation tools, alongside economy and progression decisions. Community size describes players served over time. |
+| `/about`, `/resume`, `/contact` | Full-time intent and willingness to wind down independent work, consistent HTML/PDF career history, and direct Newton contact details. |
+| `/commercial`, `/skills`, `/technical-projects`, `/technical-projects/*`, `/abs-tooling`, `/abs-tooling/*`, `/blog` and its article | Supporting professional material remains available. The AI project sequence is on the engineering view. |
+| `/eden`, `/kansas-electric`, legacy PDF names | Compatibility routes lead to the canonical studies or serve the updated PDF. |
 
-## Commercial accomplishments and attribution
+Primary navigation is Home, Experience, Case Studies, About, Resume and Contact. Role views are discoverable from the homepage, career hub and footer. Shared typed records supply career and role views, and validated case-study frontmatter supplies summaries and evidence across listings.
 
-| Published figure | Published label | Context and ownership |
-| --- | --- | --- |
-| **$2M** | Closed in 60 days | Kansas Electric. New work Eric personally closed. |
-| **$100M+** | Presented opportunities | Kansas Electric, 2025. Opportunities the company presented to customers. |
-| **$200M+** | Forward pipeline | 24-month outlook. Potential Kansas Electric work in the forward pipeline. |
-| **~$4M** | Annual scale | Vale Field Services. The company reached approximately this annual revenue scale within 18 months. |
+Person and ProfilePage structured data, page-specific titles and descriptions, canonicals, sitemap, robots, and a 1200 × 630 social cover support search and social sharing. Campaign parameters stay outside canonical URLs.
 
-The incoming homepage displayed three figures. The prior resume and Kansas Electric case already recorded the presented-opportunities figure. The homepage now displays all four measures with the exact values, labels, and context requested. Closed work, proposed opportunities, and pipeline are independent measures.
+## Résumé, factual decisions, and evidence
 
-- **Atlas-Beren Systems.** The founder case follows Eric’s own market development, prospecting, discovery, proposals, pricing, and delivery. ABS Console demonstrates the product and the operational work behind that offer. The company site and portfolio illustrate how a buyer can evaluate an engagement. [Company website](https://www.atlas-beren-systems.com/)
-- **Kansas Electric.** A relationship built at Vale helped Eric win Walmart emergency lighting and relay work in the Midwest and Southeast. He stayed involved with the customer and the project managers. The case also covers marketing, forecasting, coordination with Rensenhouse, the 2025 Automation Fair in Chicago, and development and commercial positioning of portable 480V power distribution panels. Eric’s Siemens and Rockwell resume versions support the industrial details.
-- **Estimating.** The case uses **“From hours to minutes”** for document review and takeoff preparation. Estimators checked the quantities against source documents and validated the final estimate. The earlier accuracy and time-reduction percentages were removed. All 11 original Kansas Electric product screenshots and their supporting implementation details are available after the commercial story.
-- **Vale Field Services.** The case covers customer acquisition, proposals, national installations, 35 employees, four field supervisors, and coordination of up to ten teams on busy nights. The customer and brand examples identify programs Eric led or supported. Individual origination is claimed only where the record supports it.
-- **Quality Solutions and Sedgwick County 911.** The cases document commercial facilities delivery and four years as a Communications Training Officer, respectively. The regional public safety relationships are presented as operational coordination and training experience.
+The existing ReportLab workflow made it possible to regenerate the two-page PDF directly from the career records. The site and PDF use **Founder & Chief Systems Architect** at Atlas-Beren and **Business Development Manager** at Kansas Electric, per Eric’s current brief. The repository supports January 2026 as Atlas-Beren’s start, July 2019 through October 2024 at Vale, and the title Head of Strategic Operations. Eric confirmed 2013–2016 for his Communications Training Officer role at Sedgwick County 911 and 2022–present for his developer and game designer role on Eden.
 
-## Project evidence
+LinkedIn returned HTTP 999 during direct verification. The inherited profile URL is `https://www.linkedin.com/in/eric-m-53b374174/`. A personal GitHub profile could not be established from the repository. Both links are omitted pending owner confirmation, including from the PDF and structured data.
 
-| Project | Evidence and limits |
+Six Kansas Electric originals and their fifteen responsive copies were withheld from the new public build. The set included named CRM account screens and historical pricing benchmarks. Five unused earlier account or prospect images were also withheld. The files are preserved locally in the ignored `tmp/hiring-review/withheld/` folder. The remaining estimating screenshots show the interface before a populated analysis. The upload caption identifies an unavailable optional data panel. Previously deployed copies can remain reachable on historical deployments.
+
+| Material Eric could provide | How it would strengthen the case |
 | --- | --- |
-| Atlas-Beren Console | Flagship platform with a public demo. Preserved seven modules, architecture notes, screenshots, and nine public Studio demos. The screenshot selector is now on the flagship page. Sample workflows, provider configurations, and tenant-specific validation are identified in context. |
-| Asterline | **In Development**. The command-center screenshot and source walkthrough use 300 fictional accounts and 210 days of history. Simulated intervention outcomes are labeled. |
-| Parallax | **In Development**. The sample report uses synthetic data. The eight-task verification concerns prepared submissions passing defined checks. It does not measure employee productivity or realized financial returns. |
-| Runewright | **In Development**. The offline CLI ties findings to repository evidence. The score change from 88 to 89 comes from a test repository following a reviewed instruction change. |
-| Nightglass | **In Development**. The wrong-route case moved from four to five passing checks in a simulated replay. Timing and cost figures in replay are projections. |
-| Company website and Eden | The Atlas-Beren website case distinguishes the current consulting offer from earlier pricing, demo flows, and screenshots. Eden’s approximately 30,000 players refers to community scale. It is not a concurrent-player or registered-account figure. |
+| A cleared bid excerpt, populated takeoff and timing comparison | Show the review from source quantity to approved line and describe the timing conditions. |
+| Definitions, baselines and time windows for Vale’s productivity and completion measures | Explain how the approximately 20% and 15% improvements were measured. A cleared rollout checklist or acceptance record would show the field process. |
+| A release note, rights-cleared screenshot or anonymized performance trace from Eden | Tie a specific product decision to a release, a user experience, or a measured bottleneck. |
+| A permitted Console acceptance record or quantified customer result | Extend the current evidence from delivered functionality and sample workflows to measured client outcomes. |
+| Verified LinkedIn and GitHub URLs | Link to the correct personal profiles. |
 
-The enterprise AI diagram connects five decisions from repository readiness to applied business operations. It describes complementary uses. The source evidence does not establish a production integration across all five products.
+## Analytics and application attribution
 
-## Career record and verification items
+The production client integrates Vercel Web Analytics and Speed Insights. Custom events cover role visits, case studies, résumé views and download clicks, email and phone clicks, verified social links when present, and demo interactions. Approved UTM tags can follow a visitor from an application landing page to a conversion action within that tab. The event properties contain no recipient address, phone number, form text or visitor ID.
 
-| Employer | Title used | Dates shown |
-| --- | --- | --- |
-| Atlas-Beren Systems | Founder & Principal Systems Architect | Jan 2026 to present |
-| Kansas Electric, Inc. | Director, Business Development & Technical Systems | Oct 2024 to Dec 2025 |
-| Vale Field Services | Head of Strategic Operations | Jul 2019 to Oct 2024 |
-| Quality Solutions, Inc. | Construction Project Manager | 2016 to 2019 |
-| Sedgwick County 911 | Communications Training Officer | Four years |
+For a solutions application, append `/solutions?utm_source=application&utm_campaign=forward_deployed_engineering` to the portfolio origin. An optional number such as `forward_deployed_engineering-7` can correspond to a private application record. The maintenance guide contains the URL format and event definitions. Record conversations and interviews in the application tracker. [Content maintenance and campaign guide](PORTFOLIO_MAINTENANCE.md)
 
-The previous HTML resume and the June and August resume versions support the Principal and Director titles. Other versions use “Founder & Chief Systems Architect” and “Business Development Manager.” The revision retains the existing portfolio titles. The documented 911 tenure is four years, with no start or end years assigned.
-
-The previous website called Eric Vale’s first employee. Two archived resumes call him employee number two. “Joined at the outset” preserves the supported account without choosing a founder-counting convention. The 18-month annual revenue milestone and growth to 35 people remain explicit.
-
-The existing LinkedIn URL appears in the original portfolio commit and the prior live site. LinkedIn returned HTTP 999 to automated verification, so the profile’s current contents could not be independently checked. The existing address was retained. [LinkedIn profile](https://www.linkedin.com/in/eric-m-53b374174/)
-
-## Maintenance and validation
-
-The profile, contact information, performance metrics, disciplines, and industries live in `src/data/profile.ts`. Career and skills data are in `src/data/career.ts` and `src/data/skills.ts`. Astro validates case and project content using `src/content/config.ts`. The five permitted project statuses are defined in `src/data/project-status.ts`.
-
-The ATS-readable PDF can be regenerated from the same source as the HTML with `python scripts/export-resume.py` using ReportLab and a Node runtime with TypeScript stripping. The canonical PDF is `public/Resume - Eric Martin.pdf`. Astro emits compatibility downloads, including the encoded ampersand in an earlier published URL.
+## Validation
 
 | Check | Result |
 | --- | --- |
-| Production build, types, lint | Astro generated 29 HTML pages, including the redirect and 404 page. Astro Check reported zero errors, warnings, or hints. ESLint passed. |
-| Regression tests | Four Node test groups passed against the built site. Coverage includes links and fragments, image sources, unique IDs and titles, metadata, sitemap parity, exact metrics and navigation, project statuses, and PDF contents across aliases. Run `npm run lint`, `npm run check`, and `npm test` to repeat. The test command builds first. |
-| Static audit | Checked 1,022 internal link and anchor occurrences and 38 image elements across all 29 pages. Zero errors. |
-| Desktop, mobile, and keyboard | Inspected the desktop hero and four-column metric strip, reviewed the 390px mobile homepage, and checked 20 linked destinations at 320px for horizontal overflow. Verified a visible keyboard focus indicator, skip-to-content focus, mobile menu activation and Escape focus return, resume preview activation, and the Console screenshot switcher. |
-| PDF | Visually reviewed both letter-size pages and matched all 34 source content records against extracted text. All 12 tested local download URL spellings returned HTTP 200 and the same file hash. |
-| External links | The company homepage and all nine Console demo destinations returned HTTP 200. The Field Lens fragment exists on its target page. LinkedIn’s access limit is recorded above. |
-| Dependency baseline | npm reported the same nine advisories against the original and final lockfiles, including one critical advisory on the existing Astro dependency line. The registry’s proposed fixes include major-version changes. The existing framework migration remains a separate engineering decision. |
+| Production build | Astro emitted 44 HTML pages including 41 indexable pages, two compatibility redirects and the 404. |
+| Lint and TypeScript | ESLint passed. Astro’s strict TypeScript check reported zero errors, warnings or hints. |
+| Automated suite | All 18 tests passed. Coverage includes internal links, fragments, image files and responsive sources, history ordering, role priorities, attribution privacy, metadata, sitemap, social image dimensions, résumé aliases, Console modules and walkthrough decisions. |
+| Responsive browser review | Chrome loaded every indexable route at 1440, 390 and 320 CSS pixels. No page-level horizontal overflow or JavaScript exceptions appeared. Desktop and mobile screenshots were reviewed. |
+| Accessibility | axe-core reported zero violations under the selected WCAG 2 A/AA and 2.1 A/AA rules on all 41 indexable desktop pages and the mobile homepage. Keyboard checks exercised skip navigation, opening the mobile menu, Escape, focus return and route selection. |
+| Résumé | Both PDF pages were rendered and inspected. The PDF opens from the online résumé, downloads successfully in Chrome, and matches all eleven historical aliases byte for byte. Print mode hides navigation and download controls. |
+| External destinations | The company site and all nine linked Console demonstrations returned HTTP 200 with the expected page titles. The Field Lens fragment resolves. |
+| Analytics | In the production build Chrome requested both Vercel scripts. Local transport stubs exposed the SDK queues for inspection. Role, case, résumé, download, contact-channel and demo events fired. The test followed a tagged application into its case and checked that arbitrary query values were stripped from analytics and performance URLs. |
+| Search and social | Indexable pages have one primary heading, unique titles, canonicals, matching sitemap entries, and structured data. The original portrait appears in the inspected social cover. |
+
+## Hiring review
+
+- **Recruiter.** Name, professional identity, availability, four distinct outcomes and the direct résumé download sit at the top of the home experience.
+- **Sales executive.** The growth page leads with Kansas Electric. Opportunity generation and won business are labeled separately, with a path to account development and delivery.
+- **COO.** Operations opens with Vale’s field commitments and exposes crew coordination, training, quality, completion speed and productivity.
+- **CTO.** Engineering starts with tenant isolation, approvals and failure handling, then links to document intelligence and Eden’s persistence and release decisions.
+- **Founder.** The founder case shows product ownership from discovery to implementation. About explains the long-term employment transition explicitly.
+
+## Deployment
+
+The connected project reports the Astro preset and Node 24. The locked production dependency addition is `@vercel/speed-insights`. The build requires no application secrets. Live event receipt, account billing entitlements and dashboard enablement were outside local verification. Custom event reporting requires an eligible Vercel plan. After an authorized release, confirm the two Vercel services are enabled and check receipt of a tagged test visit. [Vercel custom event requirements](https://vercel.com/docs/analytics/custom-events)
+
+No public deployment or account-setting change was made.

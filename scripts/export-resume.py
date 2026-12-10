@@ -18,11 +18,11 @@ from reportlab.platypus import (
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPORT = """
-import { career, resumeSummary, resumeUrl, selectedTechnology } from './src/data/career.ts';
-import { contact, positioning } from './src/data/profile.ts';
+import { career, resumeSummary, resumeUrl, edenExperience } from './src/data/career.ts';
+import { contact, positioning, socialProfiles } from './src/data/profile.ts';
 import { skillGroups } from './src/data/skills.ts';
-console.log(JSON.stringify({ career, resumeSummary, resumeUrl, selectedTechnology,
-  contact, title: positioning.title, skills: skillGroups }));
+console.log(JSON.stringify({ career, resumeSummary, resumeUrl, edenExperience,
+  contact, socialProfiles, title: positioning.title, skills: skillGroups }));
 """
 data = json.loads(subprocess.check_output(
     ["node", "--disable-warning=ExperimentalWarning", "--input-type=module", "-e", EXPORT],
@@ -80,7 +80,8 @@ story = [
     Paragraph(plain(data["title"]), title_style),
     Paragraph(" &nbsp; | &nbsp; ".join([
         plain(contact["location"]), link(contact["email"], "mailto:" + contact["email"]),
-        link(contact["phone"], contact["phoneHref"]), link("LinkedIn", contact["linkedin"]),
+        link(contact["phone"], contact["phoneHref"]),
+        *(link(profile["label"], profile["url"]) for profile in data["socialProfiles"]),
     ]), contact_style),
     Paragraph(" &nbsp; | &nbsp; ".join([
         link(urlsplit(contact["portfolioUrl"]).netloc, contact["portfolioUrl"]),
@@ -108,8 +109,9 @@ story.append(Paragraph("Skills in practice", section_style))
 for group in data["skills"]:
     story.append(Paragraph(f"<b>{plain(group['title'])}.</b> {plain(group['resume'])}", body_style))
 story.extend([
-    Paragraph("Selected technology", section_style),
-    Paragraph(plain(data["selectedTechnology"]), body_style),
+    Paragraph(plain(data["edenExperience"]["company"] + " | " + data["edenExperience"]["role"]), section_style),
+    Paragraph(plain(data["edenExperience"]["dates"]), date_style),
+    Paragraph(plain(data["edenExperience"]["summary"]), body_style),
 ])
 doc.build(story, onFirstPage=footer, onLaterPages=footer)
 print(output)

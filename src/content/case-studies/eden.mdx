@@ -1,0 +1,38 @@
+---
+title: "Eden"
+subtitle: "Designing and developing live multiplayer systems"
+category: "Live software & game design"
+summary: "On a multiplayer platform serving tens of thousands of players, I developed C# server systems and used player feedback and production metrics to guide releases."
+impact: "A balance change affects players who have already invested time in their characters. On Eden’s development team, I design gameplay systems and support live releases for a community that grew to about 30,000 players."
+bullets:
+  - "Designed economy, progression, and reward changes"
+  - "Wrote C# server features and support tools"
+scope: "Live multiplayer development and production support"
+ownership: "Developer and Game Designer"
+order: 4
+---
+
+## Deciding what to change
+
+Players at different stages wanted different things from the same reward. I considered how a change would affect the economy, the pace of progression, and the value of progress players had already earned. Feedback and support reports helped me prioritize balance changes alongside defects and performance issues.
+
+I designed gameplay changes and wrote the C# code to implement them within the existing server architecture. Staff needed tools to investigate problems after release, so I also built JavaScript tools to review player records and flag suspected abuse for administrator review.
+
+## Protecting persistent player state
+
+A session can change while the server is saving it. I worked on the PostgreSQL representation of player data and the server checks that kept live state and saved progress consistent. Schema changes had to preserve existing characters across a release.
+
+During busy events, I compared reports of slow play with server metrics to find bottlenecks. I released fixes while the game was live. That experience shaped how I assessed feature requests: a change had to work for the player in the moment and for the team responsible for supporting it later.
+
+<details>
+<summary>Release engineering and production support</summary>
+
+- We used structured logs, metrics, and audit histories to investigate incidents.
+- We automated builds and releases through GitHub and tracked the versions we shipped.
+- We maintained recovery instructions, including how to roll back an update.
+
+</details>
+
+## What carried forward
+
+Maintaining a persistent world taught me to ask what happens to yesterday’s data when today’s code ships. I brought that question into the permission checks, audit history, and [recovery design in Atlas-Beren Console](/abs-tooling#migration-and-recovery).

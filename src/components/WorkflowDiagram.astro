@@ -1,0 +1,15 @@
+---
+interface Props { label: string; steps: { title: string; detail: string }[] }
+const { label, steps } = Astro.props;
+---
+<figure class="workflow-diagram not-prose" aria-label={label}>
+  <ol>{steps.map(step => <li><strong>{step.title}</strong><span>{step.detail}</span></li>)}</ol>
+</figure>
+<style>
+.workflow-diagram{margin:1.5rem 0;border-block:1px solid var(--line);background:#f0f3ed}
+.workflow-diagram ol{display:flex;margin:0;padding:1.2rem;gap:1.5rem;list-style:none}
+.workflow-diagram li{position:relative;flex:1;min-width:0;margin:0}
+.workflow-diagram li+li::before{content:"→";position:absolute;left:-1.25rem;top:0;color:var(--accent)}
+strong,span{display:block}strong{font-size:1rem;color:var(--ink)}span{font-size:.84rem;line-height:1.55;color:var(--muted);margin-top:.4rem}
+@media(max-width:650px){.workflow-diagram ol{flex-direction:column;gap:1.7rem}.workflow-diagram li+li::before{content:"↓";top:-1.55rem;left:0}}
+</style>

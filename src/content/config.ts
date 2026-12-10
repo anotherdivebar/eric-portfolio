@@ -6,6 +6,8 @@ const caseStudies = defineCollection({
   schema: z.object({
     title: z.string(),
     category: z.string(),
+    subtitle: z.string().optional(),
+    visual: z.object({ src: z.string(), alt: z.string(), width: z.number(), height: z.number(), caption: z.string() }).optional(),
     summary: z.string(),
     impact: z.string(),
     bullets: z.array(z.string()),

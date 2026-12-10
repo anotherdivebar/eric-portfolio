@@ -1,23 +1,42 @@
 ---
 title: "Atlas-Beren Systems"
-category: "Industrial business development & sales engineering"
-summary: "I lead sales and delivery at Atlas-Beren. I built Console to help industrial sellers find the people who make a buying decision and give them a proposal they can evaluate together."
-impact: "I built tools to carry a buyer’s requirements from discovery into a priced scope, then compare the estimate with the costs of the finished job."
+subtitle: "Engineering integrated business infrastructure"
+category: "Product ownership & systems architecture"
+summary: "I founded Atlas-Beren and built a platform that carries customer scope from prospect discovery through estimating, scheduling, field work, inventory, and finance."
+impact: "A customer’s request can change several times before a crew arrives. I built Atlas-Beren Console so sales, estimators, project managers, and field teams can follow the same scope and see how it affects the job’s cost."
 bullets:
-  - "Lead market development, sales discovery, service positioning, and proposals"
-  - "Deliver customer-facing websites and custom operational software"
-  - "Build account research and estimating tools for industrial sales and delivery"
-scope: "Contractors, field-service businesses, and custom software engagements"
-ownership: "Founder & Principal Systems Architect"
-order: 0
+  - "Owned discovery, product decisions, architecture, and implementation"
+  - "Built permission-aware workflows and a linked record of changes"
+scope: "January 2026 to present"
+ownership: "Founder & Chief Systems Architect"
+order: 3
+visual:
+  src: "/assets/abs-console/sketch-room.jpg"
+  alt: "Console Sketch Room demonstration with a pump, valve, and doorway located in a room model"
+  width: 863
+  height: 457
+  caption: "Atlas-Beren Console · Sketch Room demo"
 ---
+import WorkflowDiagram from "../../components/WorkflowDiagram.astro";
 import { contact } from "../../data/profile";
 
-## Starting with the customer’s work
+## One scope across departments
 
-I started Atlas-Beren Systems after selling electrical work and running field installations. I knew how easily a promise made during a sales call could get lost between the estimate and the job site. I wanted to offer contractors a way to follow an opportunity through to what the finished job actually earned.
+I founded Atlas-Beren Systems after working on both sides of the handoff from sales to delivery. A price in one spreadsheet, a crew assignment in another, and a customer change buried in email made it difficult to explain a job’s margin. I wanted growth to create less duplicate administration.
 
-I lead customer acquisition and discovery. When I meet a prospect, I ask where work waits, which tools people already use, and who has to approve a change. I use that conversation to scope a proposal, set a price, and agree on what I’ll deliver. My work has included websites and software for logistics, service, and healthcare clients.
+I lead customer discovery, set scope, and implement the product. In the Console, an accepted quote can become a linked job. A field report, parts used, and an invoice can be traced back to that work. Those are implemented workflows. Lower administrative overhead is the design goal.
+
+<WorkflowDiagram label="From the customer request to job-level costs" steps={[
+  { title: "Customer and scope", detail: "An opportunity links the buyer’s requirements to a priced quote." },
+  { title: "Accepted work", detail: "The approved scope carries into scheduling, inventory, and a field assignment." },
+  { title: "Job costs", detail: "Recorded labor, parts, and invoices connect to the job for margin review." }
+]} />
+
+## How a change gets approved
+
+The Next.js, React, and TypeScript application uses Supabase and PostgreSQL. Each organization has its own records. Row-level security and role permissions restrict access when a user or an assistant reads them. Orchestrated agents can look up source material and draft a change for a person to review.
+
+An approved action leaves an audit trail. When an outside service returns an uncertain result, the workflow can pause for reconciliation before retrying. Field users can capture work offline. Integrations require configuration and acceptance for each customer environment.
 
 ## Preparing for the right conversation
 
@@ -36,3 +55,11 @@ Once a customer approves an estimate, the office can follow that scope into sche
 [Explore Atlas-Beren Console and its sales demos.](/abs-tooling)
 
 <p><a href={contact.companyUrl}>Visit Atlas-Beren Systems</a></p>
+
+## Inspect the implementation
+
+- [Follow a fictional account from discovery to closeout.](/abs-tooling/account-walkthrough) The figures illustrate how the records connect.
+- [Inspect the module workflows and architecture.](/abs-tooling#modules)
+- [Read the migration and recovery example.](/abs-tooling#migration-and-recovery)
+
+The most consequential product decision was preserving the source of each number. A manager can open the job behind a margin figure, and an estimator can revisit the assumptions behind a quote.

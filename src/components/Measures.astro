@@ -1,0 +1,23 @@
+---
+import { measures, type MeasureId } from "../data/profile";
+interface Props { ids: readonly MeasureId[] }
+const { ids } = Astro.props;
+---
+<ul class="measure-list" aria-label="Selected accomplishments" style={`--count: ${ids.length}`}>
+  {ids.map(id => { const measure = measures[id]; return <li><a href={`/work/${measure.study}`}>
+    <strong class:list={[measure.value.length > 12 && "long-value"]}>{measure.value}</strong>
+    <span>{measure.label}</span><small>{measure.context}</small>
+  </a></li>; })}
+</ul>
+<style>
+.measure-list { display:grid; grid-template-columns:repeat(var(--count),minmax(0,1fr)); padding-block:1.5rem; border-block:1px solid var(--line); }
+li + li { border-left:1px solid var(--line); }
+a { display:flex; height:100%; flex-direction:column; align-items:start; padding-inline:clamp(.85rem,2vw,2rem); }
+li:first-child a { padding-left:0; }
+strong { font:400 clamp(2.4rem,4.3vw,3.9rem)/1.1 var(--display); letter-spacing:-.035em; color:var(--accent); }
+.long-value { font-size:clamp(1.9rem,3.3vw,3.15rem); }
+span { margin-top:auto; padding-top:.55rem; font-size:.92rem; font-weight:650; }
+small { margin-top:.18rem; color:var(--muted); font-size:.78rem; }
+a:hover strong { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:5px; }
+@media(max-width:760px){ .measure-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.4rem 0; } li:nth-child(odd){border:0} li:nth-child(odd) a {padding-left:0} li:last-child:nth-child(odd){grid-column:1/-1} }
+</style>

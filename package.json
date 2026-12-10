@@ -17,6 +17,7 @@
     "@astrojs/mdx": "^4.3.13",
     "@astrojs/tailwind": "^5.1.5",
     "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "astro": "^5.17.1",
     "autoprefixer": "^10.4.24",
     "postcss": "^8.5.6",

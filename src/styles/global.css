@@ -19,10 +19,10 @@
 @layer base {
   :root {
     color-scheme: light;
-    --canvas: #f8f8f3;
+    --canvas: #faf9f5;
     --ink: #13242d;
     --muted: #526269;
-    --accent: #12685f;
+    --accent: #285d4c;
     --line: #d1d9d5;
     --mint: #a6e3cf;
     --night: #101f29;
@@ -76,7 +76,7 @@
 .header-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 74px; position: relative; }
 .wordmark { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
 .wordmark-symbol { display: grid; place-content: center; width: 42px; height: 42px; border-radius: 4px; padding-right: 3px; background: var(--mint); color: var(--night); font: italic 1.7rem/.8 Georgia, serif; letter-spacing: -.1em; }
-.wordmark-name { display: block; font-size: 1.12rem; font-weight: 600; letter-spacing: -.025em; }
+.wordmark-name { display:block; font:400 2.15rem/1 var(--display); letter-spacing:-.035em; }
 .site-header .button-primary { color: var(--night); background: var(--mint); border-color: var(--mint); min-height: 42px; padding-block: 10px; }
 .site-header .button-primary:hover { background: #c1f2e3; }
 .site-header :is(a, summary):focus-visible { outline-color: var(--mint); }
@@ -166,3 +166,15 @@ section[id], article[id], h2[id], h3[id], main[id], div[id] { scroll-margin-top:
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+.editor-section { padding-block: clamp(2.8rem, 5.5vw, 5.4rem); }
+.section-line { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:1rem; margin-bottom:1.6rem; }
+.role-section { padding-block:clamp(2.3rem,5vw,4.5rem); }
+.role-section > * + * { margin-top:1rem; }
+.practice-list > div, .support-list > li { display:grid; grid-template-columns:minmax(12rem,.55fr) minmax(0,1fr); gap:1.3rem; border-top:1px solid var(--line); padding-block:1.3rem; }
+.practice-list dt, .support-list a { font-weight:650; }
+.practice-list dd, .support-list p { color:var(--muted); line-height:1.65; }
+.support-list a:hover { text-decoration:underline; }
+.work-story details { padding:1rem 1.25rem; border-left:3px solid var(--accent); background:#edf1ea; }
+.work-story details summary { color:var(--accent); font-weight:600; }
+@media(max-width:620px){ .practice-list > div, .support-list > li { grid-template-columns:1fr; gap:.4rem; } }

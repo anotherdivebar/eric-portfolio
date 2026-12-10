@@ -11,7 +11,7 @@ import { modules } from "../data/abs-console";
       </header>
       {modules.map((module) => (
         <article id={module.id}>
-          <a href={`/abs-tooling/${module.id}`} aria-labelledby={`name-${module.id} outcome-${module.id}`}>
+          <a href={`/abs-tooling/${module.id}`}>
             <h3 id={`name-${module.id}`}>{module.title}</h3>
             <p class="outcome" id={`outcome-${module.id}`}>{module.headline}</p>
             <p class="summary">{module.summary}</p>

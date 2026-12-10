@@ -1,0 +1,13 @@
+---
+import Base from "../layouts/Base.astro";
+import CareerList from "../components/CareerList.astro";
+import RoleNav from "../components/RoleNav.astro";
+---
+<Base title="Professional Experience | Eric Martin" description="Explore Eric Martin’s career in commercial development, national operations, product design, and engineering, with evidence tailored to five hiring perspectives.">
+  <div class="page-container-mid page-heading">
+    <header><p class="eyebrow">Eric Martin / Experience</p><h1 class="page-title mt-4">Professional experience</h1>
+      <p class="page-intro mt-5">I’ve been responsible for what a customer was promised, the people delivering it, and the software they used. Follow a role below or explore my career in order.</p></header>
+    <section class="role-section"><h2 class="section-title">Experience by role</h2><RoleNav/></section>
+    <section><h2 class="section-title mb-6">Career history</h2><CareerList detail/></section>
+  </div>
+</Base>

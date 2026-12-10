@@ -6,6 +6,9 @@ import { load } from "cheerio";
 import sharp from "sharp";
 import { evaluateScenario } from "../src/lib/alder-bend-scenario.ts";
 
+import { safeAttribution } from "../src/data/attribution.ts";
+import { contact, featuredCases } from "../src/data/profile.ts";
+
 const build = "dist";
 const base = "https://eric-portfolio-five.vercel.app";
 const pages = new Map();
@@ -70,24 +73,71 @@ test("indexable pages have one primary heading, a canonical, metadata and a matc
   assert.equal(locs.size, 0, "Sitemap contains a redirect or unlisted route");
 });
 
-test("homepage preserves commercial positioning and the four distinct performance measures", () => {
+test("the hiring homepage exposes availability, evidence, experience, and a direct resume download", () => {
   const $ = pages.get("/");
-  assert.equal($("h1").text(), "I grow businesses through relationships, strategy, and technology.");
-  assert.deepEqual($("#growth-results li").toArray().map(el => $(el).find("strong, span").map((_, part) => $(part).text()).get()), [
-    ["$2M", "Closed in 60 days", "Kansas Electric"],
-    ["$100M+", "Presented opportunities", "Kansas Electric, 2025"],
-    ["$200M+", "Forward pipeline", "24-month outlook"],
-    ["~$4M", "Annual scale", "Vale Field Services"],
-  ]);
-  assert.equal($("main > section").eq(1).attr("id"), "growth-results");
-  assert.deepEqual($('nav[aria-label="Main navigation"] a').map((_, el) => $(el).text()).get(), [
-    "Home", "Commercial Experience", "Technology & AI", "Case Studies", "Resume", "About", "Contact",
-  ]);
-  for (const route of ["/work/kansas-electric", "/resume"]) {
-    const text = pages.get(route)("main").text();
-    assert.match(text, /from hours to minutes/i);
-    assert.doesNotMatch(text, /20 hours|10\s*[-–]\s*15 minutes|50\s*[-–]\s*60%/i);
+  assert.equal($("h1").text(), "I solve complex business problems and own the execution.");
+  assert.match($("main").text(), /open to full-time opportunities/i);
+  assert.deepEqual($("#growth-results li strong").map((_, el) => $(el).text()).get(), ["~$100M", "~$2M", "~$4M", "Hours to minutes"]);
+  assert.deepEqual($("#growth-results li a > span").map((_, el) => $(el).text()).get(),
+    ["Sales opportunities generated", "New business won", "Annual revenue reached", "Estimating preparation time"]);
+  assert.deepEqual($('nav[aria-label="Main navigation"] a').map((_, el) => $(el).text()).get(),
+    ["Home", "Experience", "Case Studies", "About", "Resume", "Contact"]);
+  assert.ok($('main a[href="/experience"]').length && $("main a[download]").length && $('main a[href="/contact"]').length);
+  assert.deepEqual($(".study h3 a").map((_, el) => $(el).attr("href")).get(), featuredCases.map(id => "/work/" + id));
+  assert.deepEqual($(".career-list h3").slice(0, 2).map((_, el) => $(el).text()).get(), ["Atlas-Beren Systems", "Kansas Electric"]);
+});
+
+test("role pages prioritize the relevant case studies and expose contact and download actions", () => {
+  const leads = { growth: "kansas-electric", operations: "program-delivery-at-scale", engineering: "atlas-beren-systems", solutions: "kansas-electric", product: "atlas-beren-systems" };
+  for (const [id, study] of Object.entries(leads)) {
+    const $ = pages.get("/" + id);
+    assert.equal($(".study h3 a").first().attr("href"), "/work/" + study);
+    assert.equal($("body").attr("data-view-kind"), "Role view");
+    assert.equal($("body").attr("data-content-id"), id);
+    assert.ok($("a[download]").length);
+    assert.ok($('a[href="mailto:' + contact.email + '"]').length);
+    assert.ok($('a[href="' + contact.phoneHref + '"]').length);
+    assert.ok(pages.get("/experience")('a[href="/' + id + '"]').length);
   }
+  assert.equal(pages.get("/resume")("body").attr("data-view-kind"), "Resume view");
+  for (const id of featuredCases) assert.equal(pages.get("/work/" + id)("body").attr("data-view-kind"), "Case study view");
+});
+
+test("attribution accepts published campaign codes and discards arbitrary or personal values", () => {
+  assert.deepEqual(safeAttribution(new URLSearchParams("utm_source=application&utm_campaign=forward_deployed_engineering-23&utm_medium=link")), {
+    utm_source: "application", utm_medium: "link", utm_campaign: "forward_deployed_engineering-23"
+  });
+  assert.deepEqual(safeAttribution(new URLSearchParams("utm_source=person@example.com&utm_campaign=engineering-name&utm_content=person&utm_term=person&token=private")), {});
+});
+
+test("the search and social previews identify the person and use a shareable cover", async () => {
+  const $ = pages.get("/about");
+  const graph = JSON.parse($('script[type="application/ld+json"]').text())["@graph"];
+  const page = graph.find(item => item["@type"] === "ProfilePage");
+  assert.equal(page.mainEntity["@id"], graph.find(item => item["@type"] === "Person")["@id"]);
+  const image = new URL($('meta[property="og:image"]').attr("content"));
+  assert.equal(image.origin, base);
+  const info = await sharp(join(build, image.pathname)).metadata();
+  assert.deepEqual([info.width, info.height], [1200, 630]);
+  assert.match($("main").text(), /wind down my independent business activities/);
+});
+
+test("the canonical host, employment titles, and public evidence agree across the build", () => {
+  assert.match(readFileSync(join(build, "robots.txt"), "utf8"), new RegExp("Sitemap: " + base + "/sitemap-index.xml"));
+  for (const route of ["/resume", "/experience", "/"]) {
+    const body = pages.get(route)("main").text();
+    assert.match(body, /Founder & Chief Systems Architect/);
+    assert.match(body, /Business Development Manager/);
+    assert.doesNotMatch(body, /Director, Business Development|Principal Systems Architect|\$200M/);
+  }
+  for (const route of ["/", "/resume", "/contact", "/work/kansas-electric", "/work/eden"]) {
+    const $ = pages.get(route);
+    assert.ok($('a[download]').length);
+    assert.ok($('a[href="mailto:' + contact.email + '"]').length);
+    assert.ok($('a[href="' + contact.phoneHref + '"]').length);
+  }
+  assert.ok(!readdirSync(join(build, "assets/kse")).some(name => name.startsWith("CRM") || name.includes("Confidence and Intelligence")));
+  assert.ok(!readdirSync(join(build, "images/optimized")).some(name => /^(crm-|estimate-confidence-)/.test(name)));
 });
 
 test("all seven Console modules are discoverable and publish their workflow and evidence in HTML", () => {
@@ -305,8 +355,8 @@ test("every complete route produces a reconciled job ledger and the choices can 
 });
 
 test("the enterprise AI collection and resume links keep their evidence and status", () => {
-  const home = pages.get("/");
-  const aiLinks = home("#enterprise-ai ol a").map((_, el) => home(el).attr("href")).get();
+  const engineering = pages.get("/engineering");
+  const aiLinks = engineering("#enterprise-ai ol a").map((_, el) => engineering(el).attr("href")).get();
   assert.deepEqual(aiLinks, [
     "/technical-projects/runewright", "/technical-projects/parallax", "/technical-projects/asterline", "/technical-projects/nightglass", "/abs-tooling",
   ]);
@@ -316,7 +366,7 @@ test("the enterprise AI collection and resume links keep their evidence and stat
     assert.ok($("#evidence-heading").length);
   }
   const resume = pages.get("/resume");
-  const file = join(build, decodeURIComponent(resume("a[download]").attr("href")));
+  const file = join(build, decodeURIComponent(resume("main a[download]").attr("href")));
   const expected = readFileSync(file);
   assert.ok(expected.subarray(0, 5).equals(Buffer.from("%PDF-")));
   const resumeFiles = readdirSync(build).filter((name) => name.endsWith(".pdf"));
