@@ -1,21 +1,21 @@
 # Maintaining Eric Martin’s portfolio
 
-The portfolio is a static Astro site. Hiring pages share typed records and case studies. The repository also holds the source used to regenerate the downloadable résumé.
+The portfolio is a static Astro site. Hiring pages share typed records and case studies. The downloadable résumé is the PDF supplied by Eric.
 
 ## Where to edit
 
 | Change | Source | Where it appears |
 | --- | --- | --- |
 | Name, location, email, phone, portfolio or company URL | `src/data/profile.ts` → `contact` | Contact page, navigation, footer, résumé, structured data, canonical host, sitemap and robots |
-| Professional identity, headline, availability | `src/data/profile.ts` → `positioning` | Home, résumé and metadata. The longer employment statement lives in `src/pages/about.astro`. |
+| Professional identity, headline, availability | `src/data/profile.ts` → `positioning` | Home and general site metadata. The longer employment statement lives in `src/pages/about.astro`. |
 | Verified personal profiles | `socialProfiles` in `src/data/profile.ts` | Add a LinkedIn or GitHub label and the confirmed URL. The footer, Contact, HTML résumé, PDF generator, structured data and click handler use these entries. |
-| Employer, role, dates, responsibilities | `src/data/career.ts` → `career` | Home timeline, Experience, résumé, PDF, case headings. Put current employment first. Eden’s overlapping role is maintained separately in the same file. |
-| Professional summary and ongoing Eden experience | `resumeSummary` and `edenExperience` in `src/data/career.ts` | HTML and PDF résumés. Eden’s shared record also supplies its dates and title on the timeline and case study. |
+| Employer, role, dates, responsibilities | `src/data/career.ts` → `career` | Home timeline, Experience and case headings. The HTML résumé also uses the employer names, job titles and case links. |
+| Résumé headline, impact, experience, systems and skills | `src/data/resume.ts` and `src/pages/resume.astro` | HTML résumé. Match these to the supplied PDF when replacing it. |
 | Quantified accomplishments | `measures` and `homeMeasures` in `src/data/profile.ts` | Metric strips on Home, case studies and role pages. Each record specifies a value, label, context and case. Check narrative mentions in the case and career record when a figure changes. |
 | Featured work | `featuredCases` in `src/data/profile.ts` | Home and Case Studies ordering |
 | Case summaries, visuals, evidence and technical detail | `src/content/case-studies/*.mdx` | Case detail, listings and role pages. Frontmatter is validated in `src/content/config.ts`. The filename determines the URL. |
 | Role-specific priorities | `src/data/roles.ts` | One entry defines a route, its heading and metadata description, ordered case and measure references, capabilities, career context and next action. |
-| Capabilities | `src/data/skills.ts` | Skills page and both résumés |
+| Capabilities | `src/data/skills.ts` | Skills page and general portfolio PDF export |
 | Technical project evidence | `src/content/technical-projects/*.mdx`, `src/data/abs-console.ts` | Engineering project pages and the Console module guides |
 | Page metadata, share image and analytics initialization | `src/layouts/Base.astro`, `public/images/eric-martin-portfolio.jpg`, `src/scripts/engagement.ts` | All indexable pages. The social image is a 1200 × 630 composition using Eric’s real photograph. |
 | Allowed attribution values | `src/data/attribution.ts` | Campaign parameters accepted by the analytics integration |
@@ -24,10 +24,11 @@ For a substantial new case, open with the problem, personal responsibility and d
 
 ## Updating the résumé
 
-1. Edit the career, profile and skills records. Review the case study for the same role.
-2. Run `python scripts/export-resume.py` with ReportLab installed and Node 24 on the path. This replaces `public/Resume - Eric Martin.pdf`.
-3. Open the PDF and inspect every page, including dates, page breaks, contact links, and the last line. Check the browser’s print preview on `/resume`.
-4. Run the production tests. The generated legacy filenames must return bytes identical to the current PDF. PDFs already downloaded by other people will remain their earlier copies.
+1. Copy the supplied PDF to `public/Resume - Eric Martin.pdf`. The download, preview and legacy routes all use this file.
+2. Update the HTML résumé content to match the supplied edition. Check the browser’s print preview on `/resume`.
+3. Run `npm test` and compare the built download to the supplied file. The generated legacy filenames must return identical bytes.
+
+For a separate general résumé based on the portfolio’s career records, run `python scripts/export-resume.py` with ReportLab installed and Node 24 on the path. It writes `tmp/General Portfolio Resume.pdf`.
 
 ## Application links and measurement
 

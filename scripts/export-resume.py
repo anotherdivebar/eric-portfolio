@@ -1,4 +1,4 @@
-"""Regenerate the downloadable PDF from the same typed records as the HTML resume.
+"""Export a general portfolio résumé to tmp/ from the shared career records.
 
 Run with Python, ReportLab, and Node 22.13 or newer from any directory.
 """
@@ -6,7 +6,7 @@ Run with Python, ReportLab, and Node 22.13 or newer from any directory.
 import json
 from pathlib import Path
 import subprocess
-from urllib.parse import unquote, urlsplit
+from urllib.parse import urlsplit
 from xml.sax.saxutils import escape, quoteattr
 
 from reportlab.lib import colors
@@ -18,10 +18,10 @@ from reportlab.platypus import (
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPORT = """
-import { career, resumeSummary, resumeUrl, edenExperience } from './src/data/career.ts';
+import { career, resumeSummary, edenExperience } from './src/data/career.ts';
 import { contact, positioning, socialProfiles } from './src/data/profile.ts';
 import { skillGroups } from './src/data/skills.ts';
-console.log(JSON.stringify({ career, resumeSummary, resumeUrl, edenExperience,
+console.log(JSON.stringify({ career, resumeSummary, edenExperience,
   contact, socialProfiles, title: positioning.title, skills: skillGroups }));
 """
 data = json.loads(subprocess.check_output(
@@ -29,7 +29,8 @@ data = json.loads(subprocess.check_output(
     cwd=ROOT, text=True, encoding="utf-8",
 ))
 contact = data["contact"]
-output = ROOT / "public" / unquote(data["resumeUrl"].lstrip("/"))
+output = ROOT / "tmp" / "General Portfolio Resume.pdf"
+output.parent.mkdir(exist_ok=True)
 ink = colors.HexColor("#13242D")
 accent = colors.HexColor("#12685F")
 muted = colors.HexColor("#465C62")
